@@ -131,6 +131,38 @@ const bank=[
 {q:"Bojxona chegarasidan tovar olib o‘tishda shaxs nimaga amal qilishi kerak?",a:["Bojxona qoidalari va deklaratsiya talablariga","Faqat sotuvchining og‘zaki ko‘rsatmasiga","Yo‘l harakati qoidalarigagina","Saylov komissiyasi qaroriga"],c:0,topic:"Bojxona huquqi",d:1},
 {q:"Xalqaro shartnoma davlat uchun majburiy bo‘lishi uchun nima muhim?",a:["Davlatning roziligi va shartnomaga nisbatan belgilangan huquqiy tartibga rioya etilishi","Har qanday fuqaroning og‘zaki roziligi","Faqat ommaviy axborot vositasida e’lon qilinishi","Boshqa davlatning bir tomonlama bayonoti"],c:0,topic:"Xalqaro huquq",d:1}
 ];
+const mediumBank=[
+ {q:"Oliy Majlis Senatining vakolatlariga kiradiganlarini aniqlang.",a:["1, 2, 4","1, 3, 5","2, 3, 4","1, 2, 5"],c:0,topic:"Parlament vakolatlari",d:2},
+ {q:"Shaxs boshqa odamning yaratgan asarini o‘z nomidan e’lon qildi. Qaysi huquq buzilishi mumkin?",a:["Meros huquqi","Mualliflik huquqi","Saylov huquqi","Yer huquqi"],c:1,topic:"Mualliflik huquqi",d:2},
+ {q:"Fuqarolik kodeksida umumiy da’vo muddati qancha?",a:["1 yil","2 yil","3 yil","5 yil"],c:2,topic:"Da’vo muddati",d:2},
+ {q:"Hokimiyatlar bo‘linishi prinsipiga ko‘ra, davlat hokimiyati qaysi tarmoqlarga ajratiladi?",a:["1, 2, 3","1, 3, 4","2, 3, 4","1, 2, 4"],c:0,topic:"Hokimiyatlar bo‘linishi",d:2},
+ {q:"Xaridor mahsulotda oldindan aytilmagan nuqsonni aniqladi. U qanday talab qo‘yishi mumkin?",a:["Tovarni almashtirish yoki nuqsonni bartaraf etish","Sotuvchining mol-mulkini olib qo‘yish","Do‘konni mustaqil yopish","Sotuvchiga jazo tayinlash"],c:0,topic:"Iste’molchilar huquqi",d:2},
+ {q:"Mehnat shartnomasida dastlabki sinov muddati belgilansa, qaysi fikrlar to‘g‘ri?",a:["1, 2, 4","1, 3","2, 3","3, 4"],c:0,topic:"Mehnat huquqi",d:2},
+ {q:"Fuqaro davlat organining qaroridan norozi. U qayerga murojaat qilishi mumkin?",a:["Faqat mahallaga","Faqat ish joyiga","Yuqori turuvchi organga yoki sudga","Faqat ommaviy axborot vositalariga"],c:2,topic:"Huquqlarni himoya qilish",d:2},
+ {q:"Vasiyatnoma nimani belgilaydi?",a:["Shaxsning ish faoliyatini","Mol-mulkning vafotdan keyin kimga o‘tishini","Soliq miqdorini","Nikoh tuzish tartibini"],c:1,topic:"Meros huquqi",d:2},
+ {q:"Davlat organiga kelib tushgan ariza yoki shikoyatni ko‘rib chiqish muddatlarini aniqlang.",a:["1, 3","1, 2","2, 4","3, 4"],c:1,topic:"Murojaatlar muddati",d:2},
+ {q:"Yer uchastkasidan belgilangan maqsadga zid foydalanish qaysi qonunchilik sohasi bilan bog‘liq?",a:["Saylov huquqi","Mehnat huquqi","Yer qonunchiligi","Mualliflik huquqi"],c:2,topic:"Yer huquqi",d:2},
+ {q:"Oliy Majlis Qonunchilik palatasining vakolatlarini aniqlang.",a:["1, 2, 4","1, 3","2, 3","3, 4"],c:0,topic:"Parlament vakolatlari",d:2},
+ {q:"Xodim har yilgi mehnat ta’tili boshlanishidan qancha oldin xabardor qilinishi kerak?",a:["5 kun","10 kun","15 kun","30 kun"],c:2,topic:"Mehnat huquqi",d:2},
+ {q:"Shaxsning telefon raqami va manzilini roziligisiz reklama maqsadida tarqatish qaysi masalaga taalluqli?",a:["Bojxona nazorati","Shaxsga doir ma’lumotlarni himoya qilish","Saylov jarayoni","Yer munosabatlari"],c:1,topic:"Shaxsga doir ma’lumotlar",d:2},
+ {q:"Nikohni qayd etishning umumiy tartibidagi muddatni aniqlang.",a:["1, 2","1, 3","2, 4","3, 4"],c:0,topic:"Oila huquqi",d:2},
+ {q:"Qonun chiqarish jarayoniga oid to‘g‘ri fikrlarni belgilang.",a:["1, 2, 4","1, 3","2, 3","3, 4"],c:0,topic:"Qonunchilik jarayoni",d:2},
+ {q:"Murojaat masalasi davlat organining vakolatiga kirmasa, qanday tartib qo‘llanadi?",a:["1, 3","2, 4","1, 2","3, 4"],c:2,topic:"Murojaatlar tartibi",d:2},
+ {q:"Fuqaro boshqa shaxsga tegishli avtomobilni sotishga kelishdi. Tomonlar narx va shartlarni kelishib oldi. Bu qanday huquqiy munosabat?",a:["Mehnat munosabati","Fuqarolik-huquqiy munosabat","Ma’muriy jazo","Saylov munosabati"],c:1,topic:"Fuqarolik huquqi",d:2},
+ {q:"Fuqarolik ishida sudning hal qiluv qarori ustidan apellyatsiya shikoyati berishning umumiy muddati qancha?",a:["10 kun","15 kun","1 oy","6 oy"],c:2,topic:"Fuqarolik protsessi",d:2},
+ {q:"Odil sudlovga oid to‘g‘ri prinsiplarni aniqlang.",a:["1, 2, 4, 5","1, 3, 4","2, 3, 5","1, 2, 3"],c:0,topic:"Sud hokimiyati",d:2},
+ {q:"Ish haqi to‘lash muddatlariga oid to‘g‘ri fikrlarni aniqlang.",a:["1, 2","1, 3","2, 3","Barchasi to‘g‘ri"],c:0,topic:"Mehnat huquqi",d:2},
+ {q:"Tergov davomida shaxs jinoyat sodir etganlikda gumon qilindi, ammo sud hukmi hali chiqarilmadi. Qaysi prinsip amal qiladi?",a:["Muqarrar javobgarlik","Aybsizlik prezumpsiyasi","Jamoaviy javobgarlik","Ma’muriy bo‘ysunuv"],c:1,topic:"Jinoyat-protsessual huquq",d:2},
+ {q:"Oliy Majlisning ikkala palatasi birgalikdagi vakolatlariga kiradigan masalalarni aniqlang.",a:["1, 2, 4","1, 3","2, 3","3, 4"],c:0,topic:"Parlament vakolatlari",d:2},
+ {q:"Korxona xodimni mehnat shartnomasisiz ishga qo‘ydi. Qaysi qonunchilik sohasi talablari buzilishi mumkin?",a:["Mehnat qonunchiligi","Bojxona qonunchiligi","Saylov qonunchiligi","Mualliflik huquqi"],c:0,topic:"Mehnat huquqi",d:2},
+ {q:"Qarz shartnomasi bo‘yicha qarzdor pulni kelishilgan muddatda qaytarmadi. Bu qanday javobgarlikka sabab bo‘lishi mumkin?",a:["Fuqarolik-huquqiy javobgarlik","Saylov javobgarligi","Diplomatik javobgarlik","Konstitutsiyaviy javobgarlik"],c:0,topic:"Fuqarolik huquqi",d:2},
+ {q:"Soddalashtirilgan ish yuritish tartibida ko‘rilgan fuqarolik ishi bo‘yicha apellyatsiya shikoyati berish muddati qancha?",a:["5 kun","10 kun","1 oy","3 oy"],c:1,topic:"Fuqarolik protsessi",d:2},
+ {q:"Fuqaro boshqa shaxsning mol-mulkiga zarar yetkazdi. Zararni qoplash majburiyati qaysi huquq sohasi bilan bog‘liq?",a:["Fuqarolik huquqi","Saylov huquqi","Konstitutsiyaviy huquq","Bojxona huquqi"],c:0,topic:"Fuqarolik javobgarligi",d:2},
+ {q:"Fuqaroning taklifini ko‘rib chiqish muddatlariga oid to‘g‘ri fikrlarni aniqlang.",a:["1, 2","1, 3","2, 4","3, 4"],c:0,topic:"Murojaatlar muddati",d:2},
+ {q:"Fuqaro huquqini buzgan qaror yoki harakat haqida bilib qoldi. Yuqori turuvchi organga bo‘ysunuv tartibida shikoyat berish muddati qancha?",a:["3 oy","6 oy","1 yil","3 yil"],c:1,topic:"Shikoyat muddati",d:2},
+ {q:"O‘zbekiston Respublikasi Prezidentining vakolatlariga kiradiganlarini aniqlang.",a:["1, 2, 4","1, 3","2, 3","3, 4"],c:0,topic:"Prezident vakolatlari",d:2},
+ {q:"Fuqaro davlat organining qaroridan norozi bo‘lsa, huquqini himoya qilish uchun qaysi yo‘ldan foydalanishi mumkin?",a:["Faqat norozilik bildirish bilan cheklanish","Qarorni o‘zi bekor qilish","Qonunda belgilangan tartibda shikoyat qilish yoki sudga murojaat etish","Davlat organi faoliyatini mustaqil to‘xtatish"],c:2,topic:"Huquqlarni himoya qilish",d:2}
+];
 const easyBank=[
 {q:"O‘zbekiston Respublikasida davlat hokimiyatining birdan-bir manbai kim?",a:["O‘zbekiston xalqi","Oliy Majlis deputatlari","Prezident","Vazirlar Mahkamasi"],c:0,topic:"Konstitutsiyaviy huquq",d:1},
 {q:"Fuqaro davlat organining qarori huquqlarini buzgan deb hisoblasa, nima qila oladi?",a:["Qarorni o‘zi bekor qiladi","Mansabdor shaxsni jazolaydi","Sudga shikoyat qiladi","Davlat organi faoliyatini to‘xtatadi"],c:2,topic:"Huquqlarni himoya qilish",d:1},
@@ -171,7 +203,7 @@ function showLevels(){document.getElementById("basicLevels").classList.remove("h
 function hideLevels(){document.getElementById("basicLevels").classList.add("hidden")}
 function levelBackdropClose(e){if(e.target.id==="basicLevels")hideLevels()}
 function start(m,d=1){mode=m;lastMode=m;difficulty=d;answers={};items=[];
- if(m==="basic"){const pool=difficulty===1?easyBank:bank.filter(q=>q.d===difficulty);items=shuffle(easyBank).map(q=>makeQ(q,"Huquq",2));}
+ if(m==="basic"){const pool=difficulty===1?easyBank:difficulty===2?mediumBank:bank.filter(q=>q.d===difficulty);items=shuffle(pool).map(q=>makeQ(q,"Huquq",2));}
  if(m==="dtm"){for(let i=0;i<30;i++)items.push(makeQ(bank[i%bank.length],"Huquq",3.1));for(let i=0;i<30;i++)items.push(makeQ({q:["Choose the correct option: She ___ to school every day.","Choose the synonym of 'important'.","Complete: If I ___ time, I would help you."][i%3],a:[["go","goes","going","gone"][0],"goes","going","gone"],c:1,topic:"English",d:1},"Chet tili",2.1));const subjects=["Ona tili","Matematika","O‘zbekiston tarixi"];for(let s=0;s<3;s++)for(let i=0;i<10;i++)items.push(makeQ(bank[(i+s+3)%bank.length],subjects[s],1.1));}
  if(m==="cert"){items=Array.from({length:35},(_,i)=>makeQ(bank[i%bank.length],"Test savoli",i<12?0.5:i<25?0.8:1));}
  document.getElementById("home").classList.add("hidden");document.getElementById("homeHero").classList.add("hidden");hideLevels();document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examtitle").textContent=m==="basic"?(difficulty===1?"Oson daraja":difficulty===2?"O‘rtacha daraja":"Murakkab daraja"):modes[m].title;document.getElementById("examtag").textContent=items.length+" savol";document.getElementById("finish").textContent=m==="cert"?"Test qismini yakunlash":"Natijani ko‘rish";render();
