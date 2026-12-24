@@ -10,7 +10,13 @@
 .topbar{position:sticky;top:0;z-index:1000;padding:8px 18px;background:var(--bg);}
 .topbar-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:var(--topbar);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #102b5310}
 .brand{font-size:19px;font-weight:850;letter-spacing:.2px;white-space:nowrap}.brand span{color:#168f9a}.version{display:inline-flex;align-items:center;margin-left:7px;padding:2px 7px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:11px;font-weight:800;vertical-align:middle}
-.theme-toggle{width:38px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:19px;display:grid;place-items:center;flex:0 0 auto}
+.theme-toggle{width:40px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:20px;display:grid;place-items:center;flex:0 0 auto}
+.settings-backdrop{position:fixed;inset:0;z-index:2000;background:#07142699;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.settings-window{width:min(100%,460px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 80px #0005;animation:settingsIn .18s ease-out}
+@keyframes settingsIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.settings-heading h2{margin:0;font-size:23px}.settings-close{width:36px;height:36px;padding:0;background:var(--soft);color:var(--ink);font-size:22px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line)}.setting-info strong{display:block;font-size:16px}.setting-info span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.switch{width:58px;height:32px;padding:3px;border-radius:99px;background:#aab5c3;flex:0 0 auto;transition:background .2s}.switch-knob{display:block;width:26px;height:26px;background:white;border-radius:50%;box-shadow:0 1px 4px #0003;transition:transform .2s}.switch[aria-checked="true"]{background:#159b78}.switch[aria-checked="true"] .switch-knob{transform:translateX(26px)}
 header{background:linear-gradient(120deg,#102b53,#17618a);color:white;padding:18px max(5vw,20px) 56px}
 .hero{max-width:1120px;margin:20px auto 0}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 14px;max-width:700px}.hero p{color:#d5e5f2;max-width:650px;margin:0}
 main{max-width:1120px;margin:-28px auto 60px;padding:0 18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 34px #16375a0d;margin-bottom:20px}
@@ -35,7 +41,8 @@ body[data-theme="dark"] .topbar-inner{box-shadow:0 5px 18px #00000030}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-inner"><div class="brand">OSON <span>HUQUQ</span><span class="version">V0.1</span></div><button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Kun va tun rejimini almashtirish" title="Kun va tun rejimini almashtirish">☾</button></div></div>
+<div class="topbar"><div class="topbar-inner"><div class="brand">OSON <span>HUQUQ</span><span class="version">V0.1</span></div><button id="themeToggle" class="theme-toggle" type="button" onclick="openSettings()" aria-label="Sozlamalar" title="Sozlamalar">⚙</button></div></div>
+<div id="settingsBackdrop" class="settings-backdrop hidden" onclick="backdropClose(event)" role="presentation"><section class="settings-window" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">⚙ Sozlamalar</h2><button class="settings-close" type="button" onclick="closeSettings()" aria-label="Yopish">×</button></div><div class="setting-row"><div class="setting-info"><strong>🌙 Tun rejimi</strong><span>Yoqilsa sayt qorong‘i ko‘rinishga o‘tadi.</span></div><button id="darkModeSwitch" class="switch" type="button" role="switch" aria-checked="false" onclick="toggleTheme()" aria-label="Tun rejimi"><span class="switch-knob"></span></button></div><p class="small muted" style="margin:4px 0 0">O‘chirilgan — kun rejimi. Yoqilgan — tun rejimi.</p></section></div>
 <header>
 <div class="hero"><h1>Bilimingizni sinang.<br>Natijangizni biling.</h1><p>Huquq fanidan testlar, sertifikat darajasidagi sinovlar va DTM formatidagi mashqlar — barchasi bir joyda.</p></div></header>
 <main>
@@ -89,8 +96,13 @@ function finish(){let correct=0,score=0,possible=0;items.forEach((q,i)=>{possibl
 function showHistory(){let h=JSON.parse(localStorage.getItem("oh_history")||"[]");document.getElementById("history").innerHTML=h.length?h.map(x=>'<div class="review-item"><b>'+x.name+'</b> — '+x.score+'/'+x.max+' ball ('+x.pct+'%) <span class="muted">· '+x.date+'</span></div>').join(""):"Hozircha natijalar yo‘q."}
 function goHome(){document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("home").classList.remove("hidden");showHistory()}
 function restart(){start(lastMode,difficulty)}
-function applyTheme(theme){document.body.dataset.theme=theme;const b=document.getElementById("themeToggle");if(b){b.textContent=theme==="dark"?"☀":"☾";b.title=theme==="dark"?"Kun rejimiga o‘tish":"Tun rejimiga o‘tish";b.setAttribute("aria-label",b.title)}localStorage.setItem("oh_theme",theme)}
+function syncThemeSwitch(){const s=document.getElementById("darkModeSwitch");if(s)s.setAttribute("aria-checked",document.body.dataset.theme==="dark"?"true":"false")}
+function applyTheme(theme){document.body.dataset.theme=theme;localStorage.setItem("oh_theme",theme);syncThemeSwitch()}
 function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark")}
+function openSettings(){document.getElementById("settingsBackdrop").classList.remove("hidden");syncThemeSwitch()}
+function closeSettings(){document.getElementById("settingsBackdrop").classList.add("hidden")}
+function backdropClose(e){if(e.target.id==="settingsBackdrop")closeSettings()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
 applyTheme(localStorage.getItem("oh_theme")||"light");
 showHistory();
 </script></body></html>
