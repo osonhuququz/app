@@ -5,28 +5,38 @@
 <meta name="description" content="Oson Huquq — huquq fanidan testlar, sertifikat sinovlari va DTM formatidagi mashqlar.">
 <title>Oson Huquq — Bilimni sinang</title>
 <style>
-:root{--bg:#f4f7fb;--ink:#14213d;--muted:#68758b;--blue:#173b70;--cyan:#16b8c5;--line:#e2e9f2;--white:#fff;--green:#13845b;--red:#c43d4d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(120deg,#102b53,#17618a);color:white;padding:22px max(5vw,20px) 56px}
-nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-size:22px;font-weight:850;letter-spacing:.2px}.brand span{color:#53e0df}.navtag{font-size:13px;color:#d4e9f5}
-.hero{max-width:1120px;margin:35px auto 0}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 14px;max-width:700px}.hero p{color:#d5e5f2;max-width:650px;margin:0}
-main{max-width:1120px;margin:-28px auto 60px;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 34px #16375a0d;margin-bottom:20px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mode{border:1px solid var(--line);border-radius:16px;padding:20px;background:white;display:flex;flex-direction:column;min-height:230px}.mode .num{font-size:12px;color:var(--cyan);font-weight:800;letter-spacing:1px}.mode h2{font-size:20px;margin:8px 0}.mode p{color:var(--muted);font-size:14px;flex:1;margin:0 0 18px}
+:root{--bg:#f4f7fb;--ink:#14213d;--muted:#68758b;--blue:#173b70;--cyan:#16b8c5;--line:#e2e9f2;--white:#fff;--green:#13845b;--red:#c43d4d;--panel:#fff;--soft:#f5f9fc;--answer:#fff;--topbar:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;transition:background .2s,color .2s}
+.topbar{position:sticky;top:0;z-index:1000;padding:8px 18px;background:var(--bg);}
+.topbar-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:var(--topbar);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #102b5310}
+.brand{font-size:19px;font-weight:850;letter-spacing:.2px;white-space:nowrap}.brand span{color:#168f9a}.version{display:inline-flex;align-items:center;margin-left:7px;padding:2px 7px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:11px;font-weight:800;vertical-align:middle}
+.theme-toggle{width:38px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:19px;display:grid;place-items:center;flex:0 0 auto}
+header{background:linear-gradient(120deg,#102b53,#17618a);color:white;padding:18px max(5vw,20px) 56px}
+.hero{max-width:1120px;margin:20px auto 0}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 14px;max-width:700px}.hero p{color:#d5e5f2;max-width:650px;margin:0}
+main{max-width:1120px;margin:-28px auto 60px;padding:0 18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 34px #16375a0d;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mode{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);display:flex;flex-direction:column;min-height:230px}.mode .num{font-size:12px;color:var(--cyan);font-weight:800;letter-spacing:1px}.mode h2{font-size:20px;margin:8px 0}.mode p{color:var(--muted);font-size:14px;flex:1;margin:0 0 18px}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.level{border:1px solid var(--line);border-radius:16px;padding:20px;min-height:190px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 22px #16375a0a}.level .ico{font-size:30px}.level h3{margin:0;font-size:20px}.level p{margin:0 0 10px;font-size:13px;color:#526174;flex:1}.level.easy{background:#eaf8ef;border-color:#c7ebd2}.level.medium{background:#fff6e3;border-color:#f5e2b3}.level.hard{background:#fff0f0;border-color:#f1cccc}.level.easy button{background:#16834a}.level.medium button{background:#a66a00}.level.hard button{background:#c43d4d}
 @media(max-width:760px){.levels{grid-template-columns:1fr}}
 button{border:0;border-radius:11px;padding:12px 18px;background:var(--blue);color:white;font-weight:750;cursor:pointer;font-size:15px}button:hover{filter:brightness(1.1)}button.secondary{background:#eaf1f8;color:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed}
 h2,h3{line-height:1.25}.muted{color:var(--muted)}.small{font-size:13px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .hidden{display:none!important}.pill{display:inline-block;border-radius:99px;padding:5px 10px;background:#e9f8f8;color:#087d85;font-size:12px;font-weight:800}
-.question{padding:20px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.question h3{font-size:17px;margin:0 0 12px}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);padding:11px 13px;border-radius:10px;cursor:pointer}.answer:has(input:checked){border-color:var(--cyan);background:#effcfc}.answer input{margin-right:9px;accent-color:#128c9a}
+.question{padding:20px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.question h3{font-size:17px;margin:0 0 12px}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);padding:11px 13px;border-radius:10px;cursor:pointer;background:var(--answer)}.answer:has(input:checked){border-color:var(--cyan);background:#effcfc}.answer input{margin-right:9px;accent-color:#128c9a}
 .progress{height:8px;background:#eaf0f6;border-radius:99px;overflow:hidden;margin:14px 0}.progress>i{display:block;height:100%;background:var(--cyan);width:0}
-input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}textarea{min-height:92px;resize:vertical}.task{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f5f9fc;border-radius:12px;padding:14px}.stat strong{font-size:24px;display:block}.review-item{padding:13px;border-bottom:1px solid var(--line)}.good{color:var(--green)}.bad{color:var(--red)}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}textarea{min-height:92px;resize:vertical}.task{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:var(--soft);border-radius:12px;padding:14px}.stat strong{font-size:24px;display:block}.review-item{padding:13px;border-bottom:1px solid var(--line)}.good{color:var(--green)}.bad{color:var(--red)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
-@media(max-width:760px){.cards{grid-template-columns:1fr}.mode{min-height:0}.panel{padding:18px}.statgrid{grid-template-columns:1fr 1fr}.navtag{display:none}}
+body[data-theme="dark"]{--bg:#101827;--ink:#e8eef8;--muted:#a8b5c8;--line:#2c3b50;--panel:#182438;--soft:#202f45;--answer:#1b2a40;--topbar:#182438;--blue:#315d91;color-scheme:dark}
+body[data-theme="dark"] .panel,body[data-theme="dark"] .mode{box-shadow:0 12px 34px #00000020}
+body[data-theme="dark"] .answer:has(input:checked){background:#193c48;border-color:#16b8c5}
+body[data-theme="dark"] .level.easy{background:#18372c;border-color:#285c45}body[data-theme="dark"] .level.medium{background:#3b321d;border-color:#665326}body[data-theme="dark"] .level.hard{background:#40252b;border-color:#70404a}
+body[data-theme="dark"] .level p{color:#c0cad8}body[data-theme="dark"] button.secondary{background:#293b54;color:#e8eef8}
+body[data-theme="dark"] .topbar-inner{box-shadow:0 5px 18px #00000030}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.mode{min-height:0}.panel{padding:18px}.statgrid{grid-template-columns:1fr 1fr}.brand{font-size:17px}.topbar{padding:7px 10px}.topbar-inner{padding:7px 10px}}
 </style>
 </head>
 <body>
-<header><nav><div class="brand">OSON <span>HUQUQ</span></div><div class="navtag">Huquqiy bilim — ishonchli kelajak</div></nav>
+<div class="topbar"><div class="topbar-inner"><div class="brand">OSON <span>HUQUQ</span><span class="version">V0.1</span></div><button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Kun va tun rejimini almashtirish" title="Kun va tun rejimini almashtirish">☾</button></div></div>
+<header>
 <div class="hero"><h1>Bilimingizni sinang.<br>Natijangizni biling.</h1><p>Huquq fanidan testlar, sertifikat darajasidagi sinovlar va DTM formatidagi mashqlar — barchasi bir joyda.</p></div></header>
 <main>
 <section id="home">
@@ -79,5 +89,8 @@ function finish(){let correct=0,score=0,possible=0;items.forEach((q,i)=>{possibl
 function showHistory(){let h=JSON.parse(localStorage.getItem("oh_history")||"[]");document.getElementById("history").innerHTML=h.length?h.map(x=>'<div class="review-item"><b>'+x.name+'</b> — '+x.score+'/'+x.max+' ball ('+x.pct+'%) <span class="muted">· '+x.date+'</span></div>').join(""):"Hozircha natijalar yo‘q."}
 function goHome(){document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("home").classList.remove("hidden");showHistory()}
 function restart(){start(lastMode,difficulty)}
+function applyTheme(theme){document.body.dataset.theme=theme;const b=document.getElementById("themeToggle");if(b){b.textContent=theme==="dark"?"☀":"☾";b.title=theme==="dark"?"Kun rejimiga o‘tish":"Tun rejimiga o‘tish";b.setAttribute("aria-label",b.title)}localStorage.setItem("oh_theme",theme)}
+function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark")}
+applyTheme(localStorage.getItem("oh_theme")||"light");
 showHistory();
 </script></body></html>
