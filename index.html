@@ -212,7 +212,7 @@ let mode="",items=[],answers={},lastMode="",difficulty=1;
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function makeQ(q,subject,weight){return {...q,subject,weight}}
 function start(m,d=1){mode=m;lastMode=m;difficulty=d;answers={};items=[];
- if(m==="basic"){items=shuffle(mixBank).map(q=>makeQ(q,"Huquq",2));}
+ if(m==="basic"){items=mixBank.map(q=>makeQ(q,"Huquq",2));}
  if(m==="dtm"){for(let i=0;i<30;i++)items.push(makeQ(bank[i%bank.length],"Huquq",3.1));for(let i=0;i<30;i++)items.push(makeQ({q:["Choose the correct option: She ___ to school every day.","Choose the synonym of 'important'.","Complete: If I ___ time, I would help you."][i%3],a:[["go","goes","going","gone"][0],"goes","going","gone"],c:1,topic:"English",d:1},"Chet tili",2.1));const subjects=["Ona tili","Matematika","O‘zbekiston tarixi"];for(let s=0;s<3;s++)for(let i=0;i<10;i++)items.push(makeQ(bank[(i+s+3)%bank.length],subjects[s],1.1));}
  if(m==="cert"){items=Array.from({length:35},(_,i)=>makeQ(bank[i%bank.length],"Test savoli",i<12?0.5:i<25?0.8:1));}
  document.getElementById("home").classList.add("hidden");document.getElementById("homeHero").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examtitle").textContent=m==="basic"?"Aralash test":modes[m].title;document.getElementById("examtag").textContent=items.length+" savol";document.getElementById("finish").textContent=m==="cert"?"Test qismini yakunlash":"Natijani ko‘rish";render();
