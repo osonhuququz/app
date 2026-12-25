@@ -47,6 +47,31 @@ body[data-theme="dark"] .topbar-inner{box-shadow:0 5px 18px #00000030}
 @media(max-width:760px){header{width:calc(100% - 20px);margin:8px auto 0;padding:28px 22px 30px;border-radius:24px}.hero-kicker{font-size:10px;padding:6px 10px;margin-bottom:14px}.hero h1{font-size:clamp(29px,8vw,40px)}main{margin:18px auto 50px;padding:0 10px}.cards{grid-template-columns:1fr}.mode{min-height:0}.panel{padding:18px}.statgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:10px 6px;min-width:0;text-align:center}.stat strong{font-size:clamp(17px,4.8vw,23px);white-space:nowrap;letter-spacing:-.4px}.stat .small{font-size:12px;white-space:nowrap}.brand{font-size:17px}.topbar{padding:7px 10px}.topbar-inner{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.hero,header:before,header:after{animation:none!important}body,.theme-toggle,.switch,.switch-knob{transition:none!important}}
 
+/* Huquqshunoslar kutubxonasi */
+.guide-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:18px;padding:24px 26px;min-height:190px;border:1px solid #b9d5e8;border-radius:20px;background:linear-gradient(112deg,#102b53 0%,#164c72 55%,#167c83 100%);color:#fff;box-shadow:0 14px 32px #12395b20}
+.guide-card:before,.guide-card:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+.guide-card:before{width:230px;height:230px;right:18%;top:-170px;animation:guideGlow 9s ease-in-out infinite alternate}
+.guide-card:after{width:170px;height:170px;right:-65px;bottom:-115px;animation:guideGlow 7s ease-in-out infinite alternate-reverse}
+.guide-copy{max-width:560px}
+.guide-kicker{display:inline-block;margin-bottom:8px;color:#9de8e5;font-size:11px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase}
+.guide-card h2{margin:0 0 8px;font-size:clamp(21px,3vw,28px);line-height:1.2;letter-spacing:-.4px}
+.guide-card p{margin:0 0 17px;color:#d6eaf2;font-size:14px;max-width:480px}
+.guide-open{min-width:116px;padding:11px 20px;border:1px solid #ffffff65;border-radius:12px;background:#ffffff;color:#123b61;font-weight:850;box-shadow:0 6px 18px #061b352e;transition:transform .2s,box-shadow .2s}
+.guide-open:hover{filter:none;transform:translateY(-2px);box-shadow:0 10px 22px #061b3540}
+.guide-art{position:relative;flex:0 0 190px;height:142px;perspective:650px}
+.guide-book{position:absolute;bottom:15px;width:58px;height:88px;border:1px solid #ffffff80;border-left:6px solid #d6b46e;border-radius:5px 8px 8px 5px;box-shadow:5px 8px 14px #061b3550;transform-origin:left center;animation:guideBookFloat 3.8s ease-in-out infinite}
+.guide-book:before{content:"";position:absolute;inset:10px 7px;border:1px solid #ffffff85;border-radius:2px}
+.guide-book:after{content:"§";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:27px}
+.guide-book.one{left:18px;background:linear-gradient(145deg,#b44745,#782b39);transform:rotate(-13deg);animation-delay:-.8s}
+.guide-book.two{left:68px;height:105px;background:linear-gradient(145deg,#d1a64d,#8a5c24);transform:rotate(2deg);animation-delay:-1.8s}
+.guide-book.three{left:118px;background:linear-gradient(145deg,#278b83,#145b63);transform:rotate(13deg);animation-delay:-2.6s}
+.guide-pages{position:absolute;left:29px;bottom:8px;width:132px;height:13px;border-radius:3px;background:repeating-linear-gradient(0deg,#f8f1df 0 2px,#d9d0bc 2px 3px);transform:skewX(-12deg);box-shadow:0 5px 10px #061b3540}
+@keyframes guideBookFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -10px;rotate:2deg}}
+@keyframes guideGlow{from{transform:translate(0,0)}to{transform:translate(-15px,12px)}}
+@media(max-width:600px){.guide-card{padding:21px 19px;min-height:0;gap:8px}.guide-art{flex-basis:112px;height:115px;transform:scale(.78);transform-origin:center right;margin-left:-22px}.guide-book.one{left:0}.guide-book.two{left:42px}.guide-book.three{left:84px}.guide-pages{left:9px;width:120px}.guide-copy{min-width:0}.guide-card p{font-size:13px}.guide-open{min-width:105px}}
+@media(prefers-reduced-motion:reduce){.guide-book,.guide-card:before,.guide-card:after{animation:none!important}.guide-open{transition:none!important}}
+
+
 
 #result{padding-top:14px}
 </style>
@@ -61,9 +86,11 @@ body[data-theme="dark"] .topbar-inner{box-shadow:0 5px 18px #00000030}
 <section id="home">
 <div class="cards">
 <article class="mode"><h2>Huquq aralash testlar</h2><p>Huquqshunoslik fanining turli mavzularidan 30 ta aralash savol.</p><button onclick="openTestsets()">Boshlash</button></article>
-
-
 </div>
+<article class="guide-card" aria-label="Huquqshunoslar kutubxonasi">
+  <div class="guide-copy"><span class="guide-kicker">Bilim va qonunlar olami</span><h2>Huquqshunoslar kutubxonasi</h2><p>Huquqiy bilimlarni chuqurlashtirish uchun qo‘llanmalar.</p><button class="guide-open" type="button">Ochish</button></div>
+  <div class="guide-art" aria-hidden="true"><span class="guide-book one"></span><span class="guide-book two"></span><span class="guide-book three"></span><span class="guide-pages"></span></div>
+</article>
 </section>
 <section id="exam" class="panel hidden">
 <div class="row exam-top"><div class="exam-heading"><h2 id="examtitle" class="exam-title">Oson daraja</h2><span id="examtag">30 savol</span></div><div class="exam-tools"><button class="exit-btn" onclick="goHome()">Chiqish</button></div></div>
