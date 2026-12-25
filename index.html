@@ -66,7 +66,7 @@ body[data-theme="dark"] .result-pop-card.green{background:#18372c;border-color:#
 <main>
 <section id="home">
 <div class="cards">
-<article class="mode"><h2>Huquq aralash testlar</h2><p>Huquqshunoslik fanining turli mavzularidan 30 ta aralash savol. Maksimal natija — 60 ball.</p><button onclick="start('basic',1)">Boshlash</button></article>
+<article class="mode"><h2>Huquq aralash testlar</h2><p>Huquqshunoslik fanining turli mavzularidan 30 ta aralash savol.</p><button onclick="start('basic',1)">Boshlash</button></article>
 
 
 </div>
@@ -203,7 +203,7 @@ function start(m,d=1){mode=m;lastMode=m;difficulty=d;answers={};items=[];
  if(m==="basic"){items=shuffle(mixBank).map(q=>makeQ(q,"Huquq",2));}
  if(m==="dtm"){for(let i=0;i<30;i++)items.push(makeQ(bank[i%bank.length],"Huquq",3.1));for(let i=0;i<30;i++)items.push(makeQ({q:["Choose the correct option: She ___ to school every day.","Choose the synonym of 'important'.","Complete: If I ___ time, I would help you."][i%3],a:[["go","goes","going","gone"][0],"goes","going","gone"],c:1,topic:"English",d:1},"Chet tili",2.1));const subjects=["Ona tili","Matematika","O‘zbekiston tarixi"];for(let s=0;s<3;s++)for(let i=0;i<10;i++)items.push(makeQ(bank[(i+s+3)%bank.length],subjects[s],1.1));}
  if(m==="cert"){items=Array.from({length:35},(_,i)=>makeQ(bank[i%bank.length],"Test savoli",i<12?0.5:i<25?0.8:1));}
- document.getElementById("home").classList.add("hidden");document.getElementById("homeHero").classList.add("hidden");hideLevels();document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examtitle").textContent=m==="basic"?"Aralash test":modes[m].title;document.getElementById("examtag").textContent=items.length+" savol";document.getElementById("finish").textContent=m==="cert"?"Test qismini yakunlash":"Natijani ko‘rish";render();
+ document.getElementById("home").classList.add("hidden");document.getElementById("homeHero").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examtitle").textContent=m==="basic"?"Aralash test":modes[m].title;document.getElementById("examtag").textContent=items.length+" savol";document.getElementById("finish").textContent=m==="cert"?"Test qismini yakunlash":"Natijani ko‘rish";render();
 }
 function render(){const root=document.getElementById("questions");root.innerHTML="";items.forEach((q,i)=>{const d=document.createElement("div");d.className="question";d.innerHTML='<h3>'+(i+1)+'. '+q.q+' <span class="pill">'+(q.weight||2)+' ball</span></h3><div class="answers">'+q.a.map((a,j)=>'<label class="answer"><input type="radio" name="q'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'><span>'+String.fromCharCode(65+j)+') '+a+'</span></label>').join("")+'</div>';d.querySelectorAll("input").forEach(x=>x.addEventListener("change",()=>{answers[i]=Number(x.value);updateProgress()}));root.appendChild(d)});if(mode==="cert"){const note=document.createElement("div");note.className="task";note.innerHTML="<b>Eslatma:</b> Bu dastlabki namuna versiyasida 35 ta test qismi ishlaydi. Kazus va yozma topshiriqlar keyingi bosqichda alohida baholash mezonlari bilan qo‘shiladi.";root.appendChild(note)}updateProgress()}
 function updateProgress(){const n=Object.keys(answers).length;document.getElementById("bar").style.width=(n/items.length*100)+"%";document.getElementById("counter").textContent=n+" / "+items.length+" ta javob belgilandi"}
