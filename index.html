@@ -41,7 +41,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 18px}.panel{background:var
 .mode-open:hover{background:#cbc9f2;transform:translateY(-1px)}
 @keyframes modeMarkDrift{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-7px,0) rotate(2deg)}}
 @keyframes modeGlow{from{transform:translate3d(-7px,0,0) scale(.92);opacity:.55}to{transform:translate3d(12px,9px,0) scale(1.12);opacity:1}}
-@media(max-width:600px){.mode{padding:15px 14px 13px;gap:11px}.mode h2{font-size:24px}.mode p{font-size:13px}.mode-mark{right:14px;top:15px;width:46px;height:46px}.mode-copy{padding-right:56px}}
+@media(max-width:600px){.mode{padding:15px 14px 13px;gap:11px}.mode h2{font-size:24px}.mode p{font-size:13px}.mode-mark{right:14px;top:15px;width:46px;height:46px}.mode-copy{padding-right:56px}.mode p{padding-right:56px}}
 @media(prefers-reduced-motion:reduce){.mode:before,.mode:after,.mode-mark{animation:none!important}.mode-open{transition:none!important}}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.level{border:1px solid var(--line);border-radius:16px;padding:14px;min-height:145px;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 22px #16375a0a}.level .ico{font-size:30px}.level h3{margin:0;font-size:20px}.level p{margin:0 0 5px;font-size:13px;color:#526174;flex:1}.level.easy{background:#eaf8ef;border-color:#c7ebd2}.level.medium{background:#fff6e3;border-color:#f5e2b3}.level.hard{background:#fff0f0;border-color:#f1cccc}.level.easy button{background:#16834a}.level.medium button{background:#a66a00}.level.hard button{background:#c43d4d}
 @media(max-width:760px){.levels{grid-template-columns:1fr}.level-window{max-height:90vh;overflow:auto}}
@@ -104,7 +104,6 @@ body[data-theme="dark"] .topbar-inner{box-shadow:0 5px 18px #00000030}
   <p>Huquqshunoslik fanining turli mavzularidan 30 ta aralash savol.</p>
   <button class="mode-open" onclick="openTestsets()">Boshlash</button>
 </article>
-</div>
 <article class="guide-card" aria-label="Huquqshunoslar kutubxonasi">
   <div class="guide-top">
     <div class="guide-copy"><h2><span>Huquqshunoslar</span><span>kutubxonasi</span></h2></div>
@@ -117,6 +116,7 @@ body[data-theme="dark"] .topbar-inner{box-shadow:0 5px 18px #00000030}
   <p>Huquqiy bilimlaringizni kengaytirish uchun foydali qo‘llanmalar.</p>
   <button class="guide-open" type="button">Ochish</button>
 </article>
+</div>
 </section>
 <section id="exam" class="panel hidden">
 <div class="row exam-top"><div class="exam-heading"><h2 id="examtitle" class="exam-title">Oson daraja</h2><span id="examtag">30 savol</span></div><div class="exam-tools"><button class="exit-btn" onclick="goHome()">Chiqish</button></div></div>
