@@ -1382,6 +1382,7 @@ function showHomePage(){
   document.getElementById("profilePage").classList.add("hidden");
   document.getElementById("home").classList.remove("hidden");
   document.getElementById("homeHero").classList.remove("hidden");
+  document.getElementById("bottomNav").classList.remove("hidden");
   document.getElementById("exam").classList.add("hidden");
   document.getElementById("result").classList.add("hidden");
   document.getElementById("navHome").classList.add("active");
@@ -1441,7 +1442,7 @@ async function handleProfileAuth(event){
   finally{submit.disabled=false;submit.textContent=profileAuthMode==="login"?"Kirish":"Hisob yaratish"}
 }
 async function checkUsernameField(inputId,messageId){
-  if(!supabaseClient)return;
+  if(!supabaseClient||(inputId==="profileAuthUsername"&&profileAuthMode==="login"))return;
   const value=document.getElementById(inputId).value.trim();
   if(!/^[A-Za-z0-9]{3,24}$/.test(value)){profileMessage(messageId,"Username 3–24 ta lotin harfi yoki raqamidan iborat bo‘lsin.","error");return}
   const {data,error}=await supabaseClient.from("profiles").select("id").ilike("username",value).maybeSingle();
@@ -1469,6 +1470,7 @@ async function loadOwnProfile(){
   const premium=sub&&sub.plan==="premium"&&sub.status==="active";
   document.getElementById("profilePlanName").textContent=premium?"Oson Huquq Premium":"Oson Huquq";
   document.getElementById("profilePlanStatus").textContent=premium?"Premium obuna faol":"Bepul profil";
+  document.querySelector(".profile-subscription button").textContent=premium?"Obuna faol":"Obuna bo‘lish";
   document.getElementById("profileRelations").classList.add("hidden");
 }
 async function refreshProfileStats(){
@@ -1491,7 +1493,7 @@ async function saveProfileChanges(){
     if(username.toLowerCase()!==currentProfile.username.toLowerCase()){
       await usernameAuthRequest({action:"change_username",username});
     }
-    const {error}=await supabaseClient.from("profiles").update({display_name,bio,updated_at:new Date().toISOString()}).eq("id",currentProfile.id);
+    const {error}=await supabaseClient.from("profiles").update({display_name,bio}).eq("id",currentProfile.id);
     if(error)throw error;
     profileMessage("profileEditMessage","Profil saqlandi.","success");
     await loadOwnProfile();
