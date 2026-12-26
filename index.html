@@ -154,6 +154,42 @@ body[data-theme="dark"] #guideReaderBackdrop .guide-marker{background:#806b1b;co
 body[data-theme="dark"] .guide-reader-intro{background:linear-gradient(120deg,#203b5a,#1d4945);color:#e7f4ff}
 body[data-theme="dark"] .guide-chapter h3{background:color-mix(in srgb,var(--chapter) 22%,#182438);color:#e0eaff}
 
+
+/* Final override: haqiqiy to‘liq ekranli qo‘llanma sahifasi */
+html:has(body.guide-reading),body.guide-reading{height:100%;overflow:hidden!important}
+body.guide-reading{margin:0!important;padding:0!important;background:var(--bg)!important}
+body.guide-reading #guideReaderBackdrop.guide-page{position:fixed!important;inset:0!important;z-index:99999!important;display:block!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:var(--panel)!important;backdrop-filter:none!important}
+body.guide-reading #guideReaderBackdrop.guide-page.hidden{display:none!important}
+body.guide-reading #guideReaderBackdrop .guide-reader{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;background:var(--panel)!important}
+body.guide-reading #guideReaderBackdrop .guide-reader-head{position:relative!important;top:auto!important;flex:0 0 auto!important;width:100%!important;margin:0!important;padding:14px clamp(16px,4vw,42px)!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:var(--panel)!important;box-shadow:0 3px 12px #00000012!important}
+body.guide-reading #guideReaderBackdrop .guide-reader-content{display:block!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important;height:calc(100dvh - 82px)!important;max-height:none!important;margin:0!important;padding:18px clamp(16px,4vw,42px) 56px!important;overflow-y:auto!important;overscroll-behavior:contain!important;border:0!important;border-radius:0!important}
+body.guide-reading #guideReaderBackdrop .guide-reader-intro{border-radius:8px!important;background:#e9eef4!important;color:#25374b!important}
+body.guide-reading #guideReaderBackdrop .guide-chapter{margin:16px 0!important;padding:16px!important;border:1px solid var(--line)!important;border-left:4px solid var(--chapter)!important;border-radius:8px!important;box-shadow:none!important}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-1{--chapter:#6685a8;--softchapter:#e9eef4}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-2{--chapter:#638f89;--softchapter:#e9f1ef}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-3{--chapter:#81799b;--softchapter:#efedf4}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-4{--chapter:#a18468;--softchapter:#f3eee8}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-5{--chapter:#64899c;--softchapter:#eaf0f3}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-6{--chapter:#9a7882;--softchapter:#f3ecef}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-7{--chapter:#7d8966;--softchapter:#eef1e9}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-8{--chapter:#8c8069;--softchapter:#f1eee8}
+body.guide-reading #guideReaderBackdrop .guide-chapter.chapter-9{--chapter:#737f9c;--softchapter:#eceff4}
+body.guide-reading #guideReaderBackdrop .guide-chapter h3,body.guide-reading #guideReaderBackdrop .guide-section-title{border-radius:6px!important;background:var(--softchapter)!important;color:var(--chapter)!important}
+body.guide-reading #guideReaderBackdrop .guide-clause h4{color:var(--chapter)!important}
+body.guide-reading #guideReaderBackdrop .guide-explain{border-radius:7px!important;background:var(--soft)!important}
+body.guide-reading #guideReaderBackdrop .guide-reader-close{border-radius:7px!important}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-reader-intro{background:#202e40!important;color:#e4ebf3!important}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-1{--softchapter:#263447}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-2{--softchapter:#263b39}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-3{--softchapter:#332f40}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-4{--softchapter:#40372e}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-5{--softchapter:#283a43}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-6{--softchapter:#403139}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-7{--softchapter:#343b2d}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-8{--softchapter:#3c382f}
+body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapter-9{--softchapter:#30384a}
+@media(max-width:600px){body.guide-reading #guideReaderBackdrop .guide-reader-head{padding:12px 14px!important}body.guide-reading #guideReaderBackdrop .guide-reader-content{height:calc(100dvh - 78px)!important;padding:12px 12px 42px!important}body.guide-reading #guideReaderBackdrop .guide-chapter{margin:12px 0!important;padding:12px!important}}
+
 </style>
 </head>
 <body>
