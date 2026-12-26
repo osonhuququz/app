@@ -95,7 +95,8 @@ body[data-theme="dark"] .topbar-inner{box-shadow:0 5px 18px #00000030}
 
 #guideSetsBackdrop .guide-ready{opacity:1;filter:none;background:linear-gradient(125deg,#294875,#376d91 55%,#237a70);border:1px solid #8de0d2;box-shadow:0 12px 28px #102b3b38}
 #guideSetsBackdrop .guide-ready .guide-entry-date{color:#e0f5ff}
-#guideSetsBackdrop .guide-ready .guide-entry-mark{color:#ffe36d;animation:none}
+#guideSetsBackdrop .guide-ready .guide-entry-mark{color:#ffe36d;transform-origin:50% 65%;animation:guideBookDrift 4.8s ease-in-out infinite!important;filter:drop-shadow(0 5px 7px #10243b88)}
+@media(prefers-reduced-motion:reduce){#guideSetsBackdrop .guide-ready .guide-entry-mark{animation:none!important}}
 #guideSetsBackdrop .guide-ready .guide-entry-divider{background:#ffe36d}
 #guideSetsBackdrop .guide-ready .guide-entry-button{background:#ffe36d;color:#263b59}
 #guideReaderBackdrop{z-index:2500;align-items:flex-start;overflow-y:auto;padding:12px}
