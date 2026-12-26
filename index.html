@@ -434,6 +434,22 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 .avatar-zoom input{width:100%;accent-color:var(--blue)}
 .profile-user-meta p:empty{display:none}
 
+
+.profile-avatar-button{position:relative;overflow:visible}
+.profile-avatar-plus{right:-5px;bottom:-5px;width:42px;height:42px;border:0;background:transparent;color:transparent;font-size:0}
+.profile-avatar-edit-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:transparent;color:transparent;font-size:0}
+.profile-avatar-edit-icon:before{content:"";position:absolute;width:29px;height:29px;border-radius:50%;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 7px #0002}
+.profile-avatar-edit-icon:after{content:"✎";position:relative;z-index:1;color:var(--ink);font-size:16px;line-height:1;font-weight:800}
+.profile-modal-avatar-area .profile-avatar-button{width:94px;height:94px;flex-basis:94px}
+.profile-modal-avatar-area .profile-avatar-plus{right:-8px;bottom:-8px;width:46px;height:46px}
+.profile-logout-danger{display:block;width:100%;margin-top:23px;padding:12px 14px;border:1px solid #d84b4b;border-radius:12px;background:transparent;color:#d84b4b;font-size:14px;font-weight:850;cursor:pointer}
+.profile-logout-danger:active,.profile-logout-confirm:active{transform:scale(.98)}
+.profile-confirm-card{width:min(100%,350px)}
+.profile-confirm-card p{margin:4px 0 20px;color:var(--muted);font-size:14px;line-height:1.5}
+.profile-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-confirm-actions button{min-height:42px;border-radius:11px;font-weight:800}
+.profile-logout-confirm{border:1px solid #d84b4b;background:#d84b4b;color:#fff}
+
 </style>
 </head>
 <body>
@@ -994,7 +1010,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
     <div class="profile-panel">
       <h2 class="profile-title">Profil</h2>
       <div class="profile-head">
-        <button id="profileAvatar" class="profile-avatar profile-avatar-button" type="button" onclick="toggleProfileEdit()" aria-label="Profil rasmini o‘zgartirish"><span id="profileAvatarFallback">O</span><span class="profile-avatar-plus">+</span></button>
+        <button id="profileAvatar" class="profile-avatar profile-avatar-button" type="button" onclick="toggleProfileEdit()" aria-label="Profil rasmini o‘zgartirish"><span id="profileAvatarFallback">O</span><span class="profile-avatar-plus profile-avatar-edit-icon" aria-hidden="true">✎</span></button>
         <div class="profile-user-meta"><h2 id="profileUsername">@username</h2><p id="profileDisplayName"></p></div>
       </div>
       <div class="profile-stats">
@@ -1003,10 +1019,6 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
         <button class="profile-stat" type="button" onclick="openProfileList('following')"><strong id="profileFollowingCount">0</strong><span>Kuzatilmoqda</span></button>
       </div>
       <div id="profileRelations" class="profile-list-panel hidden"></div>
-      <div class="profile-actions">
-        <button class="secondary" type="button" onclick="toggleProfileEdit()">Profilni tahrirlash</button>
-        <button class="secondary" type="button" onclick="profileSignOut()">Chiqish</button>
-      </div>
     </div>
 
     <div class="profile-panel">
@@ -1020,12 +1032,22 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 <div id="profileEditModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle" onclick="if(event.target===this)closeProfileEdit()">
  <div class="profile-modal-card">
   <div class="profile-modal-head"><h3 id="profileEditTitle">Profilni tahrirlash</h3><button type="button" class="profile-modal-close" onclick="closeProfileEdit()">×</button></div>
-  <div class="profile-modal-avatar-area"><button id="profileEditAvatar" class="profile-avatar profile-avatar-button" type="button" onclick="openAvatarPicker()"><span id="profileEditAvatarFallback">+</span><span class="profile-avatar-plus">+</span></button><span>Rasm qo‘shish</span><input id="profileAvatarFile" class="hidden" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleAvatarSelection(event)"></div>
+  <div class="profile-modal-avatar-area"><button id="profileEditAvatar" class="profile-avatar profile-avatar-button" type="button" onclick="openAvatarPicker()"><span id="profileEditAvatarFallback">+</span><span class="profile-avatar-plus profile-avatar-edit-icon" aria-hidden="true">✎</span></button><span>Rasm qo‘shish</span><input id="profileAvatarFile" class="hidden" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleAvatarSelection(event)"></div>
   <label class="profile-field"><span>Ism</span><input id="profileNewDisplayName" maxlength="50" type="text"></label>
   <label class="profile-field"><span>Username</span><input id="profileNewUsername" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9]{3,24}" onblur="checkUsernameField('profileNewUsername','profileEditMessage')"></label>
   <button class="profile-primary" type="button" onclick="saveProfileChanges()">Saqlash</button><p id="profileEditMessage" class="profile-message" aria-live="polite"></p>
+  <button class="profile-logout-danger" type="button" onclick="openSignOutConfirm()">Chiqish</button>
  </div>
 </div>
+
+<div id="profileSignOutConfirm" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileSignOutTitle">
+ <div class="profile-modal-card profile-confirm-card">
+  <div class="profile-modal-head"><h3 id="profileSignOutTitle">Hisobdan chiqish</h3></div>
+  <p>Haqiqatan ham hisobingizdan chiqmoqchimisiz?</p>
+  <div class="profile-confirm-actions"><button type="button" class="secondary" onclick="closeSignOutConfirm()">Bekor qilish</button><button type="button" class="profile-logout-confirm" onclick="confirmProfileSignOut()">Chiqish</button></div>
+ </div>
+</div>
+
 <div id="avatarCropModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="avatarCropTitle">
  <div class="profile-modal-card avatar-crop-card">
   <div class="profile-modal-head"><h3 id="avatarCropTitle">Rasmni sozlash</h3><button type="button" class="profile-modal-close" onclick="closeAvatarCrop()">×</button></div>
@@ -1553,6 +1575,11 @@ async function saveProfileChanges(){
   await loadOwnProfile();pendingAvatarBlob=null;closeProfileEdit();
  }catch(error){profileMessage("profileEditMessage",error.message||"Profil saqlanmadi.","error")}
  finally{button.disabled=false;button.textContent="Saqlash"}
+}
+function openSignOutConfirm(){document.getElementById("profileSignOutConfirm").classList.remove("hidden")}
+function closeSignOutConfirm(){document.getElementById("profileSignOutConfirm").classList.add("hidden")}
+async function confirmProfileSignOut(){
+ closeSignOutConfirm();closeProfileEdit();await profileSignOut();
 }
 async function profileSignOut(){
   if(supabaseClient)await supabaseClient.auth.signOut();
