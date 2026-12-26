@@ -400,13 +400,7 @@ body{padding-bottom:74px}
 .profile-stat span{font-size:11px;color:var(--muted);font-weight:700}
 .profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .profile-actions button{min-height:40px;font-size:13px}
-.profile-subscription{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(120deg,#20374a,#234f59);color:#f3f8f7;border-radius:15px;padding:14px;margin-top:12px}
-.profile-subscription p{margin:3px 0 0;color:#c1d4d5;font-size:12px}
-.profile-subscription button{background:#9bd5c6;color:#203a3b;white-space:nowrap;font-size:12px;padding:9px 12px}
 .profile-section-title{font-size:16px;font-weight:850;margin:0 0 10px}
-.profile-search-row{display:flex;gap:8px}
-.profile-search-row input{min-width:0;flex:1;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--bg);color:var(--ink);font:inherit}
-.profile-search-row button{font-size:12px;padding:9px 12px}
 .profile-user-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .profile-user-row:last-child{border-bottom:0}
 .profile-mini-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--blue);font-weight:850}
@@ -1008,6 +1002,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
         <button class="profile-stat" type="button" onclick="openProfileList('followers')"><strong id="profileFollowerCount">0</strong><span>Obunachilar</span></button>
         <button class="profile-stat" type="button" onclick="openProfileList('following')"><strong id="profileFollowingCount">0</strong><span>Kuzatilmoqda</span></button>
       </div>
+      <div id="profileRelations" class="profile-list-panel hidden"></div>
       <div class="profile-actions">
         <button class="secondary" type="button" onclick="toggleProfileEdit()">Profilni tahrirlash</button>
         <button class="secondary" type="button" onclick="profileSignOut()">Chiqish</button>
@@ -1566,18 +1561,6 @@ async function profileSignOut(){
   document.getElementById("profileAuthBox").classList.remove("hidden");
   profileMessage("profileAuthMessage","Hisobdan chiqildi.","success");
 }
-async function searchProfiles(){
-  if(!supabaseClient||!currentProfile)return;
-  const q=document.getElementById("profileSearchInput").value.trim();
-  const root=document.getElementById("profileSearchResults");root.classList.remove("hidden");root.textContent="";
-  if(!q){root.textContent="Qidirish uchun username kiriting.";return}
-  const {data,error}=await supabaseClient.from("profiles").select("id,username,display_name").ilike("username",q.replace(/[\\%_]/g,"")+"%").neq("id",currentProfile.id).limit(20);
-  if(error){root.textContent="Qidirishda xatolik yuz berdi.";return}
-  if(!data.length){root.textContent="Foydalanuvchi topilmadi.";return}
-  const {data:myFollows}=await supabaseClient.from("follows").select("following_id").eq("follower_id",currentProfile.id);
-  const followed=new Set((myFollows||[]).map(x=>x.following_id));
-  data.forEach(user=>root.appendChild(makeProfileUserRow(user,followed.has(user.id))));
-}
 function makeProfileUserRow(user,isFollowing){
   const row=document.createElement("div");row.className="profile-user-row";
   const avatar=document.createElement("div");avatar.className="profile-mini-avatar";avatar.textContent=(user.display_name||user.username).charAt(0).toUpperCase();
@@ -1596,7 +1579,6 @@ async function toggleFollow(targetId,shouldFollow,button){
   button.disabled=false;
   if(result.error){profileMessage("subscriptionMessage","Obuna amalida xatolik yuz berdi.");return}
   await refreshProfileStats();
-  if(document.getElementById("profileSearchInput").value.trim())await searchProfiles();
   const panel=document.getElementById("profileRelations");
   if(!panel.classList.contains("hidden"))await openProfileList(panel.dataset.kind);
 }
