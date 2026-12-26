@@ -529,21 +529,30 @@ const guideGroups={adv:["Advokatura",["a1","a2","a3"]],pro:["Prokuratura",["p1",
 function openCareerGuide(id){
  const group=guideGroups[id];if(!group)return;
  closeGuideSets();
- const content=document.querySelector('#guideReaderBackdrop .guide-reader-content');
- const d=document.getElementById('careerGuideDynamic');
- content.classList.add('hidden');d.classList.remove('hidden');
- document.querySelector('#guideReaderBackdrop .guide-reader-head h2').textContent=group[0];
- const labels=['Asosiy tushunchalar','Amaliy faoliyat','Muhim talablar'];
- d.innerHTML='<div class="guide-reader-intro"><strong>'+group[0]+' bo‘yicha to‘liq qo‘llanma</strong><p>Ushbu yo‘nalishning asosiy mavzulari bir joyga jamlandi. Har bir mavzuni ketma-ket o‘qib, kasb va uning qonuniy asoslari haqida yaxlit tushunchaga ega bo‘lish mumkin.</p></div>'+group[1].map(key=>{const g=careerGuideData[key];return '<article class="guide-chapter chapter-1"><h3>'+g[0]+'</h3><p>'+g[1]+'</p>'+g[2].map((t,i)=>'<section class="guide-clause"><h4>'+labels[i]+'</h4><p>'+t+'</p></section>').join('')+'</article>'}).join('');
  const backdrop=document.getElementById('guideReaderBackdrop');
+ const reader=backdrop.querySelector('.guide-reader');
+ const content=reader.querySelector(':scope > .guide-reader-content:not(#careerGuideDynamic)');
+ const d=document.getElementById('careerGuideDynamic');
+ const head=backdrop.querySelector('.guide-reader-head h2');
+ const labels=['Asosiy tushunchalar','Amaliy faoliyat','Muhim talablar'];
+ const chapters=group[1].map(key=>{
+  const g=careerGuideData[key];
+  if(!Array.isArray(g)||!Array.isArray(g[2]))return '';
+  return '<article class="guide-chapter chapter-1"><h3>'+g[0]+'</h3><p>'+g[1]+'</p>'+g[2].map((t,i)=>'<section class="guide-clause"><h4>'+labels[i]+'</h4><p>'+t+'</p></section>').join('')+'</article>';
+ }).join('');
+ d.innerHTML='<div class="guide-reader-intro"><strong>'+group[0]+' bo‘yicha to‘liq qo‘llanma</strong><p>Ushbu yo‘nalishning asosiy mavzulari bir joyga jamlandi. Har bir mavzuni ketma-ket o‘qib, kasb va uning qonuniy asoslari haqida yaxlit tushunchaga ega bo‘lish mumkin.</p></div>'+chapters;
+ content.classList.add('hidden');content.style.display='none';
+ d.classList.remove('hidden');d.style.display='block';
+ d.scrollTop=0;head.textContent=group[0];
  backdrop.classList.remove('hidden');document.body.classList.add('guide-reading');document.body.style.overflow='hidden';
  resetGuideScrollAfterRender();
 }
 function openAdliyaGuide(){
  closeGuideSets();
- const content=document.querySelector('#guideReaderBackdrop .guide-reader-content');
+ const reader=document.querySelector('#guideReaderBackdrop .guide-reader');
+ const content=reader.querySelector(':scope > .guide-reader-content:not(#careerGuideDynamic)');
  const dynamic=document.getElementById('careerGuideDynamic');
- dynamic.classList.add('hidden');content.classList.remove('hidden');
+ dynamic.classList.add('hidden');dynamic.style.display='none';content.classList.remove('hidden');content.style.display='block';
  document.getElementById('guideReaderBackdrop').classList.remove('hidden');
  document.body.classList.add('guide-reading');document.body.style.overflow='hidden';
  resetGuideScrollAfterRender();
@@ -552,7 +561,10 @@ function closeAdliyaGuide(){
  resetGuideScroll();
  document.getElementById('guideReaderBackdrop').classList.add('hidden');
  document.getElementById('careerGuideDynamic').classList.add('hidden');
- document.querySelector('#guideReaderBackdrop .guide-reader-content').classList.remove('hidden');
+ const reader=document.querySelector('#guideReaderBackdrop .guide-reader');
+ const staticContent=reader.querySelector(':scope > .guide-reader-content:not(#careerGuideDynamic)');
+ staticContent.classList.remove('hidden');staticContent.style.display='block';
+ const dynamic=document.getElementById('careerGuideDynamic');dynamic.classList.add('hidden');dynamic.style.display='none';
  document.querySelector('#guideReaderBackdrop .guide-reader-head h2').textContent='Adliya vazirligi to‘g‘risida';
  document.body.classList.remove('guide-reading');document.body.style.overflow='';
  window.scrollTo(0,0);
