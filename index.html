@@ -477,6 +477,7 @@ const careerGuideData={"a1":["Advokat kim?","Advokatura fuqarolar va tashkilotla
 function openCareerGuide(id){
  const g=careerGuideData[id];if(!g)return;closeGuideSets();
  const content=document.querySelector('#guideReaderBackdrop .guide-reader-content');
+ content.scrollTop=0;document.getElementById('guideReaderBackdrop').scrollTop=0;document.getElementById('careerGuideDynamic').scrollTop=0;
  content.classList.add('hidden');
  const d=document.getElementById('careerGuideDynamic');d.classList.remove('hidden');
  document.querySelector('#guideReaderBackdrop .guide-reader-head h2').textContent=g[0];
@@ -485,8 +486,8 @@ function openCareerGuide(id){
  const backdrop=document.getElementById('guideReaderBackdrop');
  backdrop.classList.remove('hidden');document.body.classList.add('guide-reading');document.body.style.overflow='hidden';window.scrollTo({top:0,behavior:'instant'});
 }
-function openAdliyaGuide(){closeGuideSets();document.getElementById("guideReaderBackdrop").classList.remove("hidden");document.body.classList.add("guide-reading");document.body.style.overflow="hidden";window.scrollTo({top:0,behavior:"instant"})}
-function closeAdliyaGuide(){document.getElementById("guideReaderBackdrop").classList.add("hidden");document.getElementById("careerGuideDynamic").classList.add("hidden");document.querySelector("#guideReaderBackdrop .guide-reader-content").classList.remove("hidden");document.querySelector("#guideReaderBackdrop .guide-reader-head h2").textContent="Adliya vazirligi to‘g‘risida";document.body.classList.remove("guide-reading");document.body.style.overflow=""}
+function openAdliyaGuide(){closeGuideSets();document.querySelector("#guideReaderBackdrop .guide-reader-content").scrollTop=0;document.getElementById("guideReaderBackdrop").scrollTop=0;document.getElementById("careerGuideDynamic").scrollTop=0;document.getElementById("guideReaderBackdrop").classList.remove("hidden");document.body.classList.add("guide-reading");document.body.style.overflow="hidden";window.scrollTo({top:0,behavior:"instant"})}
+function closeAdliyaGuide(){document.querySelector("#guideReaderBackdrop .guide-reader-content").scrollTop=0;document.getElementById("careerGuideDynamic").scrollTop=0;document.getElementById("guideReaderBackdrop").scrollTop=0;document.getElementById("guideReaderBackdrop").classList.add("hidden");document.getElementById("careerGuideDynamic").classList.add("hidden");document.querySelector("#guideReaderBackdrop .guide-reader-content").classList.remove("hidden");document.querySelector("#guideReaderBackdrop .guide-reader-head h2").textContent="Adliya vazirligi to‘g‘risida";document.body.classList.remove("guide-reading");document.body.style.overflow=""}
 function adliyaGuideBackdropClose(e){if(e.target.id==="guideReaderBackdrop")closeAdliyaGuide()}
 
 function chooseTestset(n){closeTestsets();if(n===1)start("basic",1);if(n===2)start("set2",1)}
