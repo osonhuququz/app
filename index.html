@@ -475,7 +475,7 @@ function openCareerGuide(id){
  const d=document.getElementById('careerGuideDynamic');d.classList.remove('hidden');
  document.querySelector('#guideReaderBackdrop .guide-reader-head h2').textContent=g[0];
  const colors=['chapter-1','chapter-2','chapter-3'];
- d.innerHTML='<div class="guide-reader-intro"><strong>O‘quv qo‘llanma</strong><p>'+g[1]+'</p><p>Abituriyentlar uchun sodda tilda tayyorlangan tushuntirish.</p></div>'+g[2].map((t,i)=>'<article class="guide-chapter '+colors[i]+'"><h3>'+['Asosiy tushuncha','Vazifalar va amaliyot','Muhim jihatlar'][i]+'</h3><div class="guide-clause"><p>'+t+'</p><p class="guide-explain"><b>Sodda izoh:</b> '+['Bu mavzuning asosiy mazmuni va huquqiy mohiyatini anglatadi.','Bu qoida yoki vazifa amaliyotda qanday ishlashini tushuntiradi.','Bu jihatni eslab qolish abituriyent uchun muhim.'][i]+'</p></div></article>').join('');
+ d.innerHTML='<div class="guide-reader-intro"><strong>O‘quv qo‘llanma</strong><p>'+g[1]+'</p><p>Abituriyentlar uchun sodda tilda tayyorlangan tushuntirish.</p></div>'+g[2].map((t,i)=>'<article class="guide-chapter '+colors[i]+'"><h3>'+['Asosiy tushunchalar','Amaliy faoliyat','Muhim talablar'][i]+'</h3><div class="guide-clause"><p>'+t+'</p></div></article>').join('');
  document.getElementById('guideReaderBackdrop').classList.remove('hidden');document.body.classList.add('guide-reading');document.body.style.overflow='hidden';window.scrollTo({top:0,behavior:'instant'});
 }
 function openAdliyaGuide(){closeGuideSets();document.getElementById("guideReaderBackdrop").classList.remove("hidden");document.body.classList.add("guide-reading");document.body.style.overflow="hidden";window.scrollTo({top:0,behavior:"instant"})}
