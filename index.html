@@ -1530,7 +1530,7 @@ function renderEditAvatar(url,fallback){
  const el=document.getElementById("profileEditAvatar");el.replaceChildren();
  if(url){const img=document.createElement("img");img.src=url;img.alt="Profil rasmi";el.appendChild(img)}
  else{const span=document.createElement("span");span.id="profileEditAvatarFallback";span.textContent=fallback;el.appendChild(span)}
- const plus=document.createElement("span");plus.className="profile-avatar-plus";plus.textContent="+";el.appendChild(plus);
+ const plus=document.createElement("span");plus.className="profile-avatar-edit-icon";plus.textContent="✎";el.appendChild(plus);
 }
 function openAvatarPicker(){document.getElementById("profileAvatarFile").click()}
 function handleAvatarSelection(event){
