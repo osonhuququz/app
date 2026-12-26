@@ -240,6 +240,27 @@ body:not([data-theme="dark"]).guide-reading #guideReaderBackdrop .guide-chapter.
 #guideReaderBackdrop .guide-reader{display:flex;flex-direction:column;min-height:0}
 #guideReaderBackdrop .guide-reader-content{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #guideReaderBackdrop .guide-reader-content.hidden{display:none!important}
+
+/* Mobil qo‘llanma o‘qish: yagona aylantirish oynasi */
+body.guide-reading #guideReaderBackdrop{
+ position:fixed!important;inset:0!important;height:100dvh!important;overflow:hidden!important;
+}
+body.guide-reading #guideReaderBackdrop .guide-reader{
+ display:block!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;
+ min-height:0!important;overflow-x:hidden!important;overflow-y:scroll!important;
+ -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+ overscroll-behavior-y:auto!important;padding:0!important;
+}
+body.guide-reading #guideReaderBackdrop .guide-reader-head{
+ position:sticky!important;top:0!important;z-index:20!important;
+}
+body.guide-reading #guideReaderBackdrop .guide-reader-content{
+ display:block!important;width:min(100%,980px)!important;height:auto!important;
+ min-height:0!important;max-height:none!important;overflow:visible!important;
+ overflow-y:visible!important;touch-action:pan-y!important;
+ margin:0 auto!important;padding:18px clamp(14px,3vw,28px) calc(60px + env(safe-area-inset-bottom))!important;
+}
+body.guide-reading #guideReaderBackdrop .guide-reader-content.hidden{display:none!important}
 </style>
 </head>
 <body>
