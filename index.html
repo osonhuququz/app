@@ -422,6 +422,24 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 @media(min-width:760px){#bottomNav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,480px);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
 @media(max-width:420px){.profile-panel{padding:14px}.profile-head{gap:12px}.profile-avatar{width:70px;height:70px;flex-basis:70px}.profile-user-meta h2{font-size:18px}.profile-subscription{align-items:flex-start;flex-direction:column}.profile-subscription button{width:100%}}
 
+
+.profile-avatar-button{position:relative;border:0;padding:0;cursor:pointer}
+.profile-avatar-plus{position:absolute;right:-1px;bottom:-1px;width:27px;height:27px;display:grid;place-items:center;border:3px solid var(--panel);border-radius:50%;background:var(--blue);color:#fff;font-size:21px;line-height:1;font-weight:500}
+.profile-avatar-button img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-modal{position:fixed;inset:0;z-index:2400;display:flex;align-items:center;justify-content:center;padding:18px;background:#061326a8;backdrop-filter:blur(5px)}
+.profile-modal.hidden{display:none}
+.profile-modal-card{width:min(100%,430px);max-height:88vh;overflow:auto;padding:19px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 70px #0004;animation:settingsIn .2s ease both}
+.profile-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.profile-modal-head h3{margin:0;font-size:19px;font-weight:850}
+.profile-modal-close{width:34px;height:34px;padding:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:23px;line-height:1}
+.profile-modal-avatar-area{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 17px;color:var(--muted);font-size:12px;font-weight:750}
+.profile-modal-avatar-area .profile-avatar{width:94px;height:94px;flex-basis:94px}
+.avatar-crop-card{width:min(100%,390px)}
+.avatar-crop-preview{width:min(72vw,250px);aspect-ratio:1;margin:12px auto 20px;overflow:hidden;border-radius:50%;background:var(--soft);border:3px solid var(--line)}
+.avatar-crop-preview img{width:100%;height:100%;object-fit:cover;transform-origin:center}
+.avatar-zoom input{width:100%;accent-color:var(--blue)}
+.profile-user-meta p:empty{display:none}
+
 </style>
 </head>
 <body>
@@ -971,53 +989,31 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
       <button id="profileSignupTab" type="button" onclick="setProfileAuthMode('signup')">Yangi hisob</button>
     </div>
     <form id="profileAuthForm" onsubmit="handleProfileAuth(event)">
-      <label class="profile-field"><span>Username</span><input id="profileAuthUsername" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9]{3,24}" autocomplete="username" placeholder="Masalan: huquqchi01" required onblur="checkUsernameField('profileAuthUsername','profileAuthMessage')"></label>
-      <label class="profile-field"><span>Parol</span><input id="profileAuthPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Kamida 6 ta belgi" required></label>
+      <label class="profile-field"><span>Username</span><input id="profileAuthUsername" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9]{3,24}" autocomplete="username" required></label>
+      <label class="profile-field"><span>Parol</span><input id="profileAuthPassword" type="password" minlength="6" autocomplete="current-password" required></label><label id="profileConfirmField" class="profile-field hidden"><span>Parolni takrorlang</span><input id="profileAuthPasswordConfirm" type="password" minlength="6" autocomplete="new-password"></label>
       <button id="profileAuthSubmit" class="profile-primary" type="submit">Kirish</button>
       <p id="profileAuthMessage" class="profile-message" aria-live="polite"></p>
     </form>
-    <p class="small muted">Username 3–24 ta lotin harfi yoki raqamidan iborat bo‘lishi kerak.</p>
   </div>
 
   <div id="profileView" class="hidden">
     <div class="profile-panel">
       <h2 class="profile-title">Profil</h2>
       <div class="profile-head">
-        <div id="profileAvatar" class="profile-avatar">O</div>
-        <div class="profile-user-meta"><h2 id="profileUsername">@username</h2><p id="profileDisplayName">Oson Huquq foydalanuvchisi</p></div>
+        <button id="profileAvatar" class="profile-avatar profile-avatar-button" type="button" onclick="toggleProfileEdit()" aria-label="Profil rasmini o‘zgartirish"><span id="profileAvatarFallback">O</span><span class="profile-avatar-plus">+</span></button>
+        <div class="profile-user-meta"><h2 id="profileUsername">@username</h2><p id="profileDisplayName"></p></div>
       </div>
       <div class="profile-stats">
         <button class="profile-stat" type="button" onclick="openProfileList('posts')"><strong id="profilePostCount">0</strong><span>Nashrlar</span></button>
         <button class="profile-stat" type="button" onclick="openProfileList('followers')"><strong id="profileFollowerCount">0</strong><span>Obunachilar</span></button>
         <button class="profile-stat" type="button" onclick="openProfileList('following')"><strong id="profileFollowingCount">0</strong><span>Kuzatilmoqda</span></button>
       </div>
-      <p id="profileBio" class="small muted"></p>
       <div class="profile-actions">
         <button class="secondary" type="button" onclick="toggleProfileEdit()">Profilni tahrirlash</button>
         <button class="secondary" type="button" onclick="profileSignOut()">Chiqish</button>
       </div>
-      <div id="profileEditBox" class="profile-list-panel hidden">
-        <label class="profile-field"><span>Username</span><input id="profileNewUsername" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9]{3,24}" onblur="checkUsernameField('profileNewUsername','profileEditMessage')"></label>
-        <div class="profile-edit-grid">
-          <label class="profile-field"><span>Ism</span><input id="profileNewDisplayName" maxlength="50" type="text"></label>
-          <label class="profile-field"><span>Bio</span><input id="profileNewBio" maxlength="160" type="text"></label>
-        </div>
-        <label class="profile-upload-btn">Profil rasmini yuklash<input id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleAvatarUpload(event)"></label><button class="profile-primary" type="button" onclick="saveProfileChanges()">Saqlash</button>
-        <p id="profileEditMessage" class="profile-message" aria-live="polite"></p>
-      </div>
-      <div class="profile-subscription">
-        <div><strong id="profilePlanName">Oson Huquq</strong><p id="profilePlanStatus">Bepul profil</p></div>
-        <button type="button" onclick="openSubscriptionInfo()">Obuna bo‘lish</button>
-      </div>
-      <p id="subscriptionMessage" class="profile-message" aria-live="polite"></p>
     </div>
 
-    <div class="profile-panel">
-      <h3 class="profile-section-title">Foydalanuvchilarni topish</h3>
-      <div class="profile-search-row"><input id="profileSearchInput" type="text" maxlength="24" placeholder="Username bo‘yicha qidirish" onkeydown="if(event.key==='Enter')searchProfiles()"><button type="button" onclick="searchProfiles()">Qidirish</button></div>
-      <div id="profileSearchResults" class="profile-list-panel hidden"></div>
-      <div id="profileRelations" class="profile-list-panel hidden"></div>
-    </div>
     <div class="profile-panel">
       <h3 class="profile-section-title">Nashrlar</h3>
       <div class="profile-posts"><div></div><div></div><div></div></div>
@@ -1025,6 +1021,25 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
     </div>
   </div>
 </section>
+
+<div id="profileEditModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle" onclick="if(event.target===this)closeProfileEdit()">
+ <div class="profile-modal-card">
+  <div class="profile-modal-head"><h3 id="profileEditTitle">Profilni tahrirlash</h3><button type="button" class="profile-modal-close" onclick="closeProfileEdit()">×</button></div>
+  <div class="profile-modal-avatar-area"><button id="profileEditAvatar" class="profile-avatar profile-avatar-button" type="button" onclick="openAvatarPicker()"><span id="profileEditAvatarFallback">+</span><span class="profile-avatar-plus">+</span></button><span>Rasm qo‘shish</span><input id="profileAvatarFile" class="hidden" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleAvatarSelection(event)"></div>
+  <label class="profile-field"><span>Ism</span><input id="profileNewDisplayName" maxlength="50" type="text"></label>
+  <label class="profile-field"><span>Username</span><input id="profileNewUsername" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9]{3,24}" onblur="checkUsernameField('profileNewUsername','profileEditMessage')"></label>
+  <button class="profile-primary" type="button" onclick="saveProfileChanges()">Saqlash</button><p id="profileEditMessage" class="profile-message" aria-live="polite"></p>
+ </div>
+</div>
+<div id="avatarCropModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="avatarCropTitle">
+ <div class="profile-modal-card avatar-crop-card">
+  <div class="profile-modal-head"><h3 id="avatarCropTitle">Rasmni sozlash</h3><button type="button" class="profile-modal-close" onclick="closeAvatarCrop()">×</button></div>
+  <div class="avatar-crop-preview"><img id="avatarCropImage" alt="Tanlangan rasm"></div>
+  <label class="profile-field avatar-zoom"><span>Rasm o‘lchami</span><input id="avatarZoom" type="range" min="1" max="3" step="0.05" value="1" oninput="updateAvatarCropPreview()"></label>
+  <button class="profile-primary" type="button" onclick="prepareAvatarCrop()">Tayyor</button>
+ </div>
+</div>
+
 <section id="exam" class="panel hidden">
 <div class="row exam-top"><div class="exam-heading"><h2 id="examtitle" class="exam-title">Oson daraja</h2><span id="examtag">30 savol</span></div><div class="exam-tools"><button class="exit-btn" onclick="goHome()">Chiqish</button></div></div>
 <div class="progress"><i id="bar"></i></div><div id="questions"></div>
@@ -1428,15 +1443,17 @@ async function handleProfileAuth(event){
   event.preventDefault();
   const username=document.getElementById("profileAuthUsername").value.trim();
   const password=document.getElementById("profileAuthPassword").value;
+  const confirmPassword=document.getElementById("profileAuthPasswordConfirm").value;
   if(!/^[A-Za-z0-9]{3,24}$/.test(username)){profileMessage("profileAuthMessage","Username 3–24 ta lotin harfi yoki raqamidan iborat bo‘lsin.","error");return}
   if(password.length<6){profileMessage("profileAuthMessage","Parol kamida 6 ta belgidan iborat bo‘lishi kerak.","error");return}
+  if(profileAuthMode==="signup"&&password!==confirmPassword){profileMessage("profileAuthMessage","Parollar bir xil emas.","error");return}
   const submit=document.getElementById("profileAuthSubmit");submit.disabled=true;submit.textContent="Tekshirilmoqda...";
   try{
     if(!supabaseClient){const sdk=await import("https://esm.sh/@supabase/supabase-js@2");supabaseClient=sdk.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)}
     const result=await usernameAuthRequest({action:profileAuthMode,username,password});
     const {error}=await supabaseClient.auth.setSession({access_token:result.session.access_token,refresh_token:result.session.refresh_token});
     if(error)throw error;
-    currentAuthUser=result.user;document.getElementById("profileAuthPassword").value="";
+    currentAuthUser=result.user;document.getElementById("profileAuthPassword").value="";document.getElementById("profileAuthPasswordConfirm").value="";
     await loadOwnProfile();
   }catch(error){profileMessage("profileAuthMessage",error.message||"Xatolik yuz berdi.","error")}
   finally{submit.disabled=false;submit.textContent=profileAuthMode==="login"?"Kirish":"Hisob yaratish"}
@@ -1459,19 +1476,13 @@ async function loadOwnProfile(){
   document.getElementById("profileAuthBox").classList.add("hidden");
   document.getElementById("profileView").classList.remove("hidden");
   document.getElementById("profileUsername").textContent="@"+data.username;
-  document.getElementById("profileDisplayName").textContent=data.display_name||"Oson Huquq foydalanuvchisi";
+  document.getElementById("profileDisplayName").textContent=data.display_name||"";
   renderProfileAvatar(data.avatar_url,(data.display_name||data.username).charAt(0).toUpperCase());
-  document.getElementById("profileBio").textContent=data.bio||"";
+  renderEditAvatar(data.avatar_url,(data.display_name||data.username).charAt(0).toUpperCase());
   document.getElementById("profileNewUsername").value=data.username;
   document.getElementById("profileNewDisplayName").value=data.display_name||"";
-  document.getElementById("profileNewBio").value=data.bio||"";
   await refreshProfileStats();
-  const {data:sub}=await supabaseClient.from("subscriptions").select("plan,status,expires_at").eq("user_id",data.id).maybeSingle();
-  const premium=sub&&sub.plan==="premium"&&sub.status==="active";
-  document.getElementById("profilePlanName").textContent=premium?"Oson Huquq Premium":"Oson Huquq";
-  document.getElementById("profilePlanStatus").textContent=premium?"Premium obuna faol":"Bepul profil";
-  document.querySelector(".profile-subscription button").textContent=premium?"Obuna faol":"Obuna bo‘lish";
-  document.getElementById("profileRelations").classList.add("hidden");
+
 }
 async function refreshProfileStats(){
   if(!currentProfile)return;
@@ -1484,42 +1495,69 @@ async function refreshProfileStats(){
 }
 
 function renderProfileAvatar(url,fallback){
-  const el=document.getElementById("profileAvatar");el.replaceChildren();
-  if(url){const img=document.createElement("img");img.src=url;img.alt="Profil rasmi";el.appendChild(img)}
-  else el.textContent=fallback;
+ const el=document.getElementById("profileAvatar");el.replaceChildren();
+ if(url){const img=document.createElement("img");img.src=url;img.alt="Profil rasmi";el.appendChild(img)}
+ else{const span=document.createElement("span");span.id="profileAvatarFallback";span.textContent=fallback;el.appendChild(span)}
+ const plus=document.createElement("span");plus.className="profile-avatar-plus";plus.textContent="+";el.appendChild(plus);
 }
-async function handleAvatarUpload(event){
-  const file=event.target.files&&event.target.files[0];if(!file||!currentProfile)return;
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){profileMessage("profileEditMessage","Faqat JPG, PNG yoki WEBP rasm yuklang.","error");return}
-  if(file.size>5*1024*1024){profileMessage("profileEditMessage","Rasm hajmi 5 MB dan oshmasin.","error");return}
-  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-  profileMessage("profileEditMessage","Rasm yuklanmoqda...");
-  const path=currentProfile.id+"/avatar-"+Date.now()+"."+ext;
-  const {error:uploadError}=await supabaseClient.storage.from("avatars").upload(path,file,{contentType:file.type,upsert:false});
-  if(uploadError){profileMessage("profileEditMessage","Rasm yuklanmadi: "+uploadError.message,"error");return}
-  const {data}=supabaseClient.storage.from("avatars").getPublicUrl(path);
-  const {error:updateError}=await supabaseClient.from("profiles").update({avatar_url:data.publicUrl}).eq("id",currentProfile.id);
-  if(updateError){profileMessage("profileEditMessage","Rasm saqlandi, lekin profilga biriktirilmadi.","error");return}
-  currentProfile.avatar_url=data.publicUrl;renderProfileAvatar(data.publicUrl,currentProfile.username.charAt(0).toUpperCase());
-  profileMessage("profileEditMessage","Profil rasmi yangilandi.","success");
-  event.target.value="";
+function toggleProfileEdit(){
+ if(!currentProfile)return;
+ pendingAvatarBlob=null;
+ document.getElementById("profileEditMessage").textContent="";
+ document.getElementById("profileEditModal").classList.remove("hidden");
 }
-function toggleProfileEdit(){document.getElementById("profileEditBox").classList.toggle("hidden")}
+function closeProfileEdit(){document.getElementById("profileEditModal").classList.add("hidden")}
+function renderEditAvatar(url,fallback){
+ const el=document.getElementById("profileEditAvatar");el.replaceChildren();
+ if(url){const img=document.createElement("img");img.src=url;img.alt="Profil rasmi";el.appendChild(img)}
+ else{const span=document.createElement("span");span.id="profileEditAvatarFallback";span.textContent=fallback;el.appendChild(span)}
+ const plus=document.createElement("span");plus.className="profile-avatar-plus";plus.textContent="+";el.appendChild(plus);
+}
+function openAvatarPicker(){document.getElementById("profileAvatarFile").click()}
+function handleAvatarSelection(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){profileMessage("profileEditMessage","Faqat JPG, PNG yoki WEBP rasm tanlang.","error");return}
+ if(file.size>8*1024*1024){profileMessage("profileEditMessage","Rasm hajmi 8 MB dan oshmasin.","error");return}
+ if(cropSourceUrl)URL.revokeObjectURL(cropSourceUrl);
+ cropSourceUrl=URL.createObjectURL(file);
+ const img=document.getElementById("avatarCropImage");
+ img.onload=()=>{cropSourceImage=img;document.getElementById("avatarZoom").value=1;updateAvatarCropPreview();document.getElementById("avatarCropModal").classList.remove("hidden")};
+ img.src=cropSourceUrl;
+}
+function updateAvatarCropPreview(){
+ const img=document.getElementById("avatarCropImage"),zoom=Number(document.getElementById("avatarZoom").value||1);
+ img.style.transform="scale("+zoom+")";
+}
+function closeAvatarCrop(){document.getElementById("avatarCropModal").classList.add("hidden")}
+async function prepareAvatarCrop(){
+ if(!cropSourceImage)return;
+ const img=cropSourceImage,side=Math.min(img.naturalWidth,img.naturalHeight),zoom=Number(document.getElementById("avatarZoom").value||1),crop=side/zoom;
+ const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;
+ canvas.getContext("2d").drawImage(img,(img.naturalWidth-crop)/2,(img.naturalHeight-crop)/2,crop,crop,0,0,512,512);
+ pendingAvatarBlob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.9));
+ if(!pendingAvatarBlob){profileMessage("profileEditMessage","Rasm tayyorlanmadi. Qayta urinib ko‘ring.","error");return}
+ if(pendingAvatarUrl)URL.revokeObjectURL(pendingAvatarUrl);
+ pendingAvatarUrl=URL.createObjectURL(pendingAvatarBlob);
+ renderEditAvatar(pendingAvatarUrl,"O");closeAvatarCrop();
+}
 async function saveProfileChanges(){
-  if(!currentProfile||!supabaseClient)return;
-  const username=document.getElementById("profileNewUsername").value.trim();
-  const display_name=document.getElementById("profileNewDisplayName").value.trim();
-  const bio=document.getElementById("profileNewBio").value.trim();
-  if(!/^[A-Za-z0-9]{3,24}$/.test(username)){profileMessage("profileEditMessage","Username 3–24 ta lotin harfi yoki raqamidan iborat bo‘lsin.","error");return}
-  try{
-    if(username.toLowerCase()!==currentProfile.username.toLowerCase()){
-      await usernameAuthRequest({action:"change_username",username});
-    }
-    const {error}=await supabaseClient.from("profiles").update({display_name,bio}).eq("id",currentProfile.id);
-    if(error)throw error;
-    profileMessage("profileEditMessage","Profil saqlandi.","success");
-    await loadOwnProfile();
-  }catch(error){profileMessage("profileEditMessage",error.message||"Profil saqlanmadi.","error")}
+ if(!currentProfile||!supabaseClient)return;
+ const username=document.getElementById("profileNewUsername").value.trim(),display_name=document.getElementById("profileNewDisplayName").value.trim();
+ if(!/^[A-Za-z0-9]{3,24}$/.test(username)){profileMessage("profileEditMessage","Username 3–24 ta lotin harfi yoki raqamidan iborat bo‘lsin.","error");return}
+ const button=document.querySelector("#profileEditModal .profile-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
+ try{
+  if(username.toLowerCase()!==currentProfile.username.toLowerCase())await usernameAuthRequest({action:"change_username",username});
+  const updates={display_name};
+  if(pendingAvatarBlob){
+   const path=currentProfile.id+"/avatar-"+Date.now()+".jpg";
+   const {error:uploadError}=await supabaseClient.storage.from("avatars").upload(path,pendingAvatarBlob,{contentType:"image/jpeg",upsert:false});
+   if(uploadError)throw uploadError;
+   updates.avatar_url=supabaseClient.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+  }
+  const {error}=await supabaseClient.from("profiles").update(updates).eq("id",currentProfile.id);if(error)throw error;
+  await loadOwnProfile();pendingAvatarBlob=null;closeProfileEdit();
+ }catch(error){profileMessage("profileEditMessage",error.message||"Profil saqlanmadi.","error")}
+ finally{button.disabled=false;button.textContent="Saqlash"}
 }
 async function profileSignOut(){
   if(supabaseClient)await supabaseClient.auth.signOut();
@@ -1576,10 +1614,7 @@ async function openProfileList(kind){
   if(!following){const {data:mine}=await supabaseClient.from("follows").select("following_id").eq("follower_id",currentProfile.id);followingIds=new Set((mine||[]).map(x=>x.following_id))}
   users.forEach(user=>panel.appendChild(makeProfileUserRow(user,following||followingIds.has(user.id))));
 }
-function openSubscriptionInfo(){
-  const el=document.getElementById("subscriptionMessage");
-  el.textContent="Premium obuna uchun to‘lov tizimi hali ulanmagan. To‘lovlar xavfsiz tarzda sozlangach, obuna faollashtiriladi.";
-}
+
 window.addEventListener("load",initProfileApp);
 
 </script></body></html>
