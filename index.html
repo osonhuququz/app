@@ -283,6 +283,15 @@ body.guide-reading #guideReaderBackdrop .guide-reader-content.hidden{display:non
 .criminal-guide-body th{background:var(--soft)}
 .criminal-guide-note{padding:12px 14px;border-left:3px solid #b28a42;background:var(--soft);border-radius:8px;margin:14px 0}
 @media(max-width:560px){#criminalGuideBackdrop{padding:8px}#criminalGuideBackdrop .criminal-guide-window{max-height:calc(100dvh - 16px);border-radius:15px}.criminal-guide-body{padding:15px;font-size:14px}.criminal-guide-head{padding:13px 15px}.criminal-guide-head h2{font-size:16px}.criminal-guide-body table{font-size:12px}.criminal-guide-body th,.criminal-guide-body td{padding:6px}}
+
+/* Jinoyat kodeksi qo‘llanmasi alohida to‘liq ekran sahifasi */
+.criminal-guide-screen{position:fixed;inset:0;z-index:5000;display:flex;align-items:stretch;justify-content:center;background:var(--bg);padding:0}
+.criminal-guide-screen.hidden{display:none!important}
+#criminalGuideBackdrop .criminal-guide-window{width:100%;height:100%;max-height:none;max-width:100%;border:0;border-radius:0;box-shadow:none;padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);animation:none}
+.criminal-guide-head{flex:0 0 auto;min-height:60px;padding:10px 18px}
+.criminal-guide-close{width:32px;height:32px;min-width:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:21px;line-height:1;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.criminal-guide-body{width:min(100%,900px);margin:0 auto;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 26px 50px}
+@media(max-width:560px){.criminal-guide-head{padding:9px 12px;min-height:54px}.criminal-guide-close{width:29px;height:29px;min-width:29px;font-size:19px}.criminal-guide-body{padding:16px 15px 36px}}
 </style>
 </head>
 <body>
@@ -291,9 +300,9 @@ body.guide-reading #guideReaderBackdrop .guide-reader-content.hidden{display:non
 <div id="settingsBackdrop" class="settings-backdrop hidden" onclick="backdropClose(event)" role="presentation"><section class="settings-window" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle"><svg viewBox="0 0 24 24" width="23" height="23" style="vertical-align:-4px;margin-right:9px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path><circle cx="8" cy="7" r="2" fill="var(--panel)"></circle><circle cx="15" cy="12" r="2" fill="var(--panel)"></circle></svg>Sozlamalar</h2><button class="settings-close" type="button" onclick="closeSettings()" aria-label="Yopish">×</button></div><div class="setting-row"><div class="setting-info"><strong>Tun rejimi</strong><span>Yoqilsa sayt qorong‘i ko‘rinishga o‘tadi</span></div><button id="darkModeSwitch" class="switch" type="button" role="switch" aria-checked="false" onclick="toggleTheme()" aria-label="Tun rejimi"><span class="switch-knob"></span></button></div></section></div>
 <div id="testsetsBackdrop" class="settings-backdrop hidden" onclick="testsetsBackdropClose(event)" role="presentation"><section class="settings-window testsets-window" role="dialog" aria-modal="true" aria-label="Test to‘plamlari"><div id="testsetList" class="testset-list"><button class="testset-item" type="button" onclick="chooseTestset(1)"><strong>1-Test to‘plami</strong><span>2026-yil 25-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(2)"><strong>2-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" disabled><strong>3-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>4-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>5-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>6-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>7-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>8-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>9-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>10-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>11-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>12-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>13-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>14-Test to‘plami</strong><span>Tez orada</span></button><button class="testset-item" type="button" disabled><strong>15-Test to‘plami</strong><span>Tez orada</span></button></div></section></div>
 
-<div id="criminalGuideBackdrop" class="settings-backdrop hidden" onclick="criminalGuideBackdropClose(event)" role="presentation">
+<div id="criminalGuideBackdrop" class="criminal-guide-screen hidden" role="presentation">
 <section class="settings-window criminal-guide-window" role="dialog" aria-modal="true" aria-labelledby="criminalGuideTitle">
-<header class="criminal-guide-head"><h2 id="criminalGuideTitle">O‘zbekiston Respublikasi Jinoyat kodeksi</h2><button class="criminal-guide-close" type="button" onclick="closeCriminalGuide()">Yopish</button></header>
+<header class="criminal-guide-head"><h2 id="criminalGuideTitle">O‘zbekiston Respublikasi Jinoyat kodeksi</h2><button class="criminal-guide-close" type="button" aria-label="Yopish" onclick="closeCriminalGuide()">×</button></header>
 <div class="criminal-guide-body">
 <p><strong>O‘quv qo‘llanma</strong> — Jinoyat kodeksining asosiy qoidalari, tushunchalari va jinoyat turlarini abituriyentlar uchun sodda tilda o‘rganish materiali. Kodeksning amaldagi rasmiy matni LexUZda tekshiriladi.</p>
 <h3>1. Jinoyat kodeksining tuzilishi</h3>
@@ -561,9 +570,8 @@ function openTestsets(){document.getElementById("testsetsBackdrop").classList.re
 function closeTestsets(){document.getElementById("testsetsBackdrop").classList.add("hidden")}
 function openGuideSets(){document.getElementById("guideSetsBackdrop").classList.remove("hidden")}
 
-function openCriminalGuide(){const el=document.getElementById("criminalGuideBackdrop");if(el)el.classList.remove("hidden")}
-function closeCriminalGuide(){const el=document.getElementById("criminalGuideBackdrop");if(el)el.classList.add("hidden")}
-function criminalGuideBackdropClose(e){if(e.target.id==="criminalGuideBackdrop")closeCriminalGuide()}
+function openCriminalGuide(){const old=document.getElementById("guideSetsBackdrop");if(old)old.classList.add("hidden");const el=document.getElementById("criminalGuideBackdrop");if(el){el.classList.remove("hidden");document.body.style.overflow="hidden";const body=el.querySelector(".criminal-guide-body");if(body)body.scrollTop=0}}
+function closeCriminalGuide(){const el=document.getElementById("criminalGuideBackdrop");if(el)el.classList.add("hidden");document.body.style.overflow=""}
 function closeGuideSets(){document.getElementById("guideSetsBackdrop").classList.add("hidden")}
 function guideSetsBackdropClose(e){if(e.target.id==="guideSetsBackdrop")closeGuideSets()}
 
