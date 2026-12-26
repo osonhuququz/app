@@ -1517,7 +1517,7 @@ function renderProfileAvatar(url,fallback){
  const el=document.getElementById("profileAvatar");el.replaceChildren();
  if(url){const img=document.createElement("img");img.src=url;img.alt="Profil rasmi";el.appendChild(img)}
  else{const span=document.createElement("span");span.id="profileAvatarFallback";span.textContent=fallback;el.appendChild(span)}
- const plus=document.createElement("span");plus.className="profile-avatar-edit-icon";plus.textContent="✎";el.appendChild(plus);
+ const plus=document.createElement("span");plus.className="profile-avatar-edit-icon";plus.setAttribute("aria-hidden","true");plus.innerHTML='<svg viewBox="0 0 20 20"><path d="M3 16.8 6.5 16 17.2 5.3 13.7 1.8 3 12.5Z"/><path d="m11.9 3.6 3.5 3.5M3 16.8l4.2-.8"/></svg>';el.appendChild(plus);
 }
 function toggleProfileEdit(){
  if(!currentProfile)return;
