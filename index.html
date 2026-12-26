@@ -1440,6 +1440,11 @@ function setProfileAuthMode(mode){
   document.getElementById("profileSignupTab").classList.toggle("active",profileAuthMode==="signup");
   document.getElementById("profileAuthSubmit").textContent=profileAuthMode==="login"?"Kirish":"Hisob yaratish";
   document.getElementById("profileAuthPassword").autocomplete=profileAuthMode==="login"?"current-password":"new-password";
+  const confirmField=document.getElementById("profileConfirmField");
+  const confirmInput=document.getElementById("profileAuthPasswordConfirm");
+  confirmField.classList.toggle("hidden",profileAuthMode!=="signup");
+  confirmInput.required=profileAuthMode==="signup";
+  if(profileAuthMode!=="signup")confirmInput.value="";
   document.getElementById("profileAuthMessage").textContent="";
 }
 function profileMessage(id,message,type=""){
