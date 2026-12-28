@@ -1582,6 +1582,7 @@ async function handleProfileAuth(event){
     if(error)throw error;
     currentAuthUser=result.user;document.getElementById("profileAuthPassword").value="";document.getElementById("profileAuthPasswordConfirm").value="";
     pendingProfileWelcome=profileAuthMode==="signup"?"Xush kelibsiz! Hisobingiz yaratildi.":"Xush kelibsiz!";
+    closeProfileAuthPopup();closeProfilePopup();showHomePage();
     await loadOwnProfile();
   }catch(error){pendingProfileWelcome="";profileMessage("profileAuthMessage",error.message||"Xatolik yuz berdi.","error")}
   finally{submit.disabled=false;submit.textContent=profileAuthMode==="login"?"Kirish":"Hisob yaratish"}
