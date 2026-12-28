@@ -1442,7 +1442,7 @@ async function loadCustomTestCollections(){
   const list=document.getElementById("testsetList");
   const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date").order("created_at",{ascending:true});
   if(error){console.error("Test to‘plamlari:",error);return}
-  document.querySelectorAll(".custom-testset-row").forEach(el=>el.remove());list.querySelectorAll(".custom-testset-delete").forEach(el=>el.remove());
+  document.querySelectorAll(".custom-testset-row:not(.builtin-testset-row)").forEach(el=>el.remove());list.querySelectorAll(".custom-testset-delete").forEach(el=>el.remove());
   (data||[]).forEach(set=>{
     const row=document.createElement("div");row.className="custom-testset-row";
     const button=document.createElement("button");button.type="button";button.className="testset-item custom-testset-item";
@@ -1457,6 +1457,7 @@ async function loadCustomTestCollections(){
 }
 let activeCustomTestset={id:null,title:""};
 function decorateBuiltinTestsets(){
+ if(!isAdminUser())return;
  const list=document.getElementById("testsetList");if(!list)return;
  const hidden=JSON.parse(localStorage.getItem("adminHiddenBuiltinTests")||"[]"),names=JSON.parse(localStorage.getItem("adminBuiltinTestNames")||"{}");
  [...list.querySelectorAll(':scope > button.testset-item[onclick^="chooseTestset("]')].forEach(button=>{
