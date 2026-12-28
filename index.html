@@ -1527,7 +1527,7 @@ function closeProfileAuthPopup(){
   document.getElementById("profileAuthHome").appendChild(box);
   document.getElementById("profileAuthPopup").classList.add("hidden");
 }
-function showProfileWelcome(message){const toast=document.getElementById("profileWelcomeToast");if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(window.profileWelcomeTimer);window.profileWelcomeTimer=setTimeout(()=>toast.classList.remove("show"),1900)}
+function showProfileWelcome(message){const toast=document.getElementById("profileWelcomeToast");if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(window.profileWelcomeTimer);window.profileWelcomeTimer=setTimeout(()=>toast.classList.remove("show"),5000)}
 function closeProfilePopup(){document.getElementById("profilePopup").classList.add("hidden")}
 function showProfilePage(){
   document.getElementById("home").classList.add("hidden");
@@ -1613,7 +1613,7 @@ async function loadOwnProfile(){
   document.getElementById("profileNewUsername").value=data.username;
   document.getElementById("profileNewDisplayName").value=data.display_name||"";
   await refreshProfileStats();
-  if(!document.getElementById("profileAuthPopup").classList.contains("hidden")){closeProfileAuthPopup();showHomePage();if(pendingProfileWelcome){showProfileWelcome(pendingProfileWelcome);pendingProfileWelcome=""}}else if(!document.getElementById("profilePage").classList.contains("hidden")){showHomePage();openProfileEntry()}
+  if(pendingProfileWelcome){closeProfileAuthPopup();closeProfilePopup();showHomePage();showProfileWelcome(pendingProfileWelcome);pendingProfileWelcome=""}else if(!document.getElementById("profileAuthPopup").classList.contains("hidden")){closeProfileAuthPopup();showHomePage()}else if(!document.getElementById("profilePage").classList.contains("hidden")&&!document.getElementById("profileWelcomeToast").classList.contains("show")){showHomePage();openProfileEntry()}
 
 }
 async function refreshProfileStats(){
