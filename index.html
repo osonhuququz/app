@@ -27,7 +27,13 @@
 .testset-item strong{font-size:16px;font-weight:800;line-height:1.35}
 .testset-item span{font-size:12px;color:var(--muted);font-weight:500}
 .testset-item:hover{background:var(--soft);filter:none}
-.custom-testset-row{position:relative;display:flex;align-items:stretch;width:100%;flex:0 0 auto}
+.custom-testset-row{position:relative;display:flex;align-items:center;width:100%;min-height:76px;flex:0 0 auto;gap:0}
+.custom-testset-row .custom-testset-item{display:flex;flex:1 1 auto;min-width:0;width:100%;min-height:76px;box-sizing:border-box;padding:14px 58px 14px 16px}
+.custom-testset-menu-trigger{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:42px;height:42px;min-width:42px;border:0!important;border-radius:10px;background:transparent!important;color:var(--muted)!important;display:grid;place-items:center;font-size:23px;line-height:1;letter-spacing:-2px;padding:0;z-index:2}
+.custom-testset-row>.custom-testset-delete{display:none!important}
+#testsetList>.custom-testset-delete{display:none!important}
+.testset-item.custom-testset-item strong,.testset-item.custom-testset-item span{max-width:100%;overflow-wrap:anywhere}
+
 .custom-testset-row .custom-testset-item{width:100%;padding-right:58px}
 .custom-testset-menu-trigger{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0!important;border-radius:10px;background:transparent!important;color:var(--muted)!important;display:grid;place-items:center;font-size:23px;line-height:1;letter-spacing:-2px;padding:0;z-index:2}
 .custom-testset-menu-trigger:active{background:var(--soft)!important}
@@ -81,7 +87,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 18px}.panel{background:var
 @media(prefers-reduced-motion:reduce){.mode:before,.mode:after,.mode-mark{animation:none!important}.mode-open{transition:none!important}}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.level{border:1px solid var(--line);border-radius:16px;padding:14px;min-height:145px;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 22px #16375a0a}.level .ico{font-size:30px}.level h3{margin:0;font-size:20px}.level p{margin:0 0 5px;font-size:13px;color:#526174;flex:1}.level.easy{background:#eaf8ef;border-color:#c7ebd2}.level.medium{background:#fff6e3;border-color:#f5e2b3}.level.hard{background:#fff0f0;border-color:#f1cccc}.level.easy button{background:#16834a}.level.medium button{background:#a66a00}.level.hard button{background:#c43d4d}
 @media(max-width:760px){.levels{grid-template-columns:1fr}.level-window{max-height:90vh;overflow:auto}}
-button{border:0;border-radius:11px;padding:10px 15px;background:var(--blue);color:white;font-weight:750;cursor:pointer;font-size:15px}button:hover{filter:brightness(1.1)}button.secondary{background:#eaf1f8;color:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed}.exam-top{align-items:center;justify-content:space-between;gap:16px}.exam-heading{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.exam-title{margin:0;font-size:27px;line-height:1.2;font-weight:800}.exam-tools{display:flex;align-items:center;align-self:flex-start;gap:12px;margin-left:auto;white-space:nowrap}.exam-tools #examtag{font-size:14px;color:var(--muted);font-weight:600}.exam-heading #examtag{font-size:14px;color:var(--muted);font-weight:600}.exit-btn{background:transparent;color:#c43d4d;border:1px solid #d95b67;padding:10px 15px;border-radius:11px}.exit-btn:hover{background:#fff0f1;filter:none}body[data-theme="dark"] .exit-btn:hover{background:#40252b}
+button{border:0;border-radius:11px;padding:10px 15px;background:var(--blue);color:white;font-weight:750;cursor:pointer;font-size:15px}button:hover{filter:brightness(1.1)}button.secondary{background:#eaf1f8;color:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed}.exam-top{align-items:center;justify-content:space-between;gap:9px}.exam-heading{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;align-items:flex-start;gap:3px}.exam-title{margin:0;font-size:clamp(19px,5vw,24px);line-height:1.2;font-weight:800;overflow-wrap:anywhere}.exam-tools{display:flex;flex:0 0 auto;align-items:center;align-self:flex-start;gap:6px;margin-left:auto;white-space:nowrap}.exam-tools .exit-btn{padding:7px 9px;font-size:12px;border-radius:9px}.exam-tools #examtag{font-size:14px;color:var(--muted);font-weight:600}.exam-heading #examtag{font-size:14px;color:var(--muted);font-weight:600}.exit-btn{background:transparent;color:#c43d4d;border:1px solid #d95b67;padding:10px 15px;border-radius:11px}.exit-btn:hover{background:#fff0f1;filter:none}body[data-theme="dark"] .exit-btn:hover{background:#40252b}
 h2,h3{line-height:1.25}.muted{color:var(--muted)}.small{font-size:13px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .hidden{display:none!important}.pill{display:inline-block;border-radius:99px;padding:5px 10px;background:#e9f8f8;color:#087d85;font-size:12px;font-weight:800}
 .question{padding:20px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.question h3{font-size:17px;margin:0 0 12px}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);padding:11px 13px;border-radius:10px;cursor:pointer;background:var(--answer)}.answer:has(input:checked){border-color:var(--cyan);background:#effcfc}.answer{display:flex;align-items:center;gap:10px;position:relative}.answer input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.option-letter{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;height:28px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--muted);font-size:13px;font-weight:800}.answer:has(input:checked) .option-letter{background:var(--cyan);border-color:var(--cyan);color:white}
@@ -1436,7 +1442,7 @@ async function loadCustomTestCollections(){
   const list=document.getElementById("testsetList");
   const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date").order("created_at",{ascending:true});
   if(error){console.error("Test to‘plamlari:",error);return}
-  document.querySelectorAll(".custom-testset-row").forEach(el=>el.remove());
+  document.querySelectorAll(".custom-testset-row").forEach(el=>el.remove());list.querySelectorAll(".custom-testset-delete").forEach(el=>el.remove());
   (data||[]).forEach(set=>{
     const row=document.createElement("div");row.className="custom-testset-row";
     const button=document.createElement("button");button.type="button";button.className="testset-item custom-testset-item";
@@ -1447,23 +1453,38 @@ async function loadCustomTestCollections(){
     list.appendChild(row);
   });
   const createButton=document.getElementById("adminCreateTestsetBtn");if(createButton)list.appendChild(createButton);
+  decorateBuiltinTestsets();
 }
 let activeCustomTestset={id:null,title:""};
+function decorateBuiltinTestsets(){
+ const list=document.getElementById("testsetList");if(!list)return;
+ const hidden=JSON.parse(localStorage.getItem("adminHiddenBuiltinTests")||"[]"),names=JSON.parse(localStorage.getItem("adminBuiltinTestNames")||"{}");
+ [...list.querySelectorAll(':scope > button.testset-item[onclick^="chooseTestset("]')].forEach(button=>{
+  const match=button.getAttribute("onclick").match(/chooseTestset\((\d+)\)/);if(!match)return;const n=Number(match[1]);
+  if(hidden.includes(n)){button.remove();return}
+  const row=document.createElement("div");row.className="custom-testset-row builtin-testset-row";row.dataset.builtinTestRow=String(n);button.dataset.builtinTest=String(n);button.style.position="relative";button.style.boxSizing="border-box";button.style.paddingRight="58px";
+  const title=button.querySelector("strong");if(title&&names[n])title.textContent=names[n];
+  button.parentNode.insertBefore(row,button);row.appendChild(button);
+  if(isAdminUser()){const menuButton=document.createElement("button");menuButton.type="button";menuButton.className="custom-testset-menu-trigger";menuButton.textContent="☰";menuButton.setAttribute("aria-label","To‘plam sozlamalari");menuButton.addEventListener("click",event=>{event.stopPropagation();openCustomTestsetMenu(null,title?title.textContent:(n+"-Test to‘plami"),menuButton,"builtin",n)});row.appendChild(menuButton)}
+ });
+}
 function ensureCustomTestsetMenu(){
  let menu=document.getElementById("customTestsetMenu");if(menu)return menu;
  menu=document.createElement("div");menu.id="customTestsetMenu";menu.className="custom-testset-menu hidden";menu.innerHTML='<button type="button" onclick="editCustomTestCollection()">Tahrirlash</button><button type="button" class="delete-action" onclick="deleteActiveCustomTestCollection()">O‘chirish</button>';document.body.appendChild(menu);return menu;
 }
-function openCustomTestsetMenu(id,title,trigger){
+function openCustomTestsetMenu(id,title,trigger,kind="custom",n=null){
  if(!isAdminUser())return;
- activeCustomTestset={id,title};const menu=ensureCustomTestsetMenu(),rect=trigger.getBoundingClientRect();menu.classList.remove("hidden");
+ activeCustomTestset={id,title,kind,n};const menu=ensureCustomTestsetMenu(),rect=trigger.getBoundingClientRect();menu.classList.remove("hidden");
  const width=menu.offsetWidth||150,left=Math.max(10,Math.min(window.innerWidth-width-10,rect.right-width));
  const top=Math.min(window.innerHeight-(menu.offsetHeight||100)-12,rect.bottom+5);
  menu.style.left=left+"px";menu.style.top=Math.max(10,top)+"px";
 }
 function closeCustomTestsetMenu(){const menu=document.getElementById("customTestsetMenu");if(menu)menu.classList.add("hidden")}
-async function deleteActiveCustomTestCollection(){const item=activeCustomTestset;closeCustomTestsetMenu();await deleteCustomTestCollection(item.id,item.title)}
+async function deleteActiveCustomTestCollection(){const item=activeCustomTestset;closeCustomTestsetMenu();if(item.kind==="builtin"){if(!confirm("«"+item.title+"» test to‘plamini ro‘yxatdan olib tashlaysizmi?"))return;const hidden=JSON.parse(localStorage.getItem("adminHiddenBuiltinTests")||"[]");if(!hidden.includes(item.n))hidden.push(item.n);localStorage.setItem("adminHiddenBuiltinTests",JSON.stringify(hidden));const row=document.querySelector('[data-builtin-test-row="'+item.n+'"]');if(row)row.remove();return}await deleteCustomTestCollection(item.id,item.title)}
 async function editCustomTestCollection(){
- const item=activeCustomTestset;closeCustomTestsetMenu();if(!isAdminUser()||!item.id)return;
+ const item=activeCustomTestset;closeCustomTestsetMenu();if(!isAdminUser())return;
+ if(item.kind==="builtin"){const names=JSON.parse(localStorage.getItem("adminBuiltinTestNames")||"{}");const next=prompt("Test nomini o‘zgartiring (25 ta belgigacha):",names[item.n]||item.title);if(next===null)return;const value=next.trim();if(!value||value.length>25){alert("Nom 1–25 ta belgi bo‘lishi kerak.");return}names[item.n]=value;localStorage.setItem("adminBuiltinTestNames",JSON.stringify(names));const b=document.querySelector('[data-builtin-test="'+item.n+'"] strong');if(b)b.textContent=value;return}
+ if(!item.id)return;
  const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date,questions").eq("id",item.id).single();
  if(error||!data){alert("To‘plam ma’lumotlari yuklanmadi.");return}
  openAdminTestsetMeta();document.getElementById("adminTestsetTitle").value=data.title;document.getElementById("adminTestsetDate").value=data.test_date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(data.test_date);
@@ -1509,10 +1530,12 @@ function continueAdminTestset(){
  const rawTitle=document.getElementById("adminTestsetTitle").value,title=rawTitle.trim(),date=document.getElementById("adminTestsetDate").value;
  if(!title||!date){document.getElementById("adminTestsetMessage").textContent="Bo‘lim nomi va test sanasini kiriting.";return}
  if(rawTitle.length>25){document.getElementById("adminTestsetMessage").textContent="To‘plam nomi 25 ta belgidan oshmasligi kerak (bo‘sh joylar ham hisoblanadi).";return}
- adminTestsetDraft={title,date};adminQuestionIndex=0;document.getElementById("adminQuestionStepTitle").textContent=title;
+ const existing=adminTestsetDraft&&adminTestsetDraft.id?adminTestsetDraft:null;
+ const savedQuestions=existing?[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")].map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:Number(card.querySelector(".admin-correct-answer").value)})):null;
+ adminTestsetDraft={...(existing||{}),title,date};adminQuestionIndex=0;document.getElementById("adminQuestionStepTitle").textContent=title;
  document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.remove("hidden");
  const root=document.getElementById("adminQuestionEditors");root.replaceChildren();
- for(let i=0;i<30;i++)createAdminQuestionCard(i,root);
+ for(let i=0;i<30;i++){createAdminQuestionCard(i,root);const q=savedQuestions&&savedQuestions[i];if(q){const card=root.lastElementChild;card.querySelector(".admin-question-text").value=q.q||"";card.querySelectorAll(".admin-option").forEach((input,j)=>input.value=q.a[j]||"");card.querySelector(".admin-correct-answer").value=String(q.c);card.querySelectorAll(".admin-correct-choice").forEach((btn,j)=>btn.classList.toggle("selected",j===q.c))}}
  document.getElementById("adminTestsetMessage").textContent="";showAdminQuestion(0);updateAdminQuestionCount();
 }
 function createAdminQuestionCard(index,root){
