@@ -1382,12 +1382,14 @@ function syncThemeSwitch(){const s=document.getElementById("darkModeSwitch");if(
 function applyTheme(theme){document.body.dataset.theme=theme;localStorage.setItem("oh_theme",theme);syncThemeSwitch()}
 function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark")}
 function openSettings(){document.getElementById("settingsBackdrop").classList.remove("hidden");syncThemeSwitch()}
+function isAdminUser(){return !!(currentProfile&&currentProfile.username.toLowerCase()==="admin"&&currentAuthUser&&currentAuthUser.app_metadata?.role==="admin")}
 async function openTestsets(){
-  if(!supabaseClient)await initProfileApp();
+  if(!supabaseClient||!currentProfile)await initProfileApp();
+  if(currentAuthUser&&!currentProfile)await loadOwnProfile();
   document.getElementById("testsetListView").classList.remove("hidden");
   document.getElementById("adminTestsetMetaStep").classList.add("hidden");
   document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");
-  document.getElementById("adminCreateTestsetBtn").classList.toggle("hidden",!(currentProfile&&currentProfile.username.toLowerCase()==="admin"));
+  document.getElementById("adminCreateTestsetBtn").classList.toggle("hidden",!isAdminUser());
   document.getElementById("testsetsBackdrop").classList.remove("hidden");
   await loadCustomTestCollections();
 }
@@ -1406,7 +1408,7 @@ async function loadCustomTestCollections(){
 }
 function showTestsetList(){document.getElementById("testsetListView").classList.remove("hidden");document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.add("hidden")}
 function openAdminTestsetMeta(){
-  if(!currentProfile||currentProfile.username.toLowerCase()!=="admin")return;
+  if(!isAdminUser())return;
   document.getElementById("testsetListView").classList.add("hidden");document.getElementById("adminTestsetMetaStep").classList.remove("hidden");document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");
   document.getElementById("adminTestsetTitle").value="";document.getElementById("adminTestsetDate").value=new Date().toISOString().slice(0,10);
 }
@@ -1434,7 +1436,7 @@ function addAdminQuestion(){
 function renumberAdminQuestions(){document.querySelectorAll("#adminQuestionEditors .admin-question-card").forEach((card,i)=>{card.querySelector(".admin-question-card-head strong").textContent=(i+1)+". Test savoli"});updateAdminQuestionCount()}
 function updateAdminQuestionCount(){const count=document.getElementById("adminQuestionEditors").children.length;document.getElementById("adminQuestionCount").textContent=count+" / 30 ta test";document.getElementById("adminAddQuestionBtn").disabled=count>=30}
 async function saveAdminTestset(){
-  if(!currentProfile||currentProfile.username.toLowerCase()!=="admin"||!currentAuthUser||!adminTestsetDraft)return;
+  if(!isAdminUser()||!adminTestsetDraft)return;
   const cards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")];if(!cards.length||cards.length>30){alert("1 tadan 30 tagacha test kiriting.");return}
   const questions=[];
   for(let i=0;i<cards.length;i++){const q=cards[i].querySelector(".admin-question-text").value.trim(),a=[...cards[i].querySelectorAll(".admin-option")].map(x=>x.value.trim()),c=Number(cards[i].querySelector(".admin-correct-answer").value);if(!q||a.some(x=>!x)){alert((i+1)+"-test savoli va barcha 4 ta javobni to‘ldiring.");return}questions.push({q,a,c,topic:adminTestsetDraft.title,d:1})}
