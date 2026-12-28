@@ -1717,7 +1717,8 @@ async function profileSignOut(){
   document.getElementById("profileAuthBox").classList.remove("hidden");
   const settingsUsername=document.getElementById("profileSettingUsername");if(settingsUsername)settingsUsername.textContent="Kirish";
   closeProfilePopup();closeProfileAuthPopup();
-  profileMessage("profileAuthMessage","Hisobdan chiqildi.","success");
+  showHomePage();
+  showProfileWelcome("Yana qaytib keling!");
 }
 function makeProfileUserRow(user,isFollowing){
   const row=document.createElement("div");row.className="profile-user-row";
