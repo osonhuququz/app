@@ -474,7 +474,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 .admin-testset-message{margin:0;font-size:12px;color:var(--muted)}
 @media(max-width:420px){.admin-options-grid{grid-template-columns:1fr}.testset-list-head strong{font-size:15px}.admin-create-testset{font-size:11px;padding:8px}}
 
-.profile-auth-popup-card{width:min(100%,390px);padding:17px}.profile-auth-popup-card .profile-panel{width:100%;max-width:none;margin:0;padding:0;border:0;background:transparent;box-shadow:none}.profile-auth-popup-card .profile-title{margin-top:0}
+.profile-auth-popup-card{position:relative;width:min(100%,390px);padding:48px 17px 14px;overflow:visible}.profile-auth-popup-card .profile-popup-close-row{position:absolute;top:10px;right:10px;z-index:5;margin:0}.profile-auth-popup-card .profile-popup-close{position:relative;z-index:6;pointer-events:auto}.profile-auth-popup-card .profile-panel{width:100%;max-width:none;margin:0;padding:0;border:0;background:transparent;box-shadow:none}.profile-auth-popup-card .profile-title{display:none}
 </style>
 </head>
 <body>
@@ -996,7 +996,6 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 
 <section id="profilePage" class="hidden" aria-label="Profil">
   <div id="profileAuthHome"><div id="profileAuthBox" class="profile-panel">
-    <h2 class="profile-title">Profilga kirish</h2>
     <div class="profile-tabs">
       <button id="profileLoginTab" class="active" type="button" onclick="setProfileAuthMode('login')">Kirish</button>
       <button id="profileSignupTab" type="button" onclick="setProfileAuthMode('signup')">Yangi hisob</button>
