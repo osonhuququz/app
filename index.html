@@ -449,6 +449,30 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 .profile-logout-confirm{border:1px solid #d84b4b;background:#d84b4b;color:#fff}
 
 .guide-art{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.2px;vertical-align:middle;background:rgba(22,184,197,.14);color:#0e7f89;border:1px solid rgba(22,184,197,.45)}
+
+/* Admin test collection builder */
+.testsets-window{overflow-y:auto;overscroll-behavior:contain}
+.testset-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:2px 1px}
+.testset-list-head strong{font-size:17px;font-weight:850}
+.admin-create-testset,.admin-testset-primary,.admin-testset-secondary,.admin-back{border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--ink);font-weight:800}
+.admin-create-testset{padding:9px 11px;font-size:12px;white-space:nowrap}
+.admin-testset-step{display:flex;flex-direction:column;gap:14px;min-height:0}
+.admin-step-head{display:flex;align-items:center;gap:10px;font-size:17px}
+.admin-back{width:34px;height:34px;font-size:19px}
+.admin-testset-field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:750;color:var(--ink)}
+.admin-testset-field input,.admin-question-card input,.admin-question-card textarea,.admin-question-card select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:11px 12px;font:inherit;outline:none}
+.admin-testset-field input:focus,.admin-question-card input:focus,.admin-question-card textarea:focus,.admin-question-card select:focus{border-color:var(--accent)}
+.admin-testset-primary,.admin-testset-secondary{width:100%;padding:12px;font-size:14px}
+.admin-testset-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.admin-question-count{font-size:12px;color:var(--muted);font-weight:750}
+.admin-question-editors{display:flex;flex-direction:column;gap:12px}
+.admin-question-card{display:flex;flex-direction:column;gap:9px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.admin-question-card-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:850}
+.admin-question-card textarea{min-height:78px;resize:vertical}
+.admin-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.admin-question-card .admin-correct{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:750}
+.admin-testset-message{margin:0;font-size:12px;color:var(--muted)}
+@media(max-width:420px){.admin-options-grid{grid-template-columns:1fr}.testset-list-head strong{font-size:15px}.admin-create-testset{font-size:11px;padding:8px}}
 </style>
 </head>
 <body>
@@ -456,19 +480,10 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 <div class="topbar"><div class="topbar-inner"><button class="brand" type="button" onclick="goHome()" aria-label="Bosh sahifa">OSON <span>HUQUQ</span><span class="version">V0.1</span></button><button id="themeToggle" class="theme-toggle" type="button" onclick="openSettings()" aria-label="Menyu" title="Menyu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg></button></div></div>
 <div id="settingsBackdrop" class="settings-backdrop hidden" onclick="backdropClose(event)" role="presentation"><section class="settings-window" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle"><svg viewBox="0 0 24 24" width="23" height="23" style="vertical-align:-4px;margin-right:9px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path><circle cx="8" cy="7" r="2" fill="var(--panel)"></circle><circle cx="15" cy="12" r="2" fill="var(--panel)"></circle></svg>Sozlamalar</h2><button class="settings-close" type="button" onclick="closeSettings()" aria-label="Yopish">×</button></div><button class="setting-row profile-setting-row" id="profileSettingEntry" type="button" onclick="openProfileEntry()"><span class="profile-setting-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.2-5.7 7.5-5.7s6.8 1.9 7.5 5.7"/></svg></span><span class="profile-setting-name" id="profileSettingUsername">Kirish</span><svg class="profile-setting-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="setting-row" style="margin-top:12px"><div class="setting-info"><strong>Tun rejimi</strong><span>Yoqilsa sayt qorong‘i ko‘rinishga o‘tadi</span></div><button id="darkModeSwitch" class="switch" type="button" role="switch" aria-checked="false" onclick="toggleTheme()" aria-label="Tun rejimi"><span class="switch-knob"></span></button></div></section></div>
 <div id="testsetsBackdrop" class="settings-backdrop hidden" onclick="testsetsBackdropClose(event)" role="presentation"><section class="settings-window testsets-window" role="dialog" aria-modal="true" aria-label="Test to‘plamlari">
-<div id="testsetChoice" class="testset-choice">
-<button id="testsetOldTab" class="testset-choice-btn active" type="button" aria-pressed="true" onclick="showTestsetGroup('old')">ARALASH</button>
-<button id="testsetLawTab" class="testset-choice-btn" type="button" aria-pressed="false" onclick="showTestsetGroup('law')">QONUNCHILIK</button>
-</div>
-<div id="testsetOldGroup" class="testset-group"><div id="testsetList" class="testset-list"><button class="testset-item" type="button" onclick="chooseTestset(1)"><strong>1-Test to‘plami</strong><span>2026-yil 25-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(2)"><strong>2-Test to‘plami</strong><span>2026-yil 26-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(3)"><strong>3-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(4)"><strong>4-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(5)"><strong>5-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(6)"><strong>6-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(7)"><strong>7-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(8)"><strong>8-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(9)"><strong>9-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(10)"><strong>10-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(11)"><strong>11-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(12)"><strong>12-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(13)"><strong>13-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(14)"><strong>14-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(15)"><strong>15-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button></div></div>
-<div id="testsetLawGroup" class="testset-group hidden"><div class="testset-list">
-<button class="testset-item law-test-item" type="button" onclick="chooseLawTest(0)"><strong>Jinoyat kodeksi</strong><span>2026-yil 28-dekabr</span></button>
-<button class="testset-item law-test-item" type="button" onclick="chooseLawTest(1)"><strong>Jinoyat-protsessual kodeksi</strong><span>2026-yil 28-dekabr</span></button>
-<button class="testset-item law-test-item" type="button" onclick="chooseLawTest(2)"><strong>Ma’muriy javobgarlik</strong><span>2026-yil 28-dekabr</span></button>
-<button class="testset-item law-test-item" type="button" onclick="chooseLawTest(3)"><strong>Fuqarolik to‘g‘risidagi qonun</strong><span>2026-yil 28-dekabr</span></button>
-<button class="testset-item law-test-item" type="button" onclick="chooseLawTest(4)"><strong>Iste’molchilar huquqlari</strong><span>2026-yil 28-dekabr</span></button>
-</div></div>
-</section></div>
+<div id="testsetListView"><div class="testset-list-head"><strong>Test to‘plamlari</strong><button id="adminCreateTestsetBtn" class="admin-create-testset hidden" type="button" onclick="openAdminTestsetMeta()">+ To‘plam yaratish</button></div><div id="testsetOldGroup" class="testset-group"><div id="testsetList" class="testset-list"><button class="testset-item" type="button" onclick="chooseTestset(1)"><strong>1-Test to‘plami</strong><span>2026-yil 25-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(2)"><strong>2-Test to‘plami</strong><span>2026-yil 26-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(3)"><strong>3-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(4)"><strong>4-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(5)"><strong>5-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(6)"><strong>6-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(7)"><strong>7-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(8)"><strong>8-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(9)"><strong>9-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(10)"><strong>10-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(11)"><strong>11-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(12)"><strong>12-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(13)"><strong>13-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(14)"><strong>14-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button><button class="testset-item" type="button" onclick="chooseTestset(15)"><strong>15-Test to‘plami</strong><span>2026-yil 27-dekabr</span></button></div></div></div>
+<div id="adminTestsetMetaStep" class="admin-testset-step hidden"><div class="admin-step-head"><button type="button" class="admin-back" onclick="showTestsetList()">←</button><strong>Yangi to‘plam</strong></div><label class="admin-testset-field"><span>Bo‘lim nomi</span><input id="adminTestsetTitle" type="text" maxlength="100" placeholder="Masalan: Konstitutsiyaviy huquq"></label><label class="admin-testset-field"><span>Test sanasi</span><input id="adminTestsetDate" type="date"></label><button class="admin-testset-primary" type="button" onclick="continueAdminTestset()">Davom etish</button></div>
+<div id="adminTestsetQuestionsStep" class="admin-testset-step hidden"><div class="admin-step-head"><button type="button" class="admin-back" onclick="backToAdminTestsetMeta()">←</button><strong id="adminQuestionStepTitle">Testlarni qo‘shish</strong></div><div class="admin-question-count" id="adminQuestionCount">0 / 30 ta test</div><div id="adminQuestionEditors" class="admin-question-editors"></div><button id="adminAddQuestionBtn" class="admin-testset-secondary" type="button" onclick="addAdminQuestion()">+ Test qo‘shish</button><button class="admin-testset-primary" type="button" onclick="saveAdminTestset()">To‘plamni saqlash</button><p id="adminTestsetMessage" class="admin-testset-message" aria-live="polite"></p></div>
+</section></div>>
 
 <div id="jkGuideBackdrop" class="criminal-guide-screen hidden" role="presentation">
 <section class="settings-window criminal-guide-window" role="dialog" aria-modal="true" aria-labelledby="jkGuideTitle">
@@ -971,22 +986,9 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
       <path d="m16.5 23.5 5 5 10-11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
-  <p>Aralash testlar va qonunchilik bo‘yicha bilimlaringizni sinab ko‘ring.</p>
+  <p>Bilimingizni sinab ko‘ring va natijangizni kuzating.</p>
   <button class="mode-open" onclick="openTestsets()">Boshlash</button>
 </article>
-<article class="guide-card" aria-label="Huquqshunoslar kutubxonasi">
-  <div class="guide-top">
-    <div class="guide-copy"><h2><span>Huquqshunoslar</span><span>kutubxonasi</span></h2></div>
-    <svg class="guide-book" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M7 10.5c5.8-2.1 11.5-1.4 17 2.1v27c-5.5-3.5-11.2-4.2-17-2.1v-27Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
-      <path d="M41 10.5c-5.8-2.1-11.5-1.4-17 2.1v27c5.5-3.5 11.2-4.2 17-2.1v-27Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
-      <path d="M12 17c3.4-.8 6.4-.4 9 1.1M12 22c3.4-.8 6.4-.4 9 1.1M36 17c-3.4-.8-6.4-.4-9 1.1M36 22c-3.4-.8-6.4-.4-9 1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
-    </svg>
-  </div>
-  <p>Huquqiy bilimlaringizni kengaytirish uchun foydali qo‘llanmalar.</p>
-  <button class="guide-open" type="button" onclick="openGuideSets()">Ochish</button>
-</article>
-<article class="guide-card term-card"><div class="guide-top"><div class="guide-copy"><h2>Huquqiy atamalar</h2></div><svg class="term-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 6v34M15 41h18M10 15h28M24 9l-3 4h6l-3-4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 15-6 13h12L10 15Zm28 0-6 13h12L38 15Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M4 28c1.2 4 10.8 4 12 0M32 28c1.2 4 10.8 4 12 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div><p>Huquq sohalari bo‘yicha atamalar va ularning oddiy tildagi ma’nosi.</p><button class="guide-open" type="button" onclick="openTerms()">Ochish</button></article>
 </div>
 </section>
 
@@ -1357,17 +1359,18 @@ LQ("Jinoyat kodeksining Umumiy qismi va Maxsus qismi qanday farqlanadi?","Umumiy
 ];
 
 const modes={basic:{title:"Huquq testlari",desc:"30 ta aralash savol",tag:"30 SAVOL"},cert:{title:"Sertifikat sinovi",desc:"35 test + 3 kazus + 12 yozma topshiriq",tag:"SERTIFIKAT"},dtm:{title:"DTM formatidagi mashq",desc:"90 savol · fanlar koeffitsiyenti asosida",tag:"90 SAVOL"}};
-let mode="",items=[],answers={},lastMode="",difficulty=1;
+let mode="",items=[],answers={},lastMode="",difficulty=1,customTestSetCache={};
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function makeQ(q,subject,weight){return {...q,subject,weight}}
 function start(m,d=1){mode=m;lastMode=m;difficulty=d;answers={};items=[];
+ if(m.startsWith("custom_")&&customTestSetCache[m.slice(7)]){const custom=customTestSetCache[m.slice(7)];items=custom.questions.map(q=>makeQ({...q,topic:q.topic||custom.title},"Huquq",2));}
  if(m==="basic"){items=mixBank.map(q=>makeQ(q,"Huquq",2));}
  if(m==="set2"){items=mixBank2.map(q=>makeQ(q,"Huquq",2));}
   if(/^set\d+$/.test(m)&&extraSets[m.slice(3)]){items=extraSets[m.slice(3)].map(q=>makeQ(q,"Huquq",2));}
  if(m.startsWith("law")){const n=Number(m.slice(3));items=lawTestBanks[n].map(q=>makeQ(q,["Jinoyat kodeksi","Jinoyat-protsessual kodeksi","Ma’muriy javobgarlik","Fuqarolik to‘g‘risidagi qonun","Iste’molchilar huquqlari"][n],2));}
  if(m==="dtm"){for(let i=0;i<30;i++)items.push(makeQ(bank[i%bank.length],"Huquq",3.1));for(let i=0;i<30;i++)items.push(makeQ({q:["Choose the correct option: She ___ to school every day.","Choose the synonym of 'important'.","Complete: If I ___ time, I would help you."][i%3],a:[["go","goes","going","gone"][0],"goes","going","gone"],c:1,topic:"English",d:1},"Chet tili",2.1));const subjects=["Ona tili","Matematika","O‘zbekiston tarixi"];for(let s=0;s<3;s++)for(let i=0;i<10;i++)items.push(makeQ(bank[(i+s+3)%bank.length],subjects[s],1.1));}
  if(m==="cert"){items=Array.from({length:35},(_,i)=>makeQ(bank[i%bank.length],"Test savoli",i<12?0.5:i<25?0.8:1));}
- document.getElementById("home").classList.add("hidden");document.getElementById("homeHero").classList.add("hidden");document.getElementById("profilePage").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examtitle").textContent=m==="basic"?"1-Test to‘plami":m==="set2"?"2-Test to‘plami":/^set\d+$/.test(m)?m.slice(3)+"-Test to‘plami":m.startsWith("law")?["Jinoyat kodeksi","Jinoyat-protsessual kodeksi","Ma’muriy javobgarlik","Fuqarolik to‘g‘risidagi qonun","Iste’molchilar huquqlari"][Number(m.slice(3))]:modes[m].title;document.getElementById("examtag").textContent=items.length+" savol";document.getElementById("finish").textContent=m==="cert"?"Test qismini yakunlash":"Natijani ko‘rish";render();
+ document.getElementById("home").classList.add("hidden");document.getElementById("homeHero").classList.add("hidden");document.getElementById("profilePage").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examtitle").textContent=m.startsWith("custom_")?customTestSetCache[m.slice(7)].title:m==="basic"?"1-Test to‘plami":m==="set2"?"2-Test to‘plami":/^set\d+$/.test(m)?m.slice(3)+"-Test to‘plami":m.startsWith("law")?["Jinoyat kodeksi","Jinoyat-protsessual kodeksi","Ma’muriy javobgarlik","Fuqarolik to‘g‘risidagi qonun","Iste’molchilar huquqlari"][Number(m.slice(3))]:modes[m].title;document.getElementById("examtag").textContent=items.length+" savol";document.getElementById("finish").textContent=m==="cert"?"Test qismini yakunlash":"Natijani ko‘rish";render();
 }
 function formatQuestion(text){return text.replace(/(?:\s|<br\s*\/?\s*>|;\s*)((?:I|II|III|IV|V|VI|VII|VIII|IX|X)[.)]\s)/g,"<br>$1").replace(/(?:\s|<br\s*\/?\s*>|;\s*)(\d+[).]\s)/g,"<br>$1").replace(/(?:\s|<br\s*\/?\s*>|;\s*)([a-z][).]\s)/g,"<br>$1")}
 function render(){const root=document.getElementById("questions");root.innerHTML="";items.forEach((q,i)=>{const d=document.createElement("div");d.className="question";d.innerHTML='<h3>'+(i+1)+'. '+formatQuestion(q.q)+'</h3><div class="answers">'+q.a.map((a,j)=>'<label class="answer"><input type="radio" name="q'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'><span>'+String.fromCharCode(65+j)+') '+a+'</span></label>').join("")+'</div>';d.querySelectorAll("input").forEach(x=>x.addEventListener("change",()=>{answers[i]=Number(x.value);updateProgress()}));root.appendChild(d)});if(mode==="cert"){const note=document.createElement("div");note.className="task";note.innerHTML="<b>Eslatma:</b> Bu dastlabki namuna versiyasida 35 ta test qismi ishlaydi. Kazus va yozma topshiriqlar keyingi bosqichda alohida baholash mezonlari bilan qo‘shiladi.";root.appendChild(note)}updateProgress()}
@@ -1379,9 +1382,73 @@ function syncThemeSwitch(){const s=document.getElementById("darkModeSwitch");if(
 function applyTheme(theme){document.body.dataset.theme=theme;localStorage.setItem("oh_theme",theme);syncThemeSwitch()}
 function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark")}
 function openSettings(){document.getElementById("settingsBackdrop").classList.remove("hidden");syncThemeSwitch()}
-function openTestsets(){showTestsetChoice();document.getElementById("testsetsBackdrop").classList.remove("hidden")}
-function showTestsetChoice(){showTestsetGroup("old")}
-function showTestsetGroup(group){const old=group==="old";document.getElementById("testsetOldGroup").classList.toggle("hidden",!old);document.getElementById("testsetLawGroup").classList.toggle("hidden",old);const oldTab=document.getElementById("testsetOldTab"),lawTab=document.getElementById("testsetLawTab");oldTab.classList.toggle("active",old);lawTab.classList.toggle("active",!old);oldTab.setAttribute("aria-pressed",String(old));lawTab.setAttribute("aria-pressed",String(!old))}
+async function openTestsets(){
+  if(!supabaseClient)await initProfileApp();
+  document.getElementById("testsetListView").classList.remove("hidden");
+  document.getElementById("adminTestsetMetaStep").classList.add("hidden");
+  document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");
+  document.getElementById("adminCreateTestsetBtn").classList.toggle("hidden",!(currentProfile&&currentProfile.username.toLowerCase()==="admin"));
+  document.getElementById("testsetsBackdrop").classList.remove("hidden");
+  await loadCustomTestCollections();
+}
+async function loadCustomTestCollections(){
+  if(!supabaseClient)return;
+  const list=document.getElementById("testsetList");
+  const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date").order("created_at",{ascending:true});
+  if(error){console.error("Test to‘plamlari:",error);return}
+  document.querySelectorAll(".custom-testset-item").forEach(el=>el.remove());
+  (data||[]).forEach(set=>{
+    const button=document.createElement("button");button.type="button";button.className="testset-item custom-testset-item";
+    const title=document.createElement("strong");title.textContent=set.title;
+    const date=document.createElement("span");date.textContent=new Date(set.test_date+"T00:00:00").toLocaleDateString("uz-UZ",{year:"numeric",month:"long",day:"numeric"});
+    button.append(title,date);button.addEventListener("click",()=>chooseCustomTestset(set.id));list.appendChild(button);
+  });
+}
+function showTestsetList(){document.getElementById("testsetListView").classList.remove("hidden");document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.add("hidden")}
+function openAdminTestsetMeta(){
+  if(!currentProfile||currentProfile.username.toLowerCase()!=="admin")return;
+  document.getElementById("testsetListView").classList.add("hidden");document.getElementById("adminTestsetMetaStep").classList.remove("hidden");document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");
+  document.getElementById("adminTestsetTitle").value="";document.getElementById("adminTestsetDate").value=new Date().toISOString().slice(0,10);
+}
+let adminTestsetDraft=null;
+function continueAdminTestset(){
+  if(!currentProfile||currentProfile.username.toLowerCase()!=="admin")return;
+  const title=document.getElementById("adminTestsetTitle").value.trim(),date=document.getElementById("adminTestsetDate").value;
+  if(!title||!date){alert("Bo‘lim nomi va test sanasini kiriting.");return}
+  adminTestsetDraft={title,date,questions:[]};document.getElementById("adminQuestionStepTitle").textContent=title;
+  document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.remove("hidden");
+  document.getElementById("adminQuestionEditors").replaceChildren();document.getElementById("adminTestsetMessage").textContent="";addAdminQuestion();
+}
+function backToAdminTestsetMeta(){document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");document.getElementById("adminTestsetMetaStep").classList.remove("hidden")}
+function addAdminQuestion(){
+  if(!adminTestsetDraft||document.getElementById("adminQuestionEditors").children.length>=30)return;
+  const root=document.getElementById("adminQuestionEditors"),index=root.children.length,card=document.createElement("div");card.className="admin-question-card";
+  const head=document.createElement("div");head.className="admin-question-card-head";const label=document.createElement("strong");label.textContent=(index+1)+". Test savoli";head.appendChild(label);
+  if(index>0){const remove=document.createElement("button");remove.type="button";remove.className="admin-back";remove.textContent="×";remove.setAttribute("aria-label","Testni olib tashlash");remove.addEventListener("click",()=>{card.remove();renumberAdminQuestions()});head.appendChild(remove)}
+  const question=document.createElement("textarea");question.className="admin-question-text";question.placeholder="Savol matnini kiriting";card.append(head,question);
+  const options=document.createElement("div");options.className="admin-options-grid";
+  ["A","B","C","D"].forEach(letter=>{const input=document.createElement("input");input.className="admin-option";input.placeholder=letter+" javob";input.setAttribute("aria-label",letter+" javob");options.appendChild(input)});card.appendChild(options);
+  const wrap=document.createElement("label");wrap.className="admin-correct";wrap.textContent="To‘g‘ri javob";const select=document.createElement("select");select.className="admin-correct-answer";
+  ["A","B","C","D"].forEach((letter,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=letter;select.appendChild(option)});wrap.appendChild(select);card.appendChild(wrap);root.appendChild(card);renumberAdminQuestions();
+}
+function renumberAdminQuestions(){document.querySelectorAll("#adminQuestionEditors .admin-question-card").forEach((card,i)=>{card.querySelector(".admin-question-card-head strong").textContent=(i+1)+". Test savoli"});updateAdminQuestionCount()}
+function updateAdminQuestionCount(){const count=document.getElementById("adminQuestionEditors").children.length;document.getElementById("adminQuestionCount").textContent=count+" / 30 ta test";document.getElementById("adminAddQuestionBtn").disabled=count>=30}
+async function saveAdminTestset(){
+  if(!currentProfile||currentProfile.username.toLowerCase()!=="admin"||!currentAuthUser||!adminTestsetDraft)return;
+  const cards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")];if(!cards.length||cards.length>30){alert("1 tadan 30 tagacha test kiriting.");return}
+  const questions=[];
+  for(let i=0;i<cards.length;i++){const q=cards[i].querySelector(".admin-question-text").value.trim(),a=[...cards[i].querySelectorAll(".admin-option")].map(x=>x.value.trim()),c=Number(cards[i].querySelector(".admin-correct-answer").value);if(!q||a.some(x=>!x)){alert((i+1)+"-test savoli va barcha 4 ta javobni to‘ldiring.");return}questions.push({q,a,c,topic:adminTestsetDraft.title,d:1})}
+  const button=document.querySelector("#adminTestsetQuestionsStep .admin-testset-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
+  const {error}=await supabaseClient.from("test_collections").insert({title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,created_by:currentAuthUser.id});
+  button.disabled=false;button.textContent="To‘plamni saqlash";
+  if(error){console.error(error);document.getElementById("adminTestsetMessage").textContent="Saqlash amalga oshmadi. Qayta urinib ko‘ring.";return}
+  adminTestsetDraft=null;showTestsetList();await loadCustomTestCollections();
+}
+async function chooseCustomTestset(id){
+  const {data,error}=await supabaseClient.from("test_collections").select("id,title,questions").eq("id",id).single();
+  if(error||!data){alert("Test to‘plami yuklanmadi.");return}
+  customTestSetCache[id]=data;closeTestsets();start("custom_"+id,1);
+}
 function closeTestsets(){document.getElementById("testsetsBackdrop").classList.add("hidden")}
 function openGuideSets(){document.getElementById("guideSetsBackdrop").classList.remove("hidden")}
 
@@ -1399,7 +1466,6 @@ function closeGuideSets(){document.getElementById("guideSetsBackdrop").classList
 function guideSetsBackdropClose(e){if(e.target.id==="guideSetsBackdrop")closeGuideSets()}
 
 function chooseTestset(n){closeTestsets();start(n===1?"basic":"set"+n,1)}
-function chooseLawTest(n){closeTestsets();start("law"+n,1)}
 function testsetsBackdropClose(e){if(e.target.id==="testsetsBackdrop")closeTestsets()}
 function closeSettings(){document.getElementById("settingsBackdrop").classList.add("hidden")}
 function backdropClose(e){if(e.target.id==="settingsBackdrop")closeSettings()}
@@ -1514,6 +1580,7 @@ async function loadOwnProfile(){
   const {data,error}=await supabaseClient.from("profiles").select("*").eq("id",currentAuthUser.id).single();
   if(error||!data){profileMessage("profileAuthMessage","Profil ma’lumotlari yuklanmadi.","error");return}
   currentProfile=data;
+  if(data.username.toLowerCase()==="admin"&&currentAuthUser.app_metadata?.role!=="admin"){const refreshed=await supabaseClient.auth.refreshSession();if(refreshed.data?.session)currentAuthUser=refreshed.data.session.user;}
   document.getElementById("profileAuthBox").classList.add("hidden");
   document.getElementById("profileView").classList.remove("hidden");
   document.getElementById("profileUsername").textContent="@"+data.username;
