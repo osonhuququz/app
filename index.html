@@ -1618,6 +1618,8 @@ async function profileSignOut(){
   currentAuthUser=null;currentProfile=null;
   document.getElementById("profileView").classList.add("hidden");
   document.getElementById("profileAuthBox").classList.remove("hidden");
+  const settingsUsername=document.getElementById("profileSettingUsername");if(settingsUsername)settingsUsername.textContent="Kirish";
+  closeProfilePopup();
   profileMessage("profileAuthMessage","Hisobdan chiqildi.","success");
 }
 function makeProfileUserRow(user,isFollowing){
