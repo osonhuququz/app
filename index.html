@@ -477,7 +477,6 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 .profile-auth-popup-card{position:relative;width:min(100%,390px);padding:48px 17px 14px;overflow:visible}.profile-auth-popup-card .profile-popup-close-row{position:absolute;top:10px;right:10px;z-index:5;margin:0}.profile-auth-popup-card .profile-popup-close{position:relative;z-index:6;pointer-events:auto}.profile-auth-popup-card .profile-panel{width:100%;max-width:none;margin:0;padding:0;border:0;background:transparent;box-shadow:none}.profile-auth-popup-card .profile-title{display:none}
 
 .profile-welcome-toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:50%;z-index:3000;transform:translate(-50%,-18px);width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 12px 36px #0002;font-size:14px;font-weight:800;text-align:center;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}.profile-welcome-toast.show{opacity:1;transform:translate(-50%,0)}
-.profile-login-pulse{position:fixed;left:50%;top:50%;z-index:3100;width:190px;height:54px;transform:translate(-50%,-46%);border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 12px 36px #0002;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}.profile-login-pulse.show{opacity:1;transform:translate(-50%,-50%)}
 </style>
 </head>
 <body>
@@ -1047,7 +1046,6 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 </div>
 
 <div id="profileWelcomeToast" class="profile-welcome-toast" role="status" aria-live="polite"></div>
-<div id="profileLoginPulse" class="profile-login-pulse" aria-hidden="true"></div>
 <div id="profileAuthPopup" class="profile-modal hidden" role="dialog" aria-modal="true" aria-label="Profilga kirish" onclick="if(event.target===this)closeProfileAuthPopup()"><div class="profile-modal-card profile-auth-popup-card"><div class="profile-popup-close-row"><button class="profile-popup-close" type="button" onclick="closeProfileAuthPopup()" aria-label="Yopish">×</button></div><div id="profileAuthPopupBody"></div></div></div>
 <div id="profilePopup" class="profile-modal hidden" role="dialog" aria-modal="true" aria-label="Profil" onclick="if(event.target===this)closeProfilePopup()"><div class="profile-modal-card profile-popup-card"><div class="profile-popup-close-row"><button class="profile-popup-close" type="button" onclick="closeProfilePopup()" aria-label="Yopish">×</button></div><div class="profile-popup-user"><div class="profile-popup-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.2-5.7 7.5-5.7s6.8 1.9 7.5 5.7"/></svg></div><div class="profile-popup-username" id="profilePopupUsername">@username</div></div><div class="profile-popup-divider"></div><button class="profile-popup-logout" type="button" onclick="openSignOutConfirm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Chiqish</button></div></div>
 <div id="profileSignOutConfirm" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileSignOutTitle">
@@ -1530,7 +1528,6 @@ function closeProfileAuthPopup(){
   document.getElementById("profileAuthPopup").classList.add("hidden");
 }
 function showProfileWelcome(message){const toast=document.getElementById("profileWelcomeToast");if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(window.profileWelcomeTimer);window.profileWelcomeTimer=setTimeout(()=>toast.classList.remove("show"),5000)}
-function showProfileLoginPulse(){const popup=document.getElementById("profileLoginPulse");if(!popup)return;popup.classList.add("show");clearTimeout(window.profileLoginPulseTimer);window.profileLoginPulseTimer=setTimeout(()=>popup.classList.remove("show"),2000)}
 function closeProfilePopup(){document.getElementById("profilePopup").classList.add("hidden")}
 function showProfilePage(){
   document.getElementById("home").classList.add("hidden");
@@ -1616,7 +1613,7 @@ async function loadOwnProfile(){
   document.getElementById("profileNewUsername").value=data.username;
   document.getElementById("profileNewDisplayName").value=data.display_name||"";
   await refreshProfileStats();
-  if(pendingProfileWelcome){closeProfileAuthPopup();closeProfilePopup();showHomePage();showProfileLoginPulse();showProfileWelcome(pendingProfileWelcome);pendingProfileWelcome=""}else if(!document.getElementById("profileAuthPopup").classList.contains("hidden")){closeProfileAuthPopup();showHomePage()}else if(!document.getElementById("profilePage").classList.contains("hidden")&&!document.getElementById("profileWelcomeToast").classList.contains("show")){showHomePage();openProfileEntry()}
+  if(pendingProfileWelcome){closeProfileAuthPopup();closeProfilePopup();showHomePage();showProfileWelcome(pendingProfileWelcome);pendingProfileWelcome=""}else if(!document.getElementById("profileAuthPopup").classList.contains("hidden")){closeProfileAuthPopup();showHomePage()}else if(!document.getElementById("profilePage").classList.contains("hidden")&&!document.getElementById("profileWelcomeToast").classList.contains("show")){showHomePage();openProfileEntry()}
 
 }
 async function refreshProfileStats(){
