@@ -1406,7 +1406,7 @@ const modes={basic:{title:"Huquq testlari",desc:"30 ta aralash savol",tag:"30 SA
 let mode="",items=[],answers={},lastMode="",difficulty=1,customTestSetCache={};
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function makeQ(q,subject,weight){return {...q,subject,weight}}
-function start(m,d=1){mode=m;lastMode=m;difficulty=d;answers={};items=[];
+function start(m,d=1){closeCustomTestsetMenu();mode=m;lastMode=m;difficulty=d;answers={};items=[];
  if(m.startsWith("custom_")&&customTestSetCache[m.slice(7)]){const custom=customTestSetCache[m.slice(7)];items=custom.questions.map(q=>makeQ({...q,topic:q.topic||custom.title},"Huquq",2));}
  if(m==="basic"){items=mixBank.map(q=>makeQ(q,"Huquq",2));}
  if(m==="set2"){items=mixBank2.map(q=>makeQ(q,"Huquq",2));}
