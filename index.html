@@ -1529,6 +1529,9 @@ function updateAdminQuestionCount(){const cards=[...document.querySelectorAll("#
 function backToAdminTestsetMeta(){document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");document.getElementById("adminTestsetMetaStep").classList.remove("hidden")}
 async function saveAdminTestset(){
  if(!isAdminUser()||!adminTestsetDraft)return;
+ const editedTitle=document.getElementById("adminTestsetTitle").value.trim(),editedDate=document.getElementById("adminTestsetDate").value;
+ if(!editedTitle||editedTitle.length>25||!editedDate){document.getElementById("adminTestsetMessage").textContent="To‘plam nomi 25 ta belgigacha bo‘lishi va sana tanlanishi kerak.";return}
+ adminTestsetDraft.title=editedTitle;adminTestsetDraft.date=editedDate;
  const cards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")],questions=[];
  for(let i=0;i<cards.length;i++){const q=cards[i].querySelector(".admin-question-text").value.trim(),a=[...cards[i].querySelectorAll(".admin-option")].map(x=>x.value.trim());if(!q&&!a.some(Boolean))continue;if(!q||a.some(x=>!x)){showAdminQuestion(i);document.getElementById("adminTestsetMessage").textContent=(i+1)+"-test savoli va barcha 4 ta javobni to‘ldiring.";return}const c=Number(cards[i].querySelector(".admin-correct-answer").value);questions.push({q,a,c,topic:adminTestsetDraft.title,d:1})}
  if(!questions.length){document.getElementById("adminTestsetMessage").textContent="Kamida bitta test kiriting.";return}
