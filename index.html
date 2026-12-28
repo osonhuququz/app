@@ -464,7 +464,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 .admin-testset-field input,.admin-question-card input,.admin-question-card textarea,.admin-question-card select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:11px 12px;font:inherit;outline:none}
 .admin-testset-field input:focus,.admin-question-card input:focus,.admin-question-card textarea:focus,.admin-question-card select:focus{border-color:var(--accent)}
 .admin-date-trigger{width:100%;padding:12px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
-.admin-date-wheel{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 16px 38px #0003}
+.admin-date-wheel{position:fixed;z-index:2600;left:50%;top:50%;transform:translate(-50%,-50%);width:min(calc(100vw - 36px),360px);box-sizing:border-box;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 22px 70px #0007}.admin-date-wheel:not(.hidden):before{content:"";position:fixed;z-index:-1;inset:-100vh -100vw;background:#061326a8;backdrop-filter:blur(5px)}
 .admin-date-wheel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .admin-date-wheel-head button{width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:21px}
 .admin-date-wheel-columns{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:8px;position:relative;height:166px;overflow:hidden}
@@ -1442,7 +1442,7 @@ function buildAdminWheelColumn(id,values,selected){
  const pad=document.createElement("div");pad.style.height="64px";col.appendChild(pad);
  values.forEach(v=>{const btn=document.createElement("button");btn.type="button";btn.textContent=id==="adminDateMonth"?adminMonthNames[Number(v)-1]:String(v).padStart(id==="adminDateDay"?2:0,"0");if(Number(v)===selected)btn.classList.add("selected");btn.addEventListener("click",()=>{const idx=values.indexOf(v);col.scrollTo({top:idx*38,behavior:"smooth"});});col.appendChild(btn)});
  const end=document.createElement("div");end.style.height="64px";col.appendChild(end);
- col.onscroll=()=>{const idx=Math.max(0,Math.min(values.length-1,Math.round(col.scrollTop/38)));col.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("selected",i===idx));const v=values[idx];if(id==="adminDateDay")adminDateWheelParts.day=Number(v);if(id==="adminDateMonth"){adminDateWheelParts.month=Number(v);refreshAdminWheelDays()}if(id==="adminDateYear")adminDateWheelParts.year=Number(v);};
+ col.onscroll=()=>{const idx=Math.max(0,Math.min(values.length-1,Math.round(col.scrollTop/38)));col.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("selected",i===idx));const v=values[idx];if(id==="adminDateDay")adminDateWheelParts.day=Number(v);if(id==="adminDateMonth"){adminDateWheelParts.month=Number(v);refreshAdminWheelDays()}if(id==="adminDateYear"){adminDateWheelParts.year=Number(v);refreshAdminWheelDays()}};
  col.scrollTop=values.indexOf(selected)*38;
 }
 function refreshAdminWheelDays(){const max=new Date(adminDateWheelParts.year,adminDateWheelParts.month,0).getDate();if(adminDateWheelParts.day>max)adminDateWheelParts.day=max;const col=document.getElementById("adminDateDay");const old=col.scrollTop;buildAdminWheelColumn("adminDateDay",Array.from({length:max},(_,i)=>i+1),adminDateWheelParts.day)}
