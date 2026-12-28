@@ -27,8 +27,15 @@
 .testset-item strong{font-size:16px;font-weight:800;line-height:1.35}
 .testset-item span{font-size:12px;color:var(--muted);font-weight:500}
 .testset-item:hover{background:var(--soft);filter:none}
-.custom-testset-row{display:flex;align-items:stretch;gap:8px;width:100%;flex:0 0 auto}
-.custom-testset-row .custom-testset-item{flex:1;min-width:0;width:auto}
+.custom-testset-row{position:relative;display:flex;align-items:stretch;width:100%;flex:0 0 auto}
+.custom-testset-row .custom-testset-item{width:100%;padding-right:58px}
+.custom-testset-menu-trigger{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0!important;border-radius:10px;background:transparent!important;color:var(--muted)!important;display:grid;place-items:center;font-size:23px;line-height:1;letter-spacing:-2px;padding:0;z-index:2}
+.custom-testset-menu-trigger:active{background:var(--soft)!important}
+.custom-testset-menu{position:fixed;z-index:2800;min-width:142px;padding:6px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 12px 34px #0005;display:flex;flex-direction:column;gap:3px}
+.custom-testset-menu.hidden{display:none}
+.custom-testset-menu button{border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;padding:10px 12px;font:inherit;font-size:13px;font-weight:750}
+.custom-testset-menu button:active{background:var(--soft)}
+.custom-testset-menu .delete-action{color:#ef4444}
 .custom-testset-delete{flex:0 0 42px;align-self:stretch;border:0!important;outline:0;background:transparent!important;color:#ef4444!important;font-size:25px;font-weight:500;display:grid;place-items:center;padding:0;box-shadow:none!important;border-radius:10px;cursor:pointer}
 .custom-testset-delete:active{transform:scale(.9)}
 .custom-testset-delete:focus-visible{outline:2px solid #ef4444!important;outline-offset:2px}
@@ -1429,17 +1436,42 @@ async function loadCustomTestCollections(){
   const list=document.getElementById("testsetList");
   const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date").order("created_at",{ascending:true});
   if(error){console.error("Test to‘plamlari:",error);return}
-  document.querySelectorAll(".custom-testset-item").forEach(el=>el.remove());
+  document.querySelectorAll(".custom-testset-row").forEach(el=>el.remove());
   (data||[]).forEach(set=>{
     const row=document.createElement("div");row.className="custom-testset-row";
     const button=document.createElement("button");button.type="button";button.className="testset-item custom-testset-item";
     const title=document.createElement("strong");title.textContent=set.title;
     const date=document.createElement("span");date.textContent=new Date(set.test_date+"T00:00:00").toLocaleDateString("uz-UZ",{year:"numeric",month:"long",day:"numeric"});
     button.append(title,date);button.addEventListener("click",()=>chooseCustomTestset(set.id));row.appendChild(button);
-    if(isAdminUser()){const remove=document.createElement("button");remove.type="button";remove.className="custom-testset-delete";remove.textContent="×";remove.setAttribute("aria-label","To‘plamni o‘chirish");remove.title="To‘plamni o‘chirish";remove.addEventListener("click",event=>{event.stopPropagation();deleteCustomTestCollection(set.id,set.title)});row.appendChild(remove)}
+    if(isAdminUser()){const menuButton=document.createElement("button");menuButton.type="button";menuButton.className="custom-testset-menu-trigger";menuButton.textContent="☰";menuButton.setAttribute("aria-label","To‘plam sozlamalari");menuButton.title="Sozlamalar";menuButton.addEventListener("click",event=>{event.stopPropagation();openCustomTestsetMenu(set.id,set.title,menuButton)});row.appendChild(menuButton)}
     list.appendChild(row);
   });
   const createButton=document.getElementById("adminCreateTestsetBtn");if(createButton)list.appendChild(createButton);
+}
+let activeCustomTestset={id:null,title:""};
+function ensureCustomTestsetMenu(){
+ let menu=document.getElementById("customTestsetMenu");if(menu)return menu;
+ menu=document.createElement("div");menu.id="customTestsetMenu";menu.className="custom-testset-menu hidden";menu.innerHTML='<button type="button" onclick="editCustomTestCollection()">Tahrirlash</button><button type="button" class="delete-action" onclick="deleteActiveCustomTestCollection()">O‘chirish</button>';document.body.appendChild(menu);return menu;
+}
+function openCustomTestsetMenu(id,title,trigger){
+ if(!isAdminUser())return;
+ activeCustomTestset={id,title};const menu=ensureCustomTestsetMenu(),rect=trigger.getBoundingClientRect();menu.classList.remove("hidden");
+ const width=menu.offsetWidth||150,left=Math.max(10,Math.min(window.innerWidth-width-10,rect.right-width));
+ const top=Math.min(window.innerHeight-(menu.offsetHeight||100)-12,rect.bottom+5);
+ menu.style.left=left+"px";menu.style.top=Math.max(10,top)+"px";
+}
+function closeCustomTestsetMenu(){const menu=document.getElementById("customTestsetMenu");if(menu)menu.classList.add("hidden")}
+async function deleteActiveCustomTestCollection(){const item=activeCustomTestset;closeCustomTestsetMenu();await deleteCustomTestCollection(item.id,item.title)}
+async function editCustomTestCollection(){
+ const item=activeCustomTestset;closeCustomTestsetMenu();if(!isAdminUser()||!item.id)return;
+ const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date,questions").eq("id",item.id).single();
+ if(error||!data){alert("To‘plam ma’lumotlari yuklanmadi.");return}
+ openAdminTestsetMeta();document.getElementById("adminTestsetTitle").value=data.title;document.getElementById("adminTestsetDate").value=data.test_date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(data.test_date);
+ adminTestsetDraft={id:data.id,title:data.title,date:data.test_date,editing:true};
+ document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.remove("hidden");document.getElementById("adminQuestionStepTitle").textContent=data.title;
+ const root=document.getElementById("adminQuestionEditors");root.replaceChildren();
+ for(let i=0;i<30;i++){createAdminQuestionCard(i,root);const q=(data.questions||[])[i];if(q){const card=root.lastElementChild;card.querySelector(".admin-question-text").value=q.q||"";card.querySelectorAll(".admin-option").forEach((input,j)=>input.value=(q.a||[])[j]||"");const correct=Number(q.c)||0;card.querySelector(".admin-correct-answer").value=String(correct);card.querySelectorAll(".admin-correct-choice").forEach((btn,j)=>btn.classList.toggle("selected",j===correct))}}
+ document.getElementById("adminTestsetMessage").textContent="";showAdminQuestion(0);updateAdminQuestionCount();
 }
 async function deleteCustomTestCollection(id,title){
  if(!isAdminUser())return;
@@ -1501,7 +1533,7 @@ async function saveAdminTestset(){
  for(let i=0;i<cards.length;i++){const q=cards[i].querySelector(".admin-question-text").value.trim(),a=[...cards[i].querySelectorAll(".admin-option")].map(x=>x.value.trim());if(!q&&!a.some(Boolean))continue;if(!q||a.some(x=>!x)){showAdminQuestion(i);document.getElementById("adminTestsetMessage").textContent=(i+1)+"-test savoli va barcha 4 ta javobni to‘ldiring.";return}const c=Number(cards[i].querySelector(".admin-correct-answer").value);questions.push({q,a,c,topic:adminTestsetDraft.title,d:1})}
  if(!questions.length){document.getElementById("adminTestsetMessage").textContent="Kamida bitta test kiriting.";return}
  const button=document.querySelector("#adminTestsetQuestionsStep .admin-testset-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
- const {error}=await supabaseClient.from("test_collections").insert({title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,created_by:currentAuthUser.id});
+ const payload={title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions};const result=adminTestsetDraft.id?await supabaseClient.from("test_collections").update(payload).eq("id",adminTestsetDraft.id):await supabaseClient.from("test_collections").insert({...payload,created_by:currentAuthUser.id});const {error}=result;
  button.disabled=false;button.textContent="To‘plamni saqlash";
  if(error){console.error(error);document.getElementById("adminTestsetMessage").textContent="Saqlash amalga oshmadi. Qayta urinib ko‘ring.";return}
  adminTestsetDraft=null;showTestsetList();await loadCustomTestCollections();
