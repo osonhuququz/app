@@ -1365,7 +1365,7 @@ function start(m,d=1){mode=m;lastMode=m;difficulty=d;answers={};items=[];
  if(m.startsWith("law")){const n=Number(m.slice(3));items=lawTestBanks[n].map(q=>makeQ(q,["Jinoyat kodeksi","Jinoyat-protsessual kodeksi","Ma’muriy javobgarlik","Fuqarolik to‘g‘risidagi qonun","Iste’molchilar huquqlari"][n],2));}
  if(m==="dtm"){for(let i=0;i<30;i++)items.push(makeQ(bank[i%bank.length],"Huquq",3.1));for(let i=0;i<30;i++)items.push(makeQ({q:["Choose the correct option: She ___ to school every day.","Choose the synonym of 'important'.","Complete: If I ___ time, I would help you."][i%3],a:[["go","goes","going","gone"][0],"goes","going","gone"],c:1,topic:"English",d:1},"Chet tili",2.1));const subjects=["Ona tili","Matematika","O‘zbekiston tarixi"];for(let s=0;s<3;s++)for(let i=0;i<10;i++)items.push(makeQ(bank[(i+s+3)%bank.length],subjects[s],1.1));}
  if(m==="cert"){items=Array.from({length:35},(_,i)=>makeQ(bank[i%bank.length],"Test savoli",i<12?0.5:i<25?0.8:1));}
- document.getElementById("home").classList.add("hidden");document.getElementById("homeHero").classList.add("hidden");document.getElementById("profilePage").classList.add("hidden");document.getElementById("bottomNav").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examtitle").textContent=m==="basic"?"1-Test to‘plami":m==="set2"?"2-Test to‘plami":/^set\d+$/.test(m)?m.slice(3)+"-Test to‘plami":m.startsWith("law")?["Jinoyat kodeksi","Jinoyat-protsessual kodeksi","Ma’muriy javobgarlik","Fuqarolik to‘g‘risidagi qonun","Iste’molchilar huquqlari"][Number(m.slice(3))]:modes[m].title;document.getElementById("examtag").textContent=items.length+" savol";document.getElementById("finish").textContent=m==="cert"?"Test qismini yakunlash":"Natijani ko‘rish";render();
+ document.getElementById("home").classList.add("hidden");document.getElementById("homeHero").classList.add("hidden");document.getElementById("profilePage").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");document.getElementById("examtitle").textContent=m==="basic"?"1-Test to‘plami":m==="set2"?"2-Test to‘plami":/^set\d+$/.test(m)?m.slice(3)+"-Test to‘plami":m.startsWith("law")?["Jinoyat kodeksi","Jinoyat-protsessual kodeksi","Ma’muriy javobgarlik","Fuqarolik to‘g‘risidagi qonun","Iste’molchilar huquqlari"][Number(m.slice(3))]:modes[m].title;document.getElementById("examtag").textContent=items.length+" savol";document.getElementById("finish").textContent=m==="cert"?"Test qismini yakunlash":"Natijani ko‘rish";render();
 }
 function formatQuestion(text){return text.replace(/(?:\s|<br\s*\/?\s*>|;\s*)((?:I|II|III|IV|V|VI|VII|VIII|IX|X)[.)]\s)/g,"<br>$1").replace(/(?:\s|<br\s*\/?\s*>|;\s*)(\d+[).]\s)/g,"<br>$1").replace(/(?:\s|<br\s*\/?\s*>|;\s*)([a-z][).]\s)/g,"<br>$1")}
 function render(){const root=document.getElementById("questions");root.innerHTML="";items.forEach((q,i)=>{const d=document.createElement("div");d.className="question";d.innerHTML='<h3>'+(i+1)+'. '+formatQuestion(q.q)+'</h3><div class="answers">'+q.a.map((a,j)=>'<label class="answer"><input type="radio" name="q'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'><span>'+String.fromCharCode(65+j)+') '+a+'</span></label>').join("")+'</div>';d.querySelectorAll("input").forEach(x=>x.addEventListener("change",()=>{answers[i]=Number(x.value);updateProgress()}));root.appendChild(d)});if(mode==="cert"){const note=document.createElement("div");note.className="task";note.innerHTML="<b>Eslatma:</b> Bu dastlabki namuna versiyasida 35 ta test qismi ishlaydi. Kazus va yozma topshiriqlar keyingi bosqichda alohida baholash mezonlari bilan qo‘shiladi.";root.appendChild(note)}updateProgress()}
@@ -1426,22 +1426,27 @@ function showHomePage(){
   document.getElementById("profilePage").classList.add("hidden");
   document.getElementById("home").classList.remove("hidden");
   document.getElementById("homeHero").classList.remove("hidden");
-  document.getElementById("bottomNav").classList.remove("hidden");
   document.getElementById("exam").classList.add("hidden");
   document.getElementById("result").classList.add("hidden");
-  document.getElementById("navHome").classList.add("active");
-  document.getElementById("navProfile").classList.remove("active");
   window.scrollTo({top:0,behavior:"instant"});
 }
-function openProfileEntry(){\n  closeSettings();\n  if(currentAuthUser&&currentProfile){\n    document.getElementById("profilePopupUsername").textContent="@"+currentProfile.username;\n    document.getElementById("profilePopup").classList.remove("hidden");\n    return;\n  }\n  showProfilePage();\n}\nfunction closeProfilePopup(){document.getElementById("profilePopup").classList.add("hidden")}\nfunction showProfilePage(){
+function openProfileEntry(){
+  closeSettings();
+  if(currentAuthUser&&currentProfile){
+    document.getElementById("profilePopupUsername").textContent="@"+currentProfile.username;
+    document.getElementById("profilePopup").classList.remove("hidden");
+    return;
+  }
+  setProfileAuthMode("login");
+  showProfilePage();
+}
+function closeProfilePopup(){document.getElementById("profilePopup").classList.add("hidden")}
+function showProfilePage(){
   document.getElementById("home").classList.add("hidden");
   document.getElementById("homeHero").classList.add("hidden");
   document.getElementById("exam").classList.add("hidden");
   document.getElementById("result").classList.add("hidden");
   document.getElementById("profilePage").classList.remove("hidden");
-  document.getElementById("navHome").classList.remove("active");
-  document.getElementById("navProfile").classList.add("active");
-  document.getElementById("bottomNav").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"instant"});
   if(!supabaseClient){initProfileApp().then(()=>{if(currentAuthUser)loadOwnProfile()});}
   else if(currentAuthUser)loadOwnProfile();
