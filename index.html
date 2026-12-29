@@ -1830,15 +1830,15 @@ async function openAdminTestsetMeta(restoreDraft=true){
  document.getElementById("adminTestsetTitle").value="";document.getElementById("adminTestsetPremium").checked=false;adminTestsetDraft=null;
  const today=new Date(),date=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
  document.getElementById("adminTestsetDate").value=date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(date);toggleAdminDateWheel(false);
- if(restoreDraft&&supabaseClient&&currentAuthUser){
-  const {data,error}=await supabaseClient.from("admin_testset_drafts").select("draft").eq("user_id",currentAuthUser.id).maybeSingle();
-  if(error)console.error("Qoralama yuklanmadi:",error);
-  else if(data&&data.draft&&data.draft.title){
-   adminTestsetDraft=data.draft;
-   document.getElementById("adminTestsetTitle").value=data.draft.title||"";
-   document.getElementById("adminTestsetDate").value=data.draft.date||date;
-   document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(data.draft.date||date);
-   document.getElementById("adminTestsetPremium").checked=!!data.draft.is_premium;
+ if(restoreDraft&&currentAuthUser){
+  const localKey="oh_admin_testset_draft_"+currentAuthUser.id;let localDraft=null;
+  try{localDraft=JSON.parse(localStorage.getItem(localKey)||"null")}catch(cacheError){console.warn("Qoralama keshi:",cacheError)}
+  if(localDraft&&localDraft.title){adminTestsetDraft=localDraft;document.getElementById("adminTestsetTitle").value=localDraft.title||"";document.getElementById("adminTestsetDate").value=localDraft.date||date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(localDraft.date||date);document.getElementById("adminTestsetPremium").checked=!!localDraft.is_premium}
+  if(supabaseClient){
+   const {data,error}=await supabaseClient.from("admin_testset_drafts").select("draft").eq("user_id",currentAuthUser.id).maybeSingle();
+   if(error)console.error("Qoralama yuklanmadi:",error);
+   else if(data&&data.draft&&data.draft.title){adminTestsetDraft=data.draft;try{localStorage.setItem(localKey,JSON.stringify(data.draft))}catch(cacheError){}document.getElementById("adminTestsetTitle").value=data.draft.title||"";document.getElementById("adminTestsetDate").value=data.draft.date||date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(data.draft.date||date);document.getElementById("adminTestsetPremium").checked=!!data.draft.is_premium}
+   else if(localDraft&&localDraft.title)void persistAdminTestsetDraft();
   }
  }
 }
@@ -1856,6 +1856,7 @@ async function persistAdminTestsetDraft(){
  const draft=collectAdminTestsetDraft();
  if(!draft.title&&!draft.questions.some(q=>q.q||q.a.some(Boolean)))return;
  adminTestsetDraft=draft;
+ try{localStorage.setItem("oh_admin_testset_draft_"+currentAuthUser.id,JSON.stringify(draft))}catch(cacheError){console.warn("Qoralama brauzerga saqlanmadi:",cacheError)}
  const {error}=await supabaseClient.from("admin_testset_drafts").upsert({user_id:currentAuthUser.id,draft,updated_at:new Date().toISOString()},{onConflict:"user_id"});
  if(error)console.error("Qoralama saqlanmadi:",error);
 }
@@ -1864,7 +1865,9 @@ function scheduleAdminDraftSave(){
  adminDraftSaveTimer=setTimeout(()=>{persistAdminTestsetDraft()},350);
 }
 async function clearAdminTestsetDraft(){
- if(!currentAuthUser||!supabaseClient)return;
+ if(!currentAuthUser)return;
+ localStorage.removeItem("oh_admin_testset_draft_"+currentAuthUser.id);
+ if(!supabaseClient)return;
  const {error}=await supabaseClient.from("admin_testset_drafts").delete().eq("user_id",currentAuthUser.id);
  if(error)console.error("Qoralama tozalanmadi:",error);
 }
