@@ -162,7 +162,7 @@ body[data-theme="dark"] .profile-setting-avatar,body[data-theme="dark"] .profile
 @media(max-width:760px){header{width:calc(100% - 20px);margin:8px auto 0;padding:28px 22px 30px;border-radius:24px}.hero-kicker{font-size:10px;padding:6px 10px;margin-bottom:14px}.hero h1{font-size:clamp(29px,8vw,40px)}main{margin:18px auto 50px;padding:0 10px}.cards{grid-template-columns:1fr}.mode{min-height:0}.panel{padding:18px}.statgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:10px 6px;min-width:0;text-align:center}.stat strong{font-size:clamp(17px,4.8vw,23px);white-space:nowrap;letter-spacing:-.4px}.stat .small{font-size:12px;white-space:nowrap}.brand{font-size:17px}.topbar{padding:7px 10px}.topbar-inner{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.hero,header:before,header:after{animation:none!important}body,.theme-toggle,.switch,.switch-knob{transition:none!important}}
 
-/* Huquqshunoslar kutubxonasi */
+
 .guide-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:12px;margin-top:0;padding:16px 18px 14px;min-height:0;border:1px solid #9bd5c633;border-radius:20px;background:linear-gradient(135deg,#202b36 0%,#263b48 55%,#203c3c 100%);color:#f3f5f4;box-shadow:0 14px 32px #102b3b24}
 .guide-card:before,.guide-card:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
 .guide-card:before{width:190px;height:150px;right:-65px;top:-85px;background:radial-gradient(ellipse, #477c7838 0%,#477c7800 72%);animation:guideGlow 9s ease-in-out infinite alternate}
@@ -180,7 +180,7 @@ body[data-theme="dark"] .profile-setting-avatar,body[data-theme="dark"] .profile
 @media(prefers-reduced-motion:reduce){.guide-card:before,.guide-card:after,.guide-book{animation:none!important}.guide-open{transition:none!important}}
  
 
-/* Huquqiy atamalar kartasi */
+
 .term-card{background:linear-gradient(135deg,#30283e 0%,#40334f 55%,#352b46 100%);border-color:#c6a6e044;box-shadow:0 14px 32px #24183230}
 .term-card:before{background:radial-gradient(ellipse,#b28bd43b 0%,#b28bd400 72%)}
 .term-card:after{background:radial-gradient(ellipse,#8464a63b 0%,#8464a600 72%)}
@@ -192,7 +192,7 @@ body[data-theme="dark"] .profile-setting-avatar,body[data-theme="dark"] .profile
 @media(max-width:600px){.term-mark{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){.term-mark{animation:none!important}}
 
-/* Adliya qo‘llanmasi: alohida to‘liq sahifa */
+
 body.guide-reading{overflow:hidden}
 body.guide-reading .topbar,body.guide-reading #homeHero,body.guide-reading main,body.guide-reading footer{display:none!important}
 #guideReaderBackdrop.guide-page{position:fixed;inset:0;z-index:5000;display:block!important;overflow:hidden;padding:0;background:var(--bg);backdrop-filter:none}
@@ -256,7 +256,7 @@ body[data-theme="dark"] .guide-reader-intro{background:linear-gradient(120deg,#2
 body[data-theme="dark"] .guide-chapter h3{background:color-mix(in srgb,var(--chapter) 22%,#182438);color:#e0eaff}
 
 
-/* Final override: haqiqiy to‘liq ekranli qo‘llanma sahifasi */
+
 html:has(body.guide-reading),body.guide-reading{height:100%;overflow:hidden!important}
 body.guide-reading{margin:0!important;padding:0!important;background:var(--bg)!important}
 body.guide-reading #guideReaderBackdrop.guide-page{position:fixed!important;inset:0!important;z-index:99999!important;display:block!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:var(--panel)!important;backdrop-filter:none!important}
@@ -292,7 +292,7 @@ body[data-theme="dark"].guide-reading #guideReaderBackdrop .guide-chapter.chapte
 @media(max-width:600px){body.guide-reading #guideReaderBackdrop .guide-reader-head{padding:12px 14px!important}body.guide-reading #guideReaderBackdrop .guide-reader-content{height:calc(100dvh - 78px)!important;padding:12px 12px 42px!important}body.guide-reading #guideReaderBackdrop .guide-chapter{margin:12px 0!important;padding:12px!important}}
 
 
-/* Ertak kitobi ruhidagi, aniq ajralib turadigan bob ranglari */
+
 body.guide-reading #guideReaderBackdrop .guide-chapter{position:relative!important;overflow:hidden!important;border:1px solid var(--chapter-border)!important;border-left:6px solid var(--chapter)!important;border-radius:13px!important;background:linear-gradient(145deg,var(--chapter-bg),var(--chapter-bg2))!important;box-shadow:0 5px 16px #00000012!important}
 body.guide-reading #guideReaderBackdrop .guide-chapter h3{display:block!important;width:fit-content!important;max-width:100%!important;padding:9px 14px!important;border:1px solid var(--chapter-border)!important;border-radius:9px!important;background:var(--chapter-title-bg)!important;color:var(--chapter-title)!important;letter-spacing:.1px}
 body.guide-reading #guideReaderBackdrop .guide-chapter .guide-clause h4{color:var(--chapter-title)!important}
@@ -321,15 +321,15 @@ body:not([data-theme="dark"]).guide-reading #guideReaderBackdrop .guide-chapter.
 
 .guide-group-title{grid-column:1/-1;padding:10px 4px 3px;color:#9bd5c6;font-size:12px;font-weight:900;letter-spacing:1.6px}#guideSetsBackdrop .guide-ready{border-color:#537c78}#careerGuideDynamic .guide-chapter{margin:16px 0;padding:17px;border:1px solid var(--chapter-border);border-left:6px solid var(--chapter);border-radius:13px;background:linear-gradient(145deg,var(--chapter-bg),var(--chapter-bg2));box-shadow:0 5px 16px #00000012}#careerGuideDynamic .chapter-1{--chapter:#6ca8f5;--chapter-title:#9fc7ff;--chapter-bg:#182d49;--chapter-bg2:#203a5b;--chapter-title-bg:#294b75;--chapter-note:#203956;--chapter-border:#426c9d}#careerGuideDynamic .chapter-2{--chapter:#53d1b4;--chapter-title:#8cebd5;--chapter-bg:#153b3b;--chapter-bg2:#1b4a47;--chapter-title-bg:#24665e;--chapter-note:#1b4542;--chapter-border:#347f72}#careerGuideDynamic .chapter-3{--chapter:#ffc16e;--chapter-title:#ffd49a;--chapter-bg:#49301d;--chapter-bg2:#5b3b22;--chapter-title-bg:#80532b;--chapter-note:#513821;--chapter-border:#9a6937}#careerGuideDynamic .guide-chapter h3{display:table;padding:9px 14px;border-radius:9px;background:var(--chapter-title-bg);color:var(--chapter-title)}#careerGuideDynamic .guide-explain{padding:10px 12px;border:1px solid var(--chapter-border);border-radius:8px;background:var(--chapter-note);color:var(--ink)}
 
-/* Huquqiy atamalar */
+
 .terms-page{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}.terms-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(14px,calc((100% - 920px)/2));background:var(--panel);border-bottom:1px solid var(--line)}.terms-head h2{margin:0;font-size:22px}.terms-count{font-size:12px;color:var(--muted)}.terms-close{background:transparent;color:#c43d4d;border:1px solid #d95b67;font-size:14px}.terms-tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(14px,calc((100% - 920px)/2));background:var(--panel)}.terms-tools input,.terms-tools select{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit}.terms-scroll{flex:1;min-height:0;overflow-y:auto;padding:6px max(10px,calc((100% - 920px)/2)) 40px}.terms-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;line-height:1.5}.terms-table caption{text-align:left;font-weight:850;font-size:17px;padding:8px 2px;color:var(--c)}.terms-table th,.terms-table td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:break-word}.terms-table th:first-child,.terms-table td:first-child{width:38%;border-right:1px solid var(--line)}.terms-table th{background:var(--c);color:#fff}.terms-table td:first-child{font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--panel))}.terms-note{font-size:13px;color:var(--muted)}@media(max-width:600px){.terms-table{font-size:13px}.terms-table th,.terms-table td{padding:8px}}
 
-/* Qo‘llanmalar alohida kartalarda; o‘qish oynasi ichki aylantiriladi */
+
 #guideReaderBackdrop .guide-reader{display:flex;flex-direction:column;min-height:0}
 #guideReaderBackdrop .guide-reader-content{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #guideReaderBackdrop .guide-reader-content.hidden{display:none!important}
 
-/* Mobil qo‘llanma o‘qish: yagona aylantirish oynasi */
+
 body.guide-reading #guideReaderBackdrop{
  position:fixed!important;inset:0!important;height:100dvh!important;overflow:hidden!important;
 }
@@ -350,7 +350,7 @@ body.guide-reading #guideReaderBackdrop .guide-reader-content{
 }
 body.guide-reading #guideReaderBackdrop .guide-reader-content.hidden{display:none!important}
 
-/* Jinoyat kodeksi o‘quv qo‘llanmasi oynasi */
+
 #criminalGuideBackdrop{z-index:1200;align-items:flex-start;padding:16px 12px}
 #criminalGuideBackdrop .criminal-guide-window{width:min(100%,820px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:20px}
 .criminal-guide-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
@@ -368,7 +368,7 @@ body.guide-reading #guideReaderBackdrop .guide-reader-content.hidden{display:non
 .criminal-guide-note{padding:12px 14px;border-left:3px solid #b28a42;background:var(--soft);border-radius:8px;margin:14px 0}
 @media(max-width:560px){#criminalGuideBackdrop{padding:8px}#criminalGuideBackdrop .criminal-guide-window{max-height:calc(100dvh - 16px);border-radius:15px}.criminal-guide-body{padding:15px;font-size:14px}.criminal-guide-head{padding:13px 15px}.criminal-guide-head h2{font-size:16px}.criminal-guide-body table{font-size:12px}.criminal-guide-body th,.criminal-guide-body td{padding:6px}}
 
-/* Jinoyat kodeksi qo‘llanmasi alohida to‘liq ekran sahifasi */
+
 .criminal-guide-screen{position:fixed;inset:0;z-index:5000;display:flex;align-items:stretch;justify-content:center;background:var(--bg);padding:0}
 .criminal-guide-screen.hidden{display:none!important}
 #criminalGuideBackdrop .criminal-guide-window{width:100%;height:100%;max-height:none;max-width:100%;border:0;border-radius:0;box-shadow:none;padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);animation:none}
@@ -383,11 +383,11 @@ body.guide-reading #guideReaderBackdrop .guide-reader-content.hidden{display:non
 .criminal-guide-body{width:min(100%,900px);margin:0 auto;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 26px 50px}
 @media(max-width:560px){.criminal-guide-head{padding:9px 12px;min-height:54px}.criminal-guide-close{width:29px;height:29px;min-width:29px;font-size:19px}.criminal-guide-body{padding:16px 15px 36px}}
 
-/* JPK muddatlarini sariq marker bilan ajratish */
+
 #criminalGuideBackdrop .jpk-guide .jpk-deadline{display:inline;padding:.015em .2em .045em;border-radius:3px;color:inherit;font-weight:850;background:rgba(218,157,0,.78);box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:none;text-shadow:none;-webkit-text-decoration:none;text-decoration:none}
 body[data-theme="dark"] #criminalGuideBackdrop .jpk-guide .jpk-deadline{background:rgba(190,132,0,.76)}
 #criminalGuideBackdrop .jpk-guide h3{scroll-margin-top:12px}
-/* JK va JPK matn o‘lchamlari bir xil, biroz ixcham */
+
 #jkGuideBackdrop .criminal-guide-body,#criminalGuideBackdrop .criminal-guide-body{font-size:15px;line-height:1.65}
 #jkGuideBackdrop .criminal-guide-body h3,#criminalGuideBackdrop .criminal-guide-body h3{font-size:17px;margin:22px 0 9px}
 #jkGuideBackdrop .criminal-guide-body h4,#criminalGuideBackdrop .criminal-guide-body h4{font-size:14.5px}
@@ -399,7 +399,7 @@ body[data-theme="dark"] #jkGuideBackdrop .jk-guide .jk-deadline{background:rgba(
 
 
 
-/* Iste’molchilar huquqlari qo‘llanmasi — qonunchilik oynalari bilan bir xil */
+
 #consumerGuideBackdrop .criminal-guide-window{width:100%;height:100%;max-height:none;max-width:100%;border:0;border-radius:0;box-shadow:none;padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);animation:none}
 #consumerGuideBackdrop .criminal-guide-head{position:relative;isolation:isolate;overflow:hidden;flex:0 0 auto;width:100%;max-width:none;min-height:60px;height:auto;margin:0;padding:12px 18px;border-radius:0;box-shadow:none;align-items:center;background:var(--panel);color:var(--ink)}
 #consumerGuideBackdrop .criminal-guide-head:before,#consumerGuideBackdrop .criminal-guide-head:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid color-mix(in srgb,#168c83 30%,transparent);border-radius:50%;animation:criminalHeaderFloat 8s ease-in-out infinite alternate}
@@ -413,7 +413,7 @@ body[data-theme="dark"] #jkGuideBackdrop .jk-guide .jk-deadline{background:rgba(
 body[data-theme="dark"] #consumerGuideBackdrop .consumer-deadline{background:rgba(190,132,0,.76)}
 @media(max-width:560px){#consumerGuideBackdrop .criminal-guide-body{font-size:14.5px;padding:18px 15px 40px}#consumerGuideBackdrop .criminal-guide-head{padding:12px 15px}#consumerGuideBackdrop .criminal-guide-head h2{font-size:16px}}
 
-/* Fuqarolik to‘g‘risidagi qonun qo‘llanmasi — boshqa qonun oynalari bilan bir xil */
+
 #citizenshipGuideBackdrop .criminal-guide-window{width:100%;height:100%;max-height:none;max-width:100%;border:0;border-radius:0;box-shadow:none;padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);animation:none}
 #citizenshipGuideBackdrop .criminal-guide-head{position:relative;isolation:isolate;overflow:hidden;flex:0 0 auto;width:100%;max-width:none;min-height:60px;height:auto;margin:0;padding:12px 18px;border-radius:0;box-shadow:none;align-items:center;background:var(--panel);color:var(--ink)}
 #citizenshipGuideBackdrop .criminal-guide-head:before,#citizenshipGuideBackdrop .criminal-guide-head:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid color-mix(in srgb,#168c83 30%,transparent);border-radius:50%;animation:criminalHeaderFloat 8s ease-in-out infinite alternate}
@@ -428,7 +428,7 @@ body[data-theme="dark"] #consumerGuideBackdrop .consumer-deadline{background:rgb
 body[data-theme="dark"] #citizenshipGuideBackdrop .citizenship-deadline{background:rgba(190,132,0,.76)}
 @media(max-width:560px){#citizenshipGuideBackdrop .criminal-guide-body{font-size:14.5px;padding:18px 15px 40px}#citizenshipGuideBackdrop .criminal-guide-head{padding:12px 15px}#citizenshipGuideBackdrop .criminal-guide-head h2{font-size:16px}#citizenshipGuideBackdrop .criminal-guide-body table{font-size:12px}}
 
-/* Ma’muriy javobgarlik qo‘llanmasi — JK/JPK bilan bir xil oyna va matn o‘lchami */
+
 #administrativeGuideBackdrop .criminal-guide-window{width:100%;height:100%;max-height:none;max-width:100%;border:0;border-radius:0;box-shadow:none;padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);animation:none}
 #administrativeGuideBackdrop .criminal-guide-head{position:relative;isolation:isolate;overflow:hidden;flex:0 0 auto;width:100%;max-width:none;min-height:60px;height:auto;margin:0;padding:12px 18px;border-radius:0;box-shadow:none;align-items:center;background:var(--panel);color:var(--ink)}
 #administrativeGuideBackdrop .criminal-guide-head:before,#administrativeGuideBackdrop .criminal-guide-head:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid color-mix(in srgb,var(--accent,#b28a42) 30%,transparent);border-radius:50%;animation:criminalHeaderFloat 8s ease-in-out infinite alternate}
@@ -444,7 +444,7 @@ body[data-theme="dark"] #administrativeGuideBackdrop .administrative-deadline{ba
 @media(max-width:560px){#administrativeGuideBackdrop .criminal-guide-head{padding:9px 12px;min-height:54px}#administrativeGuideBackdrop .criminal-guide-head h2{font-size:16px}#administrativeGuideBackdrop .criminal-guide-body{padding:16px 15px 36px;font-size:14.5px}#administrativeGuideBackdrop .criminal-guide-body table{font-size:12px}#administrativeGuideBackdrop .criminal-guide-body th,#administrativeGuideBackdrop .criminal-guide-body td{padding:6px}}
 
 
-/* Pastki navigatsiya va ijtimoiy profil */
+
 .profile-setting-row{width:100%;justify-content:flex-start;text-align:left;cursor:pointer;color:var(--ink);background:transparent;font:inherit;padding:14px 16px;min-height:76px;transition:background .18s,border-color .18s}.profile-setting-row:hover{background:var(--soft);filter:none}.profile-setting-avatar{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--blue);border:1px solid var(--line)}.profile-setting-avatar svg{width:25px;height:25px}.profile-setting-name{flex:1;min-width:0;font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-setting-chevron{width:22px;height:22px;flex:0 0 22px;color:var(--muted)}.profile-popup-card{width:min(100%,330px);padding:18px 20px 16px;border-radius:22px}.profile-popup-close-row{display:flex;justify-content:flex-end;margin:-4px -5px 6px}.profile-popup-close{width:32px;height:32px;padding:0;border-radius:50%;background:var(--soft);color:var(--muted);font-size:21px;line-height:1}.profile-popup-user{display:flex;flex-direction:column;align-items:center;gap:11px;padding:4px 0 17px}.profile-popup-avatar{width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--blue)}.profile-popup-avatar svg{width:39px;height:39px}.profile-popup-username{max-width:100%;font-size:18px;font-weight:850;overflow-wrap:anywhere}.profile-popup-divider{height:1px;background:var(--line);margin-bottom:8px}.profile-popup-logout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:9px;background:transparent;color:#d84b4b;font-size:14px;font-weight:850;border-radius:11px}.profile-popup-logout:hover{background:#d84b4b12;filter:none}.profile-popup-logout svg{width:18px;height:18px}
 #bottomNav{position:fixed;z-index:1500;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -7px 24px #102b5310}
 #bottomNav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:7px 12px;background:transparent;color:var(--muted);font-size:13px;font-weight:800;border-radius:12px}
@@ -526,7 +526,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 
 .guide-art{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.2px;vertical-align:middle;background:rgba(22,184,197,.14);color:#0e7f89;border:1px solid rgba(22,184,197,.45)}
 
-/* Admin test collection builder */
+
 .testsets-window{overflow-y:auto;overscroll-behavior:contain}
 .testset-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:2px 1px}
 .testset-list-head strong{font-size:17px;font-weight:850}
@@ -576,7 +576,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 
 .profile-welcome-toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:50%;z-index:3000;transform:translate(-50%,-18px);width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 12px 36px #0002;font-size:14px;font-weight:800;text-align:center;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}.profile-welcome-toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* Premium purchase and notification center */
+
 .premium-pay-modal{position:relative;width:min(100%,520px);max-height:min(90vh,760px);overflow:auto;padding:24px 18px 18px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);box-shadow:0 24px 70px #07142655;text-align:left}
 .premium-pay-modal h2{margin:0 38px 6px 0;font-size:22px}.premium-pay-sub{margin:0 0 16px;color:var(--muted);font-size:13px}
 .premium-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.premium-plan{position:relative;display:flex;min-width:0;min-height:116px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:16px 9px 13px;border:1.5px solid var(--line);border-radius:17px;background:var(--soft);color:var(--ink);text-align:center;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}.premium-plan:active{transform:scale(.98)}.premium-plan strong{display:block;font-size:16px;font-weight:900}.premium-plan span{display:block;margin-top:2px;font-size:19px;font-weight:950;color:var(--accent)}.premium-plan small{display:block;color:var(--muted);font-size:11px}.premium-plan.selected{border-color:#c99a32;background:linear-gradient(145deg,#fff8e7,#f7e4b4);box-shadow:0 7px 20px #b9852226,inset 0 0 0 1px #c99a32;color:#65470d}.premium-plan.selected span{color:#8b5d08}.premium-plan[data-months="3"]:after{content:"35% TEJAMKOR";position:absolute;top:-9px;right:8px;padding:3px 7px;border-radius:20px;background:#b98522;color:#fff;font-size:9px;font-weight:900;letter-spacing:.25px}body[data-theme="dark"] .premium-plan{background:#182437;border-color:#34445a;color:#f1f5fb}body[data-theme="dark"] .premium-plan.selected{background:linear-gradient(145deg,#3b321e,#282719);border-color:#e0b64d;box-shadow:0 8px 22px #0005,inset 0 0 0 1px #e0b64d;color:#fff0c5}body[data-theme="dark"] .premium-plan.selected span{color:#ffd66b}body[data-theme="dark"] .premium-plan[data-months="3"]:after{background:#d1a63b;color:#241b08}
@@ -610,7 +610,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 .support-window.admin-list-mode{height:min(54vh,430px);min-height:240px}
 @media(max-width:480px){.support-window{height:min(62vh,500px);min-height:300px}.support-window.admin-list-mode{height:min(54vh,430px);min-height:240px}}
 
-/* Settings rows: one consistent profile-sized grid */
+
 .settings-window .profile-setting-row,.settings-window #premiumSettingEntry,.settings-window .support-entry,.settings-window .support-theme-row{box-sizing:border-box;width:100%;min-height:82px;height:82px;margin:10px 0 0;padding:12px 16px;display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);font:inherit;text-align:left}
 .settings-window .profile-setting-avatar,.settings-window .premium-setting-mark,.settings-window .support-entry-mark{width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;flex:0 0 48px!important;box-sizing:border-box;display:grid;place-items:center;border:0!important;border-radius:14px!important;background:var(--soft)!important;padding:0!important}
 .settings-window .profile-setting-avatar svg,.settings-window .premium-setting-mark svg,.settings-window .support-entry-mark svg{width:25px;height:25px;display:block}
@@ -651,7 +651,7 @@ body[data-theme="dark"] .support-bubble.mine{background:#174d55;color:#e8ffff}
 .support-user-row .support-avatar{order:0;flex:0 0 44px;width:44px;height:44px}
 .support-user-row .support-user-copy{order:1;flex:1}
 
-/* Support image preview and stable centered controls */
+
 .support-image-preview{position:relative;min-height:0;align-items:center;padding:9px 48px 9px 12px}
 .support-image-preview.visible{display:flex}
 .support-image-preview button{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;min-width:30px;padding:0;margin:0;display:grid;place-items:center;line-height:1;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--ink);font-size:20px}
@@ -667,7 +667,7 @@ body[data-theme="dark"] .support-bubble.mine{background:#174d55;color:#e8ffff}
 button[aria-label="Orqaga"]{box-sizing:border-box;display:grid;place-items:center;text-align:center;line-height:1!important;padding:0!important}
 button[aria-label="Orqaga"] svg{display:block;margin:auto}
 
-/* Settings: identical typography and chevrons for Profile, Premium and Help */
+
 .settings-window .profile-setting-row .profile-setting-name,
 .settings-window #premiumSettingEntry .setting-info strong,
 .settings-window .support-entry .setting-info strong{font-size:17px!important;font-weight:700!important;line-height:1.25!important;color:var(--ink)!important}
@@ -683,14 +683,14 @@ button[aria-label="Orqaga"] svg{display:block;margin:auto}
 .support-image-viewer img{display:block;max-width:min(100%,900px);max-height:calc(100dvh - 64px);width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 20px 70px #0008}
 .support-image-viewer-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:42px;height:42px;border:1px solid #ffffff35;border-radius:50%;display:grid;place-items:center;background:#172438;color:#fff;font-size:28px;line-height:1}
 
-/* Admin support inbox list: remove the unused back control and reclaim its space */
+
 .support-window.admin-list-mode #supportBackBtn{display:none!important;visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
 .support-window.admin-list-mode .support-head{gap:10px}
 
-/* User support chat: remove unnecessary back arrow and its reserved header space */
+
 .support-window:not(.admin-list-mode) #supportBackBtn{display:none!important;visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
 
-/* Precisely center the close icon inside the circular image-viewer button */
+
 .support-image-viewer .support-image-viewer-close{box-sizing:border-box!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:0!important;font-size:0!important;overflow:hidden}
 .support-image-viewer .support-image-viewer-close svg{display:block!important;width:20px!important;height:20px!important;min-width:20px!important;flex:0 0 20px!important;margin:0!important;padding:0!important;overflow:visible}
 .support-image-viewer .support-image-viewer-close svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
