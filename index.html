@@ -2221,6 +2221,6 @@ async function openProfileList(kind){
   users.forEach(user=>panel.appendChild(makeProfileUserRow(user,following||followingIds.has(user.id))));
 }
 
-window.addEventListener("load",()=>{initProfileApp();window.setInterval(()=>{if(currentAuthUser)void refreshPremiumBell()},30000)});
+window.addEventListener("load",()=>{initProfileApp();window.setInterval(()=>{if(currentAuthUser){void refreshPremiumBell();void refreshPremiumProfile()}},30000)});
 
 </script></body></html>
