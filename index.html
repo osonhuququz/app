@@ -1829,7 +1829,7 @@ async function submitPremiumRequest(){
   if(uploadError)throw new Error("Chek faylini omborga yuklab bo‘lmadi: "+(uploadError.message||"internet yoki server bilan aloqa uzildi. Internetni tekshirib qayta urinib ko‘ring."));
   const {error}=await supabaseClient.from("premium_requests").insert({user_id:currentAuthUser.id,username:currentProfile.username,duration_months:selectedPremiumMonths,amount_uzs:premiumAmount(),receipt_path:path,user_message:premiumMessage.trim()});
   if(error){await supabaseClient.storage.from("premium-receipts").remove([path]);throw new Error("Chek yuklandi, lekin ariza saqlanmadi: "+error.message)}
-  premiumPayMessage("Chek yuborildi. Administrator tekshiruvini kuting.");button.textContent="Yuborildi";await refreshPremiumBell();await refreshPremiumProfile();setTimeout(()=>closePremiumOffer(),1100);
+  premiumPayMessage("Chek yuborildi. Administrator tekshiruvini kuting.");button.textContent="Yuborildi";await refreshPremiumBell();await refreshPremiumProfile();
  }catch(error){console.error("Premium to‘lov:",error);premiumPayMessage(error.message||"Chek yuborilmadi. Qayta urinib ko‘ring.",true);button.disabled=false;button.textContent="Chekni yuborish"}
 }
 async function refreshPremiumBell(){
