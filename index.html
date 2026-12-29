@@ -1682,9 +1682,13 @@ async function openAdminTestsetMeta(restoreDraft=true){
  }
 }
 let adminDraftSaveTimer=null;
+function getAdminCorrectChoice(card){
+ const choices=[...card.querySelectorAll(".admin-correct-choice")],selected=choices.findIndex(btn=>btn.classList.contains("selected"));
+ return selected>=0?selected:Number(card.querySelector(".admin-correct-answer").value)||0;
+}
 function collectAdminTestsetDraft(){
  const cards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")];
- return {...(adminTestsetDraft||{}),title:document.getElementById("adminTestsetTitle").value.trim(),date:document.getElementById("adminTestsetDate").value,is_premium:document.getElementById("adminTestsetPremium").checked,questions:cards.length?cards.map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:Number(card.querySelector(".admin-correct-answer").value)})):(adminTestsetDraft?.questions||[])};
+ return {...(adminTestsetDraft||{}),title:document.getElementById("adminTestsetTitle").value.trim(),date:document.getElementById("adminTestsetDate").value,is_premium:document.getElementById("adminTestsetPremium").checked,questions:cards.length?cards.map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:getAdminCorrectChoice(card)})):(adminTestsetDraft?.questions||[])};
 }
 async function persistAdminTestsetDraft(){
  if(!isAdminUser()||!currentAuthUser||!supabaseClient)return;
@@ -1724,7 +1728,7 @@ async function continueAdminTestset(){
  const existing=adminTestsetDraft||{};
  const editingQuestions=!document.getElementById("adminTestsetQuestionsStep").classList.contains("hidden");
  const currentCards=editingQuestions?[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")]:[];
- const savedQuestions=currentCards.length?currentCards.map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:Number(card.querySelector(".admin-correct-answer").value)})):(existing.questions||null);
+ const savedQuestions=currentCards.length?currentCards.map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:getAdminCorrectChoice(card)})):(existing.questions||null);
  adminTestsetDraft={...existing,title,date,is_premium:document.getElementById("adminTestsetPremium").checked,questions:savedQuestions||[]};
  await persistAdminTestsetDraft();adminQuestionIndex=0;document.getElementById("adminQuestionStepTitle").textContent=title;
  document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.remove("hidden");
@@ -1750,7 +1754,7 @@ async function saveAdminTestset(){
  if(!editedTitle||editedTitle.length>25||!editedDate){document.getElementById("adminTestsetMessage").textContent="To‘plam nomi 25 ta belgigacha bo‘lishi va sana tanlanishi kerak.";return}
  adminTestsetDraft.title=editedTitle;adminTestsetDraft.date=editedDate;
  const cards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")],questions=[];
- for(let i=0;i<cards.length;i++){const q=cards[i].querySelector(".admin-question-text").value.trim(),a=[...cards[i].querySelectorAll(".admin-option")].map(x=>x.value.trim());if(!q&&!a.some(Boolean))continue;if(!q||a.some(x=>!x)){showAdminQuestion(i);document.getElementById("adminTestsetMessage").textContent=(i+1)+"-test savoli va barcha 4 ta javobni to‘ldiring.";return}const c=Number(cards[i].querySelector(".admin-correct-answer").value);questions.push({q,a,c,topic:adminTestsetDraft.title,d:1})}
+ for(let i=0;i<cards.length;i++){const q=cards[i].querySelector(".admin-question-text").value.trim(),a=[...cards[i].querySelectorAll(".admin-option")].map(x=>x.value.trim());if(!q&&!a.some(Boolean))continue;if(!q||a.some(x=>!x)){showAdminQuestion(i);document.getElementById("adminTestsetMessage").textContent=(i+1)+"-test savoli va barcha 4 ta javobni to‘ldiring.";return}const c=getAdminCorrectChoice(cards[i]);questions.push({q,a,c,topic:adminTestsetDraft.title,d:1})}
  if(!questions.length){document.getElementById("adminTestsetMessage").textContent="Kamida bitta test kiriting.";return}
  const button=document.querySelector("#adminTestsetQuestionsStep .admin-testset-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
  let sortOrder=adminTestsetDraft.sort_order;
