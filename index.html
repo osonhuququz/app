@@ -1553,23 +1553,24 @@ function openCustomTestsetMenu(id,title,trigger,kind="custom",n=null){
  const rows=kind==="builtin"?[...document.querySelectorAll("#testsetList > .builtin-testset-row")]:[...document.querySelectorAll("#testsetList > .custom-testset-row:not(.builtin-testset-row)")];const index=kind==="builtin"?rows.findIndex(row=>Number(row.dataset.builtinTestRow)===n):rows.findIndex(row=>row.querySelector(".custom-testset-menu-trigger")===trigger);const moveButtons=menu.querySelectorAll(".custom-testset-move");moveButtons[0].disabled=index<=0;moveButtons[1].disabled=index<0||index>=rows.length-1;
 }
 function closeCustomTestsetMenu(){const menu=document.getElementById("customTestsetMenu");if(menu)menu.classList.add("hidden");activeCustomTestset={id:null,title:"",kind:"custom",n:null}}
+let customTestsetMoveBusy=false;
 async function moveActiveCustomTestCollection(direction){
- const item={...activeCustomTestset};if(!isAdminUser())return;
- const menu=document.getElementById("customTestsetMenu"),buttons=menu?[...menu.querySelectorAll("button")]:[];
+ const item={...activeCustomTestset};if(!isAdminUser()||customTestsetMoveBusy)return;
+ const menu=document.getElementById("customTestsetMenu"),moveButtons=menu?[...menu.querySelectorAll(".custom-testset-move")]:[];
  if(item.kind==="builtin"){const rows=[...document.querySelectorAll("#testsetList > .builtin-testset-row")],index=rows.findIndex(row=>Number(row.dataset.builtinTestRow)===item.n),next=index+direction;if(index<0||next<0||next>=rows.length)return;const order=rows.map(row=>Number(row.dataset.builtinTestRow));[order[index],order[next]]=[order[next],order[index]];localStorage.setItem("adminBuiltinTestOrder",JSON.stringify(order));const moving=rows[index],target=rows[next];if(direction<0)target.parentNode.insertBefore(moving,target);else target.parentNode.insertBefore(moving,target.nextSibling);closeCustomTestsetMenu();return}
- if(!item.id)return;
- buttons.forEach(b=>b.disabled=true);
- const {data,error}=await supabaseClient.from("test_collections").select("id,sort_order").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
- if(error){console.error("To‘plam tartibi:",error);buttons.forEach(b=>b.disabled=false);return}
- const index=data.findIndex(x=>x.id===item.id),next=index+direction;
- if(index<0||next<0||next>=data.length){buttons.forEach(b=>b.disabled=false);return}
- const first=data[index],second=data[next],a=first.sort_order,b=second.sort_order;
- const results=await Promise.all([
-  supabaseClient.from("test_collections").update({sort_order:b}).eq("id",first.id),
-  supabaseClient.from("test_collections").update({sort_order:a}).eq("id",second.id)
- ]);
- if(results.some(x=>x.error)){console.error("To‘plam tartibini saqlash:",results);buttons.forEach(b=>b.disabled=false);return}
- closeCustomTestsetMenu();await loadCustomTestCollections();
+ if(!item.id||!supabaseClient)return;
+ customTestsetMoveBusy=true;moveButtons.forEach(b=>b.disabled=true);
+ try{
+  const {data,error}=await supabaseClient.from("test_collections").select("id,sort_order,created_at").order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:true});
+  if(error)throw error;
+  const ordered=[...(data||[])],index=ordered.findIndex(x=>x.id===item.id),next=index+direction;
+  if(index<0||next<0||next>=ordered.length)return;
+  [ordered[index],ordered[next]]=[ordered[next],ordered[index]];
+  const results=await Promise.all(ordered.map((entry,position)=>supabaseClient.from("test_collections").update({sort_order:position+1}).eq("id",entry.id)));
+  const failed=results.find(x=>x.error);if(failed)throw failed.error;
+  closeCustomTestsetMenu();await loadCustomTestCollections();
+ }catch(error){console.error("To‘plam tartibini saqlash:",error);alert("To‘plam tartibini o‘zgartirib bo‘lmadi. Qayta urinib ko‘ring.");moveButtons.forEach(b=>b.disabled=false)}
+ finally{customTestsetMoveBusy=false}
 }
 async function deleteActiveCustomTestCollection(){const item=activeCustomTestset;closeCustomTestsetMenu();if(item.kind==="builtin"){if(!confirm("«"+item.title+"» test to‘plamini ro‘yxatdan olib tashlaysizmi?"))return;const hidden=JSON.parse(localStorage.getItem("adminHiddenBuiltinTests")||"[]");if(!hidden.includes(item.n))hidden.push(item.n);localStorage.setItem("adminHiddenBuiltinTests",JSON.stringify(hidden));const row=document.querySelector('[data-builtin-test-row="'+item.n+'"]');if(row)row.remove();return}await deleteCustomTestCollection(item.id,item.title)}
 async function editCustomTestCollection(){
