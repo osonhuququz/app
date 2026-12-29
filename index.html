@@ -2057,14 +2057,16 @@ async function confirmProfileSignOut(){
  closeSignOutConfirm();closeProfileEdit();await profileSignOut();
 }
 async function profileSignOut(){
-  if(supabaseClient)await supabaseClient.auth.signOut();
-  closeCustomTestsetMenu();currentAuthUser=null;currentProfile=null;syncPremiumSettingEntry();
+  if(supabaseClient){const result=await supabaseClient.auth.signOut();if(result.error){console.error("Hisobdan chiqish:",result.error);profileMessage("profileAuthMessage","Hisobdan chiqishda xatolik yuz berdi. Qayta urinib ko‘ring.","error");return}}
+  if(adminDraftSaveTimer){clearTimeout(adminDraftSaveTimer);adminDraftSaveTimer=null}
+  closeCustomTestsetMenu();closeTestsets();currentAuthUser=null;currentProfile=null;currentUserHasPremium=false;adminTestsetDraft=null;syncPremiumSettingEntry();
   document.getElementById("profileView").classList.add("hidden");
   document.getElementById("profileAuthBox").classList.remove("hidden");
   const settingsUsername=document.getElementById("profileSettingUsername");if(settingsUsername)settingsUsername.textContent="Kirish";
   closeProfilePopup();closeProfileAuthPopup();
   showHomePage();
   showProfileWelcome("Yana qaytib keling!");
+  window.setTimeout(()=>window.location.reload(),900);
 }
 function makeProfileUserRow(user,isFollowing){
   const row=document.createElement("div");row.className="profile-user-row";
