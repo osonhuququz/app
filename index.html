@@ -1854,7 +1854,7 @@ function collectAdminTestsetDraft(){
 async function persistAdminTestsetDraft(){
  if(!isAdminUser()||!currentAuthUser||!supabaseClient)return;
  const draft=collectAdminTestsetDraft();
- if(!draft.title&&!draft.questions.some(q=>q.q||q.a.some(Boolean)))return;
+ if(!draft.title&&!draft.questions.some(q=>q.q||q.a.some(Boolean))){localStorage.removeItem("oh_admin_testset_draft_"+currentAuthUser.id);const {error}=await supabaseClient.from("admin_testset_drafts").delete().eq("user_id",currentAuthUser.id);if(error)console.error("Bo‘sh qoralama tozalanmadi:",error);adminTestsetDraft=null;return}
  adminTestsetDraft=draft;
  try{localStorage.setItem("oh_admin_testset_draft_"+currentAuthUser.id,JSON.stringify(draft))}catch(cacheError){console.warn("Qoralama brauzerga saqlanmadi:",cacheError)}
  const {error}=await supabaseClient.from("admin_testset_drafts").upsert({user_id:currentAuthUser.id,draft,updated_at:new Date().toISOString()},{onConflict:"user_id"});
@@ -1878,7 +1878,7 @@ async function deleteAllAdminTestCollections(){
  if(adminDraftSaveTimer){clearTimeout(adminDraftSaveTimer);adminDraftSaveTimer=null}
  const {error}=await supabaseClient.from("admin_testset_drafts").delete().eq("user_id",currentAuthUser.id);
  if(error){console.error("Qoralamani tozalash:",error);await showSiteAlert("Xatolik","Qoralamadagi yozuvlarni o‘chirib bo‘lmadi. Qayta urinib ko‘ring.");if(button){button.disabled=false;button.textContent="Barchasini o‘chirish"}return}
- adminTestsetDraft=null;
+ adminTestsetDraft=null;localStorage.removeItem("oh_admin_testset_draft_"+currentAuthUser.id);
  const title=document.getElementById("adminTestsetTitle");if(title)title.value="";
  const premium=document.getElementById("adminTestsetPremium");if(premium)premium.checked=false;
  const today=new Date(),date=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
