@@ -1808,11 +1808,11 @@ function selectPremiumPlan(months){selectedPremiumMonths=months;document.querySe
 function premiumReceiptChanged(input){const chosen=input.files&&input.files[0]||null;const label=document.getElementById("premiumReceiptName");if(!chosen){premiumReceiptFile=null;label.textContent="Hozircha fayl yoki rasm tanlanmagan";return}if(chosen.size>2*1024*1024){premiumReceiptFile=null;input.value="";const other=document.getElementById(input.id==="premiumReceiptFile"?"premiumReceiptImage":"premiumReceiptFile");if(other)other.value="";label.textContent="Fayl hajmi 2 MB dan oshmasin.";return}premiumReceiptFile=chosen;const other=document.getElementById(input.id==="premiumReceiptFile"?"premiumReceiptImage":"premiumReceiptFile");if(other)other.value="";label.textContent=chosen.name+" · "+(chosen.size/1024).toFixed(0)+" KB"}
 function copyPremiumCard(number){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(number).then(()=>premiumPayMessage("Karta raqami nusxalandi."),()=>premiumPayMessage("Nusxalash imkoni bo‘lmadi."))}else premiumPayMessage("Karta raqami: "+number)}
 function premiumPayMessage(message,error=false){const el=document.getElementById("premiumPayMessage");if(el){el.textContent=message;el.style.color=error?"var(--red)":"var(--muted)"}}
-async function openPremiumOffer(){if(!currentAuthUser||!currentProfile)return;await refreshPremiumProfile();selectedPremiumMonths=1;selectPremiumPlan(1);premiumReceiptFile=null;document.getElementById("premiumReceiptFile").value="";document.getElementById("premiumReceiptImage").value="";document.getElementById("premiumReceiptName").textContent="Hozircha fayl yoki rasm tanlanmagan";document.getElementById("premiumUserMessage").value="";premiumPayMessage("");const submit=document.getElementById("premiumSubmitBtn");submit.disabled=false;submit.textContent="Chekni yuborish";document.getElementById("premiumOfferModal").classList.remove("hidden")}
+function openPremiumOffer(){if(!currentAuthUser||!currentProfile)return;selectedPremiumMonths=1;selectPremiumPlan(1);premiumReceiptFile=null;document.getElementById("premiumReceiptFile").value="";document.getElementById("premiumReceiptImage").value="";document.getElementById("premiumReceiptName").textContent="Hozircha fayl yoki rasm tanlanmagan";document.getElementById("premiumUserMessage").value="";premiumPayMessage("");const submit=document.getElementById("premiumSubmitBtn");submit.disabled=false;submit.textContent="Chekni yuborish";document.getElementById("premiumOfferModal").classList.remove("hidden");void refreshPremiumProfile()}
 function closePremiumOffer(){document.getElementById("premiumOfferModal").classList.add("hidden")}
 async function submitPremiumRequest(){
  if(!currentAuthUser||!currentProfile||!supabaseClient)return;
- await refreshPremiumProfile();if(window.premiumRequestPending||currentUserHasPremium){premiumPayMessage("Arizangiz ko‘rib chiqilmoqda yoki Premium obunangiz faol.",true);return}
+ if(window.premiumRequestPending||currentUserHasPremium){premiumPayMessage("Arizangiz ko‘rib chiqilmoqda yoki Premium obunangiz faol.",true);return}
  if(!premiumReceiptFile){premiumPayMessage("Avval to‘lov chekini tanlang.",true);return}
  if(premiumReceiptFile.size>2097152){premiumPayMessage("Fayl hajmi 2 MB dan oshmasin.",true);return}
  const premiumMessage=document.getElementById("premiumUserMessage").value;if(premiumMessage.length>100){premiumPayMessage("Qo‘shimcha xabar 100 ta belgidan oshmasin.",true);return}
@@ -1820,10 +1820,15 @@ async function submitPremiumRequest(){
  try{
   const ext=(premiumReceiptFile.name.split(".").pop()||"file").replace(/[^a-zA-Z0-9]/g,"").slice(0,10)||"file";
   const path=currentAuthUser.id+"/"+crypto.randomUUID()+"."+ext;
-  const up=await supabaseClient.storage.from("premium-receipts").upload(path,premiumReceiptFile,{upsert:false});
-  if(up.error)throw up.error;
+  let up=null,uploadError=null;
+  for(let attempt=1;attempt<=2;attempt++){
+   try{up=await supabaseClient.storage.from("premium-receipts").upload(path,premiumReceiptFile,{upsert:false});uploadError=up.error||null;if(!uploadError)break}
+   catch(err){uploadError=err}
+   if(attempt===1){premiumPayMessage("Fayl yuklanmadi, aloqa qayta tekshirilmoqda...");await new Promise(resolve=>setTimeout(resolve,900))}
+  }
+  if(uploadError)throw new Error("Chek faylini omborga yuklab bo‘lmadi: "+(uploadError.message||"internet yoki server bilan aloqa uzildi. Internetni tekshirib qayta urinib ko‘ring."));
   const {error}=await supabaseClient.from("premium_requests").insert({user_id:currentAuthUser.id,username:currentProfile.username,duration_months:selectedPremiumMonths,amount_uzs:premiumAmount(),receipt_path:path,user_message:premiumMessage.trim()});
-  if(error){await supabaseClient.storage.from("premium-receipts").remove([path]);throw error}
+  if(error){await supabaseClient.storage.from("premium-receipts").remove([path]);throw new Error("Chek yuklandi, lekin ariza saqlanmadi: "+error.message)}
   premiumPayMessage("Chek yuborildi. Administrator tekshiruvini kuting.");button.textContent="Yuborildi";await refreshPremiumBell();await refreshPremiumProfile();setTimeout(()=>closePremiumOffer(),1100);
  }catch(error){console.error("Premium to‘lov:",error);premiumPayMessage(error.message||"Chek yuborilmadi. Qayta urinib ko‘ring.",true);button.disabled=false;button.textContent="Chekni yuborish"}
 }
