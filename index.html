@@ -1400,9 +1400,12 @@ function setProfileAuthMode(mode){
   document.getElementById("profileLoginTab").classList.toggle("active",profileAuthMode==="login");
   document.getElementById("profileSignupTab").classList.toggle("active",profileAuthMode==="signup");
   document.getElementById("profileAuthSubmit").textContent=profileAuthMode==="login"?"Kirish":"Hisob yaratish";
-  document.getElementById("profileAuthPassword").autocomplete=profileAuthMode==="login"?"current-password":"new-password";
+  const passwordInput=document.getElementById("profileAuthPassword");
+  passwordInput.autocomplete=profileAuthMode==="login"?"current-password":"new-password";
+  passwordInput.minLength=profileAuthMode==="signup"?10:6;
   const confirmField=document.getElementById("profileConfirmField");
   const confirmInput=document.getElementById("profileAuthPasswordConfirm");
+  confirmInput.minLength=10;
   confirmField.classList.toggle("hidden",profileAuthMode!=="signup");
   confirmInput.required=profileAuthMode==="signup";
   if(profileAuthMode!=="signup")confirmInput.value="";
@@ -1436,7 +1439,7 @@ async function handleProfileAuth(event){
   const password=document.getElementById("profileAuthPassword").value;
   const confirmPassword=document.getElementById("profileAuthPasswordConfirm").value;
   if(!/^[A-Za-z0-9]{3,24}$/.test(username)){profileMessage("profileAuthMessage","Username 3–24 ta lotin harfi yoki raqamidan iborat bo‘lsin.","error");return}
-  if(password.length<6){profileMessage("profileAuthMessage","Parol kamida 6 ta belgidan iborat bo‘lishi kerak.","error");return}
+  if(password.length<(profileAuthMode==="signup"?10:6)){profileMessage("profileAuthMessage",profileAuthMode==="signup"?"Yangi parol kamida 10 ta belgidan iborat bo‘lishi kerak.":"Parol kamida 6 ta belgidan iborat bo‘lishi kerak.","error");return}
   if(profileAuthMode==="signup"&&password!==confirmPassword){profileMessage("profileAuthMessage","Parollar bir xil emas.","error");return}
   const submit=document.getElementById("profileAuthSubmit");submit.disabled=true;submit.textContent="Tekshirilmoqda...";
   try{
