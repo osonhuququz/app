@@ -1808,7 +1808,7 @@ function selectPremiumPlan(months){selectedPremiumMonths=months;document.querySe
 function premiumReceiptChanged(input){premiumReceiptFile=input.files&&input.files[0]||null;const label=document.getElementById("premiumReceiptName");if(!premiumReceiptFile){label.textContent="Hozircha fayl tanlanmagan";return}if(premiumReceiptFile.size>2*1024*1024){premiumReceiptFile=null;input.value="";label.textContent="Fayl hajmi 2 MB dan oshmasin.";return}label.textContent=premiumReceiptFile.name+" · "+(premiumReceiptFile.size/1024).toFixed(0)+" KB"}
 function copyPremiumCard(number){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(number).then(()=>premiumPayMessage("Karta raqami nusxalandi."),()=>premiumPayMessage("Nusxalash imkoni bo‘lmadi."))}else premiumPayMessage("Karta raqami: "+number)}
 function premiumPayMessage(message,error=false){const el=document.getElementById("premiumPayMessage");if(el){el.textContent=message;el.style.color=error?"var(--red)":"var(--muted)"}}
-function openPremiumOffer(){if(!currentAuthUser||!currentProfile)return;selectedPremiumMonths=1;selectPremiumPlan(1);premiumReceiptFile=null;document.getElementById("premiumReceiptFile").value="";document.getElementById("premiumReceiptName").textContent="Hozircha fayl tanlanmagan";document.getElementById("premiumUserMessage").value="";premiumPayMessage("");document.getElementById("premiumOfferModal").classList.remove("hidden")}
+function openPremiumOffer(){if(!currentAuthUser||!currentProfile)return;selectedPremiumMonths=1;selectPremiumPlan(1);premiumReceiptFile=null;document.getElementById("premiumReceiptFile").value="";document.getElementById("premiumReceiptName").textContent="Hozircha fayl tanlanmagan";document.getElementById("premiumUserMessage").value="";premiumPayMessage("");const submit=document.getElementById("premiumSubmitBtn");submit.disabled=false;submit.textContent="Chekni yuborish";document.getElementById("premiumOfferModal").classList.remove("hidden")}
 function closePremiumOffer(){document.getElementById("premiumOfferModal").classList.add("hidden")}
 async function submitPremiumRequest(){
  if(!currentAuthUser||!currentProfile||!supabaseClient)return;
@@ -1847,7 +1847,7 @@ async function openPremiumNotifications(){
     const card=document.createElement("article");card.className="premium-notice-item";
     const head=document.createElement("strong");head.textContent="@"+item.username+" · "+item.duration_months+" oy · "+Number(item.amount_uzs).toLocaleString("uz-UZ")+" so‘m";
     const msg=document.createElement("p");msg.textContent=item.user_message||"Izoh qoldirilmagan";
-    const receipt=document.createElement("a");receipt.href="#";receipt.textContent="To‘lov chekini ochish";receipt.addEventListener("click",async ev=>{ev.preventDefault();const signed=await supabaseClient.storage.from("premium-receipts").createSignedUrl(item.receipt_path,300);if(signed.error){alert("Chekni ochib bo‘lmadi");return}window.open(signed.data.signedUrl,"_blank","noopener")});
+    const receipt=document.createElement("a");receipt.href="#";receipt.textContent="To‘lov chekini ochish";receipt.addEventListener("click",async ev=>{ev.preventDefault();const tab=window.open("about:blank","_blank");const signed=await supabaseClient.storage.from("premium-receipts").createSignedUrl(item.receipt_path,300);if(signed.error){if(tab)tab.close();alert("Chekni ochib bo‘lmadi");return}if(tab)tab.location.href=signed.data.signedUrl;else window.location.href=signed.data.signedUrl});
     const input=document.createElement("textarea");input.className="premium-review-input";input.placeholder="Rad etish sababi yoki tasdiqlash xabari";input.rows=2;
     const actions=document.createElement("div");actions.className="premium-review-actions";
     const approve=document.createElement("button");approve.className="premium-approve";approve.textContent="Tasdiqlash";approve.onclick=()=>reviewPremiumRequest(item.id,true,input.value,card);
@@ -2194,6 +2194,6 @@ async function openProfileList(kind){
   users.forEach(user=>panel.appendChild(makeProfileUserRow(user,following||followingIds.has(user.id))));
 }
 
-window.addEventListener("load",initProfileApp);
+window.addEventListener("load",()=>{initProfileApp();window.setInterval(()=>{if(currentAuthUser)void refreshPremiumBell()},30000)});
 
 </script></body></html>
