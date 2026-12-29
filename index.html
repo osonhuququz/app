@@ -1481,7 +1481,7 @@ function applyTheme(theme){document.body.dataset.theme=theme;localStorage.setIte
 function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark")}
 function openSettings(){document.getElementById("settingsBackdrop").classList.remove("hidden");syncThemeSwitch();syncPremiumSettingEntry()}
 function syncPremiumSettingEntry(){const entry=document.getElementById("premiumSettingEntry");if(!entry)return;const guest=!(currentAuthUser&&currentProfile);entry.disabled=guest;entry.classList.toggle("premium-guest-locked",guest);entry.setAttribute("aria-disabled",guest?"true":"false");entry.title=guest?"Premium bo‘limi uchun avval hisobga kiring":"Premium"}
-function isAdminUser(){return !!(currentProfile&&currentProfile.username.toLowerCase()==="admin"&&currentAuthUser&&currentAuthUser.app_metadata?.role==="admin")}
+function isAdminUser(){return !!(currentAuthUser&&currentAuthUser.app_metadata?.role==="admin")}
 let openingTestsets=false;
 async function openTestsets(){
  const backdrop=document.getElementById("testsetsBackdrop");
@@ -1492,8 +1492,7 @@ async function openTestsets(){
  document.getElementById("adminTestsetMetaStep").classList.add("hidden");
  document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");
  try{
-  if(!supabaseClient||(!currentProfile&&currentAuthUser))await initProfileApp();
-  if(currentAuthUser&&!currentProfile)await loadOwnProfile();
+  await ensureSupabaseSession();
   document.getElementById("adminCreateTestsetBtn").classList.toggle("hidden",!isAdminUser());
   const premiumTask=refreshPremiumAccess();
   await loadCustomTestCollections();
@@ -1810,17 +1809,24 @@ let profileAuthMode="login";
 let pendingProfileWelcome="";
 let usernameCheckTimer=null;
 
-let profileInitPromise=null;
+let profileInitPromise=null,authSessionPromise=null,authSessionReady=false;
+function ensureSupabaseSession(){
+ if(authSessionReady&&supabaseClient)return Promise.resolve();
+ if(authSessionPromise)return authSessionPromise;
+ authSessionPromise=(async()=>{
+  const sdk=supabaseClient?null:await import("https://esm.sh/@supabase/supabase-js@2");
+  if(!supabaseClient)supabaseClient=sdk.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;
+  if(data.session)currentAuthUser=data.session.user;else{currentAuthUser=null;currentProfile=null}
+  authSessionReady=true;syncPremiumSettingEntry();
+ })().catch(error=>{console.error("Sessiya:",error);authSessionPromise=null;throw error});
+ return authSessionPromise;
+}
 function initProfileApp(){
  if(profileInitPromise)return profileInitPromise;
  profileInitPromise=(async()=>{
-  try{
-   const sdk=await import("https://esm.sh/@supabase/supabase-js@2");
-   supabaseClient=sdk.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-   const {data}=await supabaseClient.auth.getSession();
-   if(data.session){currentAuthUser=data.session.user;await loadOwnProfile()}else{currentAuthUser=null;currentProfile=null}
-   syncPremiumSettingEntry();
-  }catch(error){console.error("Profil tizimi:",error);profileInitPromise=null}
+  try{await ensureSupabaseSession();if(currentAuthUser&&!currentProfile)await loadOwnProfile()}
+  catch(error){console.error("Profil tizimi:",error);profileInitPromise=null}
  })();
  return profileInitPromise;
 }
