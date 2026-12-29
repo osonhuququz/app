@@ -75,6 +75,7 @@
 .premium-setting-entry .profile-setting-chevron{display:none}
 
 .premium-setting-mark,.premium-offer-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #c79a35;border-radius:12px;background:linear-gradient(135deg,#fffaf0,#f4d98f);color:#805b0d;font-weight:950}
+.premium-setting-entry .premium-setting-mark{width:28px;height:28px;flex:0 0 28px;border-radius:50%;padding:5px}
 .premium-offer-backdrop{position:fixed;inset:0;z-index:2300;display:flex;align-items:center;justify-content:center;padding:18px;background:#07142699;backdrop-filter:blur(3px)}
 .premium-offer-backdrop.hidden{display:none}
 .premium-offer-card{position:relative;width:min(100%,360px);padding:28px 22px 22px;border:1px solid #c79a35;border-radius:22px;background:var(--panel);color:var(--ink);box-shadow:0 24px 70px #07142645;text-align:center}
@@ -1645,7 +1646,7 @@ async function deleteAllAdminTestCollections(){
  if(!isAdminUser()||!supabaseClient)return;
  if(!confirm("Barcha saqlangan test to‘plamlari va joriy qoralamani butunlay o‘chirishni tasdiqlaysizmi?"))return;
  const button=document.querySelector(".admin-delete-all");if(button){button.disabled=true;button.textContent="O‘chirilmoqda..."}
- const {error}=await supabaseClient.from("test_collections").delete().not("id","is",null);
+ const {error}=await supabaseClient.from("test_collections").delete().neq("id","00000000-0000-0000-0000-000000000000");
  if(error){console.error("Barcha to‘plamlarni o‘chirish:",error);alert("Saqlangan to‘plamlarni o‘chirib bo‘lmadi.");if(button){button.disabled=false;button.textContent="Barchasini o‘chirish"}return}
  await clearAdminTestsetDraft();adminTestsetDraft=null;
  document.getElementById("adminTestsetTitle").value="";document.getElementById("adminTestsetPremium").checked=false;
@@ -1660,7 +1661,8 @@ function continueAdminTestset(){
  if(!title||!date){document.getElementById("adminTestsetMessage").textContent="Bo‘lim nomi va test sanasini kiriting.";return}
  if(rawTitle.length>25){document.getElementById("adminTestsetMessage").textContent="To‘plam nomi 25 ta belgidan oshmasligi kerak (bo‘sh joylar ham hisoblanadi).";return}
  const existing=adminTestsetDraft||{};
- const currentCards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")];
+ const editingQuestions=!document.getElementById("adminTestsetQuestionsStep").classList.contains("hidden");
+ const currentCards=editingQuestions?[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")]:[];
  const savedQuestions=currentCards.length?currentCards.map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:Number(card.querySelector(".admin-correct-answer").value)})):(existing.questions||null);
  adminTestsetDraft={...existing,title,date,is_premium:document.getElementById("adminTestsetPremium").checked,questions:savedQuestions||[]};
  await persistAdminTestsetDraft();adminQuestionIndex=0;document.getElementById("adminQuestionStepTitle").textContent=title;
