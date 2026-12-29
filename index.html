@@ -1611,7 +1611,7 @@ async function openTestsets(){
   await loadCustomTestCollections();
   applyPremiumAccessToTestRows();
   Object.values(customTestSetCache).forEach(set=>{if(!set.is_premium||currentUserHasPremium||isAdminUser())void prefetchCustomTestQuestions(set)});
- }catch(error){console.error("Test to‘plamlarini ochish:",error)}
+ }catch(error){console.error("Test to‘plamlarini ochish:",error);const empty=document.getElementById("testsetEmptyMessage");if(empty){empty.textContent="Test to‘plamlari yuklanmadi. Internet aloqasini tekshirib qayta urinib ko‘ring.";empty.classList.remove("hidden")}}
  finally{openingTestsets=false}
 }
 async function refreshPremiumAccess(){
@@ -1836,6 +1836,7 @@ async function deleteAllAdminTestCollections(){
  if(!await showSiteConfirm("Qoralamani tozalash","Faqat qoralamaga saqlangan barcha yozuvlar va test savollari o‘chiriladi. Avval saqlangan test to‘plamlaringiz o‘zgarishsiz qoladi.","Qoralamani tozalash"))return;
  const button=document.querySelector(".admin-delete-all");if(button){button.disabled=true;button.textContent="Tozalanmoqda..."}
  if(adminDraftSaveTimer){clearTimeout(adminDraftSaveTimer);adminDraftSaveTimer=null}
+ await adminDraftPersistPromise;
  const {error}=await supabaseClient.from("admin_testset_drafts").delete().eq("user_id",currentAuthUser.id);
  if(error){console.error("Qoralamani tozalash:",error);await showSiteAlert("Xatolik","Qoralamadagi yozuvlarni o‘chirib bo‘lmadi. Qayta urinib ko‘ring.");if(button){button.disabled=false;button.textContent="Barchasini o‘chirish"}return}
  adminTestsetDraft=null;localStorage.removeItem("oh_admin_testset_draft_"+currentAuthUser.id);
@@ -1885,9 +1886,9 @@ async function saveAdminTestset(){
  const cards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")],questions=[];
  for(let i=0;i<cards.length;i++){const q=cards[i].querySelector(".admin-question-text").value.trim(),a=[...cards[i].querySelectorAll(".admin-option")].map(x=>x.value.trim());if(!q&&!a.some(Boolean))continue;if(!q||a.some(x=>!x)){showAdminQuestion(i);document.getElementById("adminTestsetMessage").textContent=(i+1)+"-test savoli va barcha 4 ta javobni to‘ldiring.";return}const c=getAdminCorrectChoice(cards[i]);questions.push({q,a,c,topic:adminTestsetDraft.title,d:1})}
  if(!questions.length){document.getElementById("adminTestsetMessage").textContent="Kamida bitta test kiriting.";return}
+ const button=document.querySelector("#adminTestsetQuestionsStep .admin-testset-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
  if(adminDraftSaveTimer){clearTimeout(adminDraftSaveTimer);adminDraftSaveTimer=null}
  await adminDraftPersistPromise;
- const button=document.querySelector("#adminTestsetQuestionsStep .admin-testset-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
  let sortOrder=adminTestsetDraft.sort_order;
  if(!adminTestsetDraft.id)sortOrder=2147483647;
  const payload={title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,is_premium:!!adminTestsetDraft.is_premium,sort_order:sortOrder};let result;try{if(!supabaseClient||!currentAuthUser)throw new Error("Serverga ulanish yoki admin sessiyasi topilmadi.");const query=adminTestsetDraft.id?supabaseClient.from("test_collections").update(payload).eq("id",adminTestsetDraft.id):supabaseClient.from("test_collections").insert({...payload,created_by:currentAuthUser.id});result=await query.select("id").single().abortSignal(AbortSignal.timeout(15000))}catch(saveError){console.error("To‘plamni saqlash:",saveError);button.disabled=false;button.textContent="To‘plamni saqlash";document.getElementById("adminTestsetMessage").textContent="Saqlash amalga oshmadi: "+(saveError.message||"server javobi kelmadi");return}const {error}=result;
@@ -2306,8 +2307,9 @@ async function confirmProfileSignOut(){
  closeSignOutConfirm();closeProfileEdit();await profileSignOut();
 }
 async function profileSignOut(){
-  if(supabaseClient){const result=await supabaseClient.auth.signOut();if(result.error){console.error("Hisobdan chiqish:",result.error);profileMessage("profileAuthMessage","Hisobdan chiqishda xatolik yuz berdi. Qayta urinib ko‘ring.","error");return}}
   if(adminDraftSaveTimer){clearTimeout(adminDraftSaveTimer);adminDraftSaveTimer=null}
+  await adminDraftPersistPromise;
+  if(supabaseClient){const result=await supabaseClient.auth.signOut();if(result.error){console.error("Hisobdan chiqish:",result.error);profileMessage("profileAuthMessage","Hisobdan chiqishda xatolik yuz berdi. Qayta urinib ko‘ring.","error");return}}
   closeCustomTestsetMenu();closeTestsets();currentAuthUser=null;currentProfile=null;currentUserHasPremium=false;adminTestsetDraft=null;syncPremiumSettingEntry();syncSupportAdminButton();
   document.getElementById("profileView").classList.add("hidden");
   document.getElementById("profileAuthBox").classList.remove("hidden");
