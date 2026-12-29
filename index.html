@@ -1557,12 +1557,12 @@ async function editCustomTestCollection(){
  const item=activeCustomTestset;closeCustomTestsetMenu();if(!isAdminUser())return;
  if(item.kind==="builtin"){const names=JSON.parse(localStorage.getItem("adminBuiltinTestNames")||"{}");const next=prompt("Test nomini o‘zgartiring (25 ta belgigacha):",names[item.n]||item.title);if(next===null)return;const value=next.trim();if(!value||value.length>25){alert("Nom 1–25 ta belgi bo‘lishi kerak.");return}names[item.n]=value;localStorage.setItem("adminBuiltinTestNames",JSON.stringify(names));const b=document.querySelector('[data-builtin-test="'+item.n+'"] strong');if(b)b.textContent=value;return}
  if(!item.id)return;
- const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date,is_premium").eq("id",item.id).single();
+ const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date,is_premium,sort_order").eq("id",item.id).single();
  if(error||!data){alert("To‘plam ma’lumotlari yuklanmadi.");return}
  const {data:questions,error:questionsError}=await supabaseClient.rpc("get_test_collection_questions",{p_collection_id:item.id});
  if(questionsError){alert(questionsError.message||"Test savollari yuklanmadi.");return}data.questions=questions;
  openAdminTestsetMeta();document.getElementById("adminTestsetTitle").value=data.title;document.getElementById("adminTestsetDate").value=data.test_date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(data.test_date);document.getElementById("adminTestsetPremium").checked=!!data.is_premium;
- adminTestsetDraft={id:data.id,title:data.title,date:data.test_date,editing:true};
+ adminTestsetDraft={id:data.id,title:data.title,date:data.test_date,sort_order:data.sort_order,editing:true};
  document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.remove("hidden");document.getElementById("adminQuestionStepTitle").textContent=data.title;
  const root=document.getElementById("adminQuestionEditors");root.replaceChildren();
  for(let i=0;i<30;i++){createAdminQuestionCard(i,root);const q=(data.questions||[])[i];if(q){const card=root.lastElementChild;card.querySelector(".admin-question-text").value=q.q||"";card.querySelectorAll(".admin-option").forEach((input,j)=>input.value=(q.a||[])[j]||"");const correct=Number(q.c)||0;card.querySelector(".admin-correct-answer").value=String(correct);card.querySelectorAll(".admin-correct-choice").forEach((btn,j)=>btn.classList.toggle("selected",j===correct))}}
@@ -1633,7 +1633,9 @@ async function saveAdminTestset(){
  for(let i=0;i<cards.length;i++){const q=cards[i].querySelector(".admin-question-text").value.trim(),a=[...cards[i].querySelectorAll(".admin-option")].map(x=>x.value.trim());if(!q&&!a.some(Boolean))continue;if(!q||a.some(x=>!x)){showAdminQuestion(i);document.getElementById("adminTestsetMessage").textContent=(i+1)+"-test savoli va barcha 4 ta javobni to‘ldiring.";return}const c=Number(cards[i].querySelector(".admin-correct-answer").value);questions.push({q,a,c,topic:adminTestsetDraft.title,d:1})}
  if(!questions.length){document.getElementById("adminTestsetMessage").textContent="Kamida bitta test kiriting.";return}
  const button=document.querySelector("#adminTestsetQuestionsStep .admin-testset-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
- const payload={title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,is_premium:!!adminTestsetDraft.is_premium};const result=adminTestsetDraft.id?await supabaseClient.from("test_collections").update(payload).eq("id",adminTestsetDraft.id):await supabaseClient.from("test_collections").insert({...payload,created_by:currentAuthUser.id});const {error}=result;
+ let sortOrder=adminTestsetDraft.sort_order;
+ if(!adminTestsetDraft.id){const {data:lastOrder,error:orderError}=await supabaseClient.from("test_collections").select("sort_order").order("sort_order",{ascending:false}).limit(1).maybeSingle();if(orderError){button.disabled=false;button.textContent="To‘plamni saqlash";document.getElementById("adminTestsetMessage").textContent="Tartibni aniqlashda xatolik. Qayta urinib ko‘ring.";return}sortOrder=lastOrder?lastOrder.sort_order+1:0}
+ const payload={title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,is_premium:!!adminTestsetDraft.is_premium,sort_order:sortOrder};const result=adminTestsetDraft.id?await supabaseClient.from("test_collections").update(payload).eq("id",adminTestsetDraft.id):await supabaseClient.from("test_collections").insert({...payload,created_by:currentAuthUser.id});const {error}=result;
  button.disabled=false;button.textContent="To‘plamni saqlash";
  if(error){console.error(error);document.getElementById("adminTestsetMessage").textContent="Saqlash amalga oshmadi. Qayta urinib ko‘ring.";return}
  adminTestsetDraft=null;showTestsetList();await loadCustomTestCollections();
@@ -1641,9 +1643,9 @@ async function saveAdminTestset(){
 async function chooseCustomTestset(id){
  const {data:meta,error}=await supabaseClient.from("test_collections").select("id,title,is_premium").eq("id",id).single();
  if(error||!meta){alert("Test to‘plami yuklanmadi.");return}
- if(meta.is_premium&&!isAdminUser()&&!currentUserHasPremium){openPremiumSettings();return}
+ if(meta.is_premium&&!isAdminUser()&&!currentUserHasPremium){return}
  const {data:questions,error:questionsError}=await supabaseClient.rpc("get_test_collection_questions",{p_collection_id:id});
- if(questionsError){if(meta.is_premium)openPremiumSettings();else alert(questionsError.message||"Test savollari yuklanmadi.");return}
+ if(questionsError){alert(questionsError.message||"Test savollari yuklanmadi.");return}
  customTestSetCache[id]={...meta,questions};closeTestsets();start("custom_"+id,1);
 }
 function closeTestsets(){document.getElementById("testsetsBackdrop").classList.add("hidden")}
