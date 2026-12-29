@@ -682,6 +682,9 @@ button[aria-label="Orqaga"] svg{display:block;margin:auto}
 /* Admin support inbox list: remove the unused back control and reclaim its space */
 .support-window.admin-list-mode #supportBackBtn{display:none!important;visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
 .support-window.admin-list-mode .support-head{gap:10px}
+
+/* User support chat: remove unnecessary back arrow and its reserved header space */
+.support-window:not(.admin-list-mode) #supportBackBtn{display:none!important;visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
 </style>
 </head>
 <body>
