@@ -54,7 +54,17 @@
 .premium-lock-icon{position:absolute;right:15px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:25px;height:25px;color:#9a741e}
 .premium-lock-icon svg{width:22px;height:22px;display:block}
 .admin-premium-toggle{display:flex;align-items:center;gap:11px;margin:14px 0 18px;padding:13px 15px;border:1px solid #c79a35;border-radius:13px;background:linear-gradient(135deg,#fffaf0,#fff3d2);color:#75530d;font-weight:800;font-size:14px}
-.admin-premium-toggle input{width:18px;height:18px;accent-color:#bd8b22}
+.admin-premium-toggle{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;min-height:54px}
+.admin-premium-toggle input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.admin-premium-switch{flex:0 0 48px;width:48px;height:28px;padding:3px;border-radius:20px;background:#aeb5c0;transition:background .18s ease;display:flex;align-items:center}
+.admin-premium-switch>span{width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 1px 4px #0003;transition:transform .18s ease}
+.admin-premium-toggle input:checked+.admin-premium-switch{background:#bd8b22}
+.admin-premium-toggle input:checked+.admin-premium-switch>span{transform:translateX(20px)}
+.admin-premium-toggle input:focus-visible+.admin-premium-switch{outline:2px solid #bd8b22;outline-offset:3px}
+.premium-testset-item:disabled{cursor:not-allowed}
+.custom-testset-menu .custom-testset-move{font-weight:750;color:var(--ink)}
+.custom-testset-menu button:disabled{opacity:.35;cursor:default}
+
 .premium-setting-entry{width:100%;margin-top:12px;text-align:left;cursor:pointer}
 .premium-setting-mark,.premium-offer-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #c79a35;border-radius:12px;background:linear-gradient(135deg,#fffaf0,#f4d98f);color:#805b0d;font-weight:950}
 .premium-offer-backdrop{position:fixed;inset:0;z-index:2300;display:flex;align-items:center;justify-content:center;padding:18px;background:#07142699;backdrop-filter:blur(3px)}
@@ -544,7 +554,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 <div id="settingsBackdrop" class="settings-backdrop hidden" onclick="backdropClose(event)" role="presentation"><section class="settings-window" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle"><svg viewBox="0 0 24 24" width="23" height="23" style="vertical-align:-4px;margin-right:9px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path><circle cx="8" cy="7" r="2" fill="var(--panel)"></circle><circle cx="15" cy="12" r="2" fill="var(--panel)"></circle></svg>Sozlamalar</h2><button class="settings-close" type="button" onclick="closeSettings()" aria-label="Yopish">×</button></div><button class="setting-row profile-setting-row" id="profileSettingEntry" type="button" onclick="openProfileEntry()"><span class="profile-setting-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.2-5.7 7.5-5.7s6.8 1.9 7.5 5.7"/></svg></span><span class="profile-setting-name" id="profileSettingUsername">Kirish</span><svg class="profile-setting-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="setting-row" style="margin-top:12px"><div class="setting-info"><strong>Tun rejimi</strong><span>Yoqilsa sayt qorong‘i ko‘rinishga o‘tadi</span></div><button id="darkModeSwitch" class="switch" type="button" role="switch" aria-checked="false" onclick="toggleTheme()" aria-label="Tun rejimi"><span class="switch-knob"></span></button></div><button id="premiumSettingEntry" class="setting-row premium-setting-entry" type="button" onclick="openPremiumOffer()"><span class="premium-setting-mark" aria-hidden="true">P</span><span class="setting-info"><strong>Premium olish</strong><span>Premium imkoniyatlarini faollashtirish</span></span><span class="profile-setting-chevron" aria-hidden="true">›</span></button></section></div>
 <div id="premiumOfferModal" class="premium-offer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="premiumOfferTitle" onclick="if(event.target===this)closePremiumOffer()"><section class="premium-offer-card"><button class="premium-offer-close" type="button" onclick="closePremiumOffer()" aria-label="Yopish">×</button><div class="premium-offer-mark">P</div><h2 id="premiumOfferTitle">Premium imkoniyatlari</h2><p>Premium test to‘plamlarini ishlash uchun faol Premium obunasi kerak.</p><p class="premium-offer-note">Premium obunasini faollashtirish bo‘yicha ma’lumot olish uchun administrator bilan bog‘laning.</p><button class="admin-testset-primary" type="button" onclick="closePremiumOffer()">Tushunarli</button></section></div><div id="testsetsBackdrop" class="settings-backdrop hidden" onclick="testsetsBackdropClose(event)" role="presentation"><section class="settings-window testsets-window" role="dialog" aria-modal="true" aria-label="Test to‘plamlari">
 <div id="testsetListView"><div class="testset-list-head"><strong>Test to‘plamlari</strong></div><div id="testsetOldGroup" class="testset-group"><div id="testsetList" class="testset-list"><p id="testsetEmptyMessage" class="testset-empty">Hozircha test to‘plamlari yo‘q</p></div><button id="adminCreateTestsetBtn" class="admin-create-testset admin-create-testset-bottom hidden" type="button" onclick="openAdminTestsetMeta()">Yaratish</button></div></div>
-<div id="adminTestsetMetaStep" class="admin-testset-step hidden"><div class="admin-step-head"><button type="button" class="admin-back" onclick="showTestsetList()" aria-label="Orqaga">←</button><strong>Yangi to‘plam</strong></div><label class="admin-testset-field"><span>Bo‘lim nomi</span><input id="adminTestsetTitle" type="text" maxlength="25" oninput="if(this.value.length>25)this.value=this.value.slice(0,25)"></label><label class="admin-testset-field"><span>Test sanasi</span><button id="adminTestsetDateButton" class="admin-date-trigger" type="button" onclick="toggleAdminDateWheel()"></button><input id="adminTestsetDate" type="hidden"></label><label class="admin-premium-toggle"><input id="adminTestsetPremium" type="checkbox"><span>Premium to‘plam</span></label><div id="adminDateWheel" class="admin-date-wheel hidden"><div class="admin-date-wheel-head"><strong>Sanani tanlang</strong><button type="button" onclick="toggleAdminDateWheel(false)" aria-label="Yopish">×</button></div><div class="admin-date-wheel-columns"><div id="adminDateDay" class="admin-date-wheel-column" aria-label="Kun"></div><div id="adminDateMonth" class="admin-date-wheel-column" aria-label="Oy"></div><div id="adminDateYear" class="admin-date-wheel-column" aria-label="Yil"></div></div><button class="admin-testset-primary" type="button" onclick="applyAdminDateWheel()">Tanlash</button></div><button class="admin-testset-primary" type="button" onclick="continueAdminTestset()">Davom etish</button></div>
+<div id="adminTestsetMetaStep" class="admin-testset-step hidden"><div class="admin-step-head"><button type="button" class="admin-back" onclick="showTestsetList()" aria-label="Orqaga">←</button><strong>Yangi to‘plam</strong></div><label class="admin-testset-field"><span>Bo‘lim nomi</span><input id="adminTestsetTitle" type="text" maxlength="25" oninput="if(this.value.length>25)this.value=this.value.slice(0,25)"></label><label class="admin-testset-field"><span>Test sanasi</span><button id="adminTestsetDateButton" class="admin-date-trigger" type="button" onclick="toggleAdminDateWheel()"></button><input id="adminTestsetDate" type="hidden"></label><label class="admin-premium-toggle"><span class="admin-premium-label">Premium to‘plam</span><input id="adminTestsetPremium" type="checkbox" role="switch" aria-label="Premium to‘plam"><span class="admin-premium-switch" aria-hidden="true"><span></span></span></label><div id="adminDateWheel" class="admin-date-wheel hidden"><div class="admin-date-wheel-head"><strong>Sanani tanlang</strong><button type="button" onclick="toggleAdminDateWheel(false)" aria-label="Yopish">×</button></div><div class="admin-date-wheel-columns"><div id="adminDateDay" class="admin-date-wheel-column" aria-label="Kun"></div><div id="adminDateMonth" class="admin-date-wheel-column" aria-label="Oy"></div><div id="adminDateYear" class="admin-date-wheel-column" aria-label="Yil"></div></div><button class="admin-testset-primary" type="button" onclick="applyAdminDateWheel()">Tanlash</button></div><button class="admin-testset-primary" type="button" onclick="continueAdminTestset()">Davom etish</button></div>
 <div id="adminTestsetQuestionsStep" class="admin-testset-step hidden"><div class="admin-step-head"><button type="button" class="admin-back" onclick="backToAdminTestsetMeta()" aria-label="Orqaga">←</button><strong id="adminQuestionStepTitle">Testlarni qo‘shish</strong></div><div class="admin-question-count" id="adminQuestionCount">0 / 30 ta test to‘ldirildi</div><div class="admin-question-workspace"><div class="admin-question-editors" id="adminQuestionEditors"></div></div><div class="admin-question-footer"><button id="adminPreviousQuestion" class="admin-testset-secondary admin-question-arrow" type="button" onclick="showAdminQuestion(adminQuestionIndex-1)" aria-label="Oldingi savol">‹</button><span id="adminQuestionPosition" class="admin-question-position">1 / 30</span><button id="adminNextQuestion" class="admin-testset-secondary admin-question-arrow" type="button" onclick="showAdminQuestion(adminQuestionIndex+1)" aria-label="Keyingi savol">›</button></div><button class="admin-testset-primary" type="button" onclick="saveAdminTestset()">To‘plamni saqlash</button><p id="adminTestsetMessage" class="admin-testset-message" aria-live="polite"></p></div>
 </section></div>
 
@@ -1448,16 +1458,24 @@ function applyTheme(theme){document.body.dataset.theme=theme;localStorage.setIte
 function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark")}
 function openSettings(){document.getElementById("settingsBackdrop").classList.remove("hidden");syncThemeSwitch()}
 function isAdminUser(){return !!(currentProfile&&currentProfile.username.toLowerCase()==="admin"&&currentAuthUser&&currentAuthUser.app_metadata?.role==="admin")}
+let openingTestsets=false;
 async function openTestsets(){
+ const backdrop=document.getElementById("testsetsBackdrop");
+ if(openingTestsets||!backdrop.classList.contains("hidden"))return;
+ openingTestsets=true;
+ backdrop.classList.remove("hidden");
+ document.getElementById("adminCreateTestsetBtn").classList.add("hidden");
+ try{
   if(!supabaseClient||!currentProfile)await initProfileApp();
   if(currentAuthUser&&!currentProfile)await loadOwnProfile();
   document.getElementById("testsetListView").classList.remove("hidden");
   document.getElementById("adminTestsetMetaStep").classList.add("hidden");
   document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");
   document.getElementById("adminCreateTestsetBtn").classList.toggle("hidden",!isAdminUser());
-  document.getElementById("testsetsBackdrop").classList.remove("hidden");
   await refreshPremiumAccess();
   await loadCustomTestCollections();
+ }catch(error){console.error("Test to‘plamlarini ochish:",error)}
+ finally{openingTestsets=false}
 }
 async function refreshPremiumAccess(){
  currentUserHasPremium=false;
@@ -1471,7 +1489,7 @@ let currentUserHasPremium=false;
 async function loadCustomTestCollections(){
  if(!supabaseClient)return;
  const list=document.getElementById("testsetList");
- const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date,is_premium").order("created_at",{ascending:true});
+ const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date,is_premium,sort_order").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
  if(error){console.error("Test to‘plamlari:",error);return}
  list.querySelectorAll(".custom-testset-row").forEach(el=>el.remove());
  (data||[]).forEach(set=>{
@@ -1483,14 +1501,14 @@ async function loadCustomTestCollections(){
   button.append(title,date);
   if(set.is_premium&&!currentUserHasPremium&&!isAdminUser()){
    const lock=document.createElement("span");lock.className="premium-lock-icon";lock.setAttribute("aria-hidden","true");lock.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>';button.appendChild(lock);
-   button.setAttribute("aria-label",set.title+" — faqat Premium uchun");button.addEventListener("click",openPremiumSettings);
+   button.disabled=true;button.setAttribute("aria-label",set.title+" — faqat Premium uchun");
   }else button.addEventListener("click",()=>chooseCustomTestset(set.id));
   row.appendChild(button);
   if(isAdminUser()){const menuButton=document.createElement("button");menuButton.type="button";menuButton.className="custom-testset-menu-trigger";menuButton.textContent="☰";menuButton.setAttribute("aria-label","To‘plam sozlamalari");menuButton.title="Sozlamalar";menuButton.addEventListener("click",event=>{event.stopPropagation();openCustomTestsetMenu(set.id,set.title,menuButton)});row.appendChild(menuButton)}
   list.appendChild(row);
  });
  const empty=document.getElementById("testsetEmptyMessage");if(empty)empty.classList.toggle("hidden",(data||[]).length>0);
- const createButton=document.getElementById("adminCreateTestsetBtn");if(createButton)list.appendChild(createButton);
+
 }
 let activeCustomTestset={id:null,title:""};
 function decorateBuiltinTestsets(){
@@ -1508,7 +1526,7 @@ function decorateBuiltinTestsets(){
 }
 function ensureCustomTestsetMenu(){
  let menu=document.getElementById("customTestsetMenu");if(menu)return menu;
- menu=document.createElement("div");menu.id="customTestsetMenu";menu.className="custom-testset-menu hidden";menu.innerHTML='<button type="button" onclick="editCustomTestCollection()">Tahrirlash</button><button type="button" class="delete-action" onclick="deleteActiveCustomTestCollection()">O‘chirish</button>';document.body.appendChild(menu);return menu;
+ menu=document.createElement("div");menu.id="customTestsetMenu";menu.className="custom-testset-menu hidden";menu.innerHTML='<button type="button" class="custom-testset-move" onclick="moveActiveCustomTestCollection(-1)">↑ Yuqoriga</button><button type="button" class="custom-testset-move" onclick="moveActiveCustomTestCollection(1)">↓ Pastga</button><button type="button" onclick="editCustomTestCollection()">Tahrirlash</button><button type="button" class="delete-action" onclick="deleteActiveCustomTestCollection()">O‘chirish</button>';document.body.appendChild(menu);return menu;
 }
 function openCustomTestsetMenu(id,title,trigger,kind="custom",n=null){
  if(!isAdminUser())return;
@@ -1518,6 +1536,22 @@ function openCustomTestsetMenu(id,title,trigger,kind="custom",n=null){
  menu.style.left=left+"px";menu.style.top=Math.max(10,top)+"px";
 }
 function closeCustomTestsetMenu(){const menu=document.getElementById("customTestsetMenu");if(menu)menu.classList.add("hidden")}
+async function moveActiveCustomTestCollection(direction){
+ const item=activeCustomTestset;if(!isAdminUser()||item.kind==="builtin"||!item.id)return;
+ const menu=document.getElementById("customTestsetMenu"),buttons=menu?[...menu.querySelectorAll("button")]:[];
+ buttons.forEach(b=>b.disabled=true);
+ const {data,error}=await supabaseClient.from("test_collections").select("id,sort_order").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+ if(error){console.error("To‘plam tartibi:",error);buttons.forEach(b=>b.disabled=false);return}
+ const index=data.findIndex(x=>x.id===item.id),next=index+direction;
+ if(index<0||next<0||next>=data.length){buttons.forEach(b=>b.disabled=false);return}
+ const first=data[index],second=data[next],a=first.sort_order,b=second.sort_order;
+ const results=await Promise.all([
+  supabaseClient.from("test_collections").update({sort_order:b}).eq("id",first.id),
+  supabaseClient.from("test_collections").update({sort_order:a}).eq("id",second.id)
+ ]);
+ if(results.some(x=>x.error)){console.error("To‘plam tartibini saqlash:",results);buttons.forEach(b=>b.disabled=false);return}
+ closeCustomTestsetMenu();await loadCustomTestCollections();
+}
 async function deleteActiveCustomTestCollection(){const item=activeCustomTestset;closeCustomTestsetMenu();if(item.kind==="builtin"){if(!confirm("«"+item.title+"» test to‘plamini ro‘yxatdan olib tashlaysizmi?"))return;const hidden=JSON.parse(localStorage.getItem("adminHiddenBuiltinTests")||"[]");if(!hidden.includes(item.n))hidden.push(item.n);localStorage.setItem("adminHiddenBuiltinTests",JSON.stringify(hidden));const row=document.querySelector('[data-builtin-test-row="'+item.n+'"]');if(row)row.remove();return}await deleteCustomTestCollection(item.id,item.title)}
 async function editCustomTestCollection(){
  const item=activeCustomTestset;closeCustomTestsetMenu();if(!isAdminUser())return;
