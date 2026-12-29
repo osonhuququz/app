@@ -1873,12 +1873,15 @@ async function openPremiumNotifications(){
 }
 function closePremiumNotifications(){document.getElementById("premiumNoticeModal").classList.add("hidden")}
 let pendingPremiumApproval=null;
-function closePremiumDurationModal(){document.getElementById("premiumDurationModal").classList.add("hidden");pendingPremiumApproval=null}
+let restorePremiumNoticeAfterDuration=false;
+function closePremiumDurationModal(restoreNotice=true){document.getElementById("premiumDurationModal").classList.add("hidden");pendingPremiumApproval=null;if(restoreNotice&&restorePremiumNoticeAfterDuration){document.getElementById("premiumNoticeModal").classList.remove("hidden")}restorePremiumNoticeAfterDuration=false}
 async function reviewPremiumRequest(id,approve,message,card){
  if(approve){
   pendingPremiumApproval={id,message:(message||"").trim(),card};
   document.getElementById("premiumDurationUser").textContent="Ariza egasi: @"+(card.dataset.username||"").replace(/^@/,"")+". Muddatni kunlarda belgilang.";
   document.getElementById("premiumDurationDays").value=String(Number(card.dataset.requestDays)||30);
+  restorePremiumNoticeAfterDuration=!document.getElementById("premiumNoticeModal").classList.contains("hidden");
+  document.getElementById("premiumNoticeModal").classList.add("hidden");
   document.getElementById("premiumDurationModal").classList.remove("hidden");return;
  }
  if(!message.trim()){alert("Rad etish sababini yozing.");return}
@@ -1895,7 +1898,7 @@ async function performPremiumReview(id,approve,message,card,durationDays){
  try{
   const {data,error}=await supabaseClient.rpc("review_premium_request",{p_request_id:id,p_approve:approve,p_message:(message||"").trim(),p_duration_days:durationDays});
   if(error)throw error;if(!data?.success)throw new Error("Amal bajarilmadi");
-  if(approve)closePremiumDurationModal();
+  if(approve)closePremiumDurationModal(false);
   card.remove();if(!document.getElementById("premiumNoticeList").children.length)document.getElementById("premiumNoticeList").textContent="Barcha arizalar ko‘rib chiqildi.";
   await refreshPremiumBell();
  }catch(error){alert(error.message||"Arizani ko‘rib chiqib bo‘lmadi.");buttons.forEach(b=>b.disabled=false)}
