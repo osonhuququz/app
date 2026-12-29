@@ -1378,10 +1378,16 @@ function handleAppBack(){
  }catch(_){}
  window.addEventListener("popstate",event=>{
   if(allowBrowserBackExit)return;
-  const state=event.state;
-  if(state?.ohNavSnapshot){appNavRestore(state.ohNavSnapshot);return}
-  handleAppBack();
-  if(!allowBrowserBackExit){try{history.pushState({ohNavGuard:true,ohNavSnapshot:appNavSnapshot()},"",location.href);appNavigationLastKey=appNavKey(appNavSnapshot())}catch(_){}}
+  const state=event.state,current=appNavSnapshot();
+  if(state?.ohNavSnapshot){
+   const wasAtHome=current.page==="home"&&current.layers.length===0;
+   appNavRestore(state.ohNavSnapshot);
+   const target=state.ohNavSnapshot,nowAtHome=target.page==="home"&&(!target.layers||target.layers.length===0);
+   if(wasAtHome&&nowAtHome)handleAppBack();
+  }else handleAppBack();
+  if(!allowBrowserBackExit){
+   try{const snapshot=appNavSnapshot();history.pushState({ohNavGuard:true,ohNavSnapshot:snapshot},"",location.href);appNavigationLastKey=appNavKey(snapshot)}catch(_){}
+  }
  });
  const observe=()=>{
   if(appNavigationApplying)return;
