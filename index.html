@@ -1530,7 +1530,7 @@ let activeCustomTestset={id:null,title:""};
 function decorateBuiltinTestsets(){
  if(!isAdminUser())return;
  const list=document.getElementById("testsetList");if(!list)return;
- const hidden=JSON.parse(localStorage.getItem("adminHiddenBuiltinTests")||"[]"),names=JSON.parse(localStorage.getItem("adminBuiltinTestNames")||"{}");
+ const hidden=JSON.parse(localStorage.getItem("adminHiddenBuiltinTests")||"[]"),names=JSON.parse(localStorage.getItem("adminBuiltinTestNames")||"{}"),savedOrder=JSON.parse(localStorage.getItem("adminBuiltinTestOrder")||"[]");
  [...list.querySelectorAll(':scope > button.testset-item[onclick^="chooseTestset("]')].forEach(button=>{
   const match=button.getAttribute("onclick").match(/chooseTestset\((\d+)\)/);if(!match)return;const n=Number(match[1]);
   if(hidden.includes(n)){button.remove();return}
@@ -1539,22 +1539,25 @@ function decorateBuiltinTestsets(){
   button.parentNode.insertBefore(row,button);row.appendChild(button);
   if(isAdminUser()){const menuButton=document.createElement("button");menuButton.type="button";menuButton.className="custom-testset-menu-trigger";menuButton.textContent="☰";menuButton.setAttribute("aria-label","To‘plam sozlamalari");menuButton.addEventListener("click",event=>{event.stopPropagation();openCustomTestsetMenu(null,title?title.textContent:(n+"-Test to‘plami"),menuButton,"builtin",n)});row.appendChild(menuButton)}
  });
+ const rows=[...list.querySelectorAll(":scope > .builtin-testset-row")];if(savedOrder.length){const rank=n=>{const i=savedOrder.indexOf(n);return i<0?999999:i};rows.sort((a,b)=>rank(Number(a.dataset.builtinTestRow))-rank(Number(b.dataset.builtinTestRow)));rows.forEach(row=>list.appendChild(row))}
 }
 function ensureCustomTestsetMenu(){
  let menu=document.getElementById("customTestsetMenu");if(menu)return menu;
- menu=document.createElement("div");menu.id="customTestsetMenu";menu.className="custom-testset-menu hidden";menu.innerHTML='<button type="button" class="custom-testset-move" onclick="moveActiveCustomTestCollection(-1)">↑ Yuqoriga</button><button type="button" class="custom-testset-move" onclick="moveActiveCustomTestCollection(1)">↓ Pastga</button><button type="button" onclick="editCustomTestCollection()">Tahrirlash</button><button type="button" class="delete-action" onclick="deleteActiveCustomTestCollection()">O‘chirish</button>';document.body.appendChild(menu);return menu;
+ menu=document.createElement("div");menu.id="customTestsetMenu";menu.className="custom-testset-menu hidden";menu.innerHTML='<button type="button" class="custom-testset-move" onclick="moveActiveCustomTestCollection(-1)">↑ Yuqoriga</button><button type="button" class="custom-testset-move" onclick="moveActiveCustomTestCollection(1)">↓ Pastga</button><button type="button" onclick="editCustomTestCollection()">Tahrirlash</button><button type="button" class="delete-action" onclick="deleteActiveCustomTestCollection()">O‘chirish</button>';document.body.appendChild(menu);
+ if(!menu.dataset.dismissBound){menu.dataset.dismissBound="1";document.addEventListener("pointerdown",event=>{const current=document.getElementById("customTestsetMenu");if(!current||current.classList.contains("hidden"))return;if(current.contains(event.target)||event.target.closest(".custom-testset-menu-trigger"))return;closeCustomTestsetMenu()});document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCustomTestsetMenu()});window.addEventListener("scroll",closeCustomTestsetMenu,true)}
+ return menu;
 }
 function openCustomTestsetMenu(id,title,trigger,kind="custom",n=null){
  if(!isAdminUser())return;
- activeCustomTestset={id,title,kind,n};const menu=ensureCustomTestsetMenu(),rect=trigger.getBoundingClientRect();menu.classList.remove("hidden");
- const width=menu.offsetWidth||150,left=Math.max(10,Math.min(window.innerWidth-width-10,rect.right-width));
- const top=Math.min(window.innerHeight-(menu.offsetHeight||100)-12,rect.bottom+5);
- menu.style.left=left+"px";menu.style.top=Math.max(10,top)+"px";
+ activeCustomTestset={id,title,kind,n};const menu=ensureCustomTestsetMenu();menu.classList.remove("hidden");const rect=trigger.getBoundingClientRect(),width=menu.offsetWidth||160,height=menu.offsetHeight||170,left=Math.max(10,Math.min(window.innerWidth-width-10,rect.right-width));const top=rect.bottom+height+8<=window.innerHeight?rect.bottom+5:Math.max(10,rect.top-height-5);menu.style.left=left+"px";menu.style.top=top+"px";
+ const rows=kind==="builtin"?[...document.querySelectorAll("#testsetList > .builtin-testset-row")]:[...document.querySelectorAll("#testsetList > .custom-testset-row:not(.builtin-testset-row)")];const index=kind==="builtin"?rows.findIndex(row=>Number(row.dataset.builtinTestRow)===n):rows.findIndex(row=>row.querySelector(".custom-testset-menu-trigger")===trigger);const moveButtons=menu.querySelectorAll(".custom-testset-move");moveButtons[0].disabled=index<=0;moveButtons[1].disabled=index<0||index>=rows.length-1;
 }
-function closeCustomTestsetMenu(){const menu=document.getElementById("customTestsetMenu");if(menu)menu.classList.add("hidden")}
+function closeCustomTestsetMenu(){const menu=document.getElementById("customTestsetMenu");if(menu)menu.classList.add("hidden");activeCustomTestset={id:null,title:"",kind:"custom",n:null}}
 async function moveActiveCustomTestCollection(direction){
- const item=activeCustomTestset;if(!isAdminUser()||item.kind==="builtin"||!item.id)return;
+ const item={...activeCustomTestset};if(!isAdminUser())return;
  const menu=document.getElementById("customTestsetMenu"),buttons=menu?[...menu.querySelectorAll("button")]:[];
+ if(item.kind==="builtin"){const rows=[...document.querySelectorAll("#testsetList > .builtin-testset-row")],index=rows.findIndex(row=>Number(row.dataset.builtinTestRow)===item.n),next=index+direction;if(index<0||next<0||next>=rows.length)return;const order=rows.map(row=>Number(row.dataset.builtinTestRow));[order[index],order[next]]=[order[next],order[index]];localStorage.setItem("adminBuiltinTestOrder",JSON.stringify(order));const moving=rows[index],target=rows[next];if(direction<0)target.parentNode.insertBefore(moving,target);else target.parentNode.insertBefore(moving,target.nextSibling);closeCustomTestsetMenu();return}
+ if(!item.id)return;
  buttons.forEach(b=>b.disabled=true);
  const {data,error}=await supabaseClient.from("test_collections").select("id,sort_order").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
  if(error){console.error("To‘plam tartibi:",error);buttons.forEach(b=>b.disabled=false);return}
@@ -1979,7 +1982,7 @@ async function confirmProfileSignOut(){
 }
 async function profileSignOut(){
   if(supabaseClient)await supabaseClient.auth.signOut();
-  currentAuthUser=null;currentProfile=null;syncPremiumSettingEntry();
+  closeCustomTestsetMenu();currentAuthUser=null;currentProfile=null;syncPremiumSettingEntry();
   document.getElementById("profileView").classList.add("hidden");
   document.getElementById("profileAuthBox").classList.remove("hidden");
   const settingsUsername=document.getElementById("profileSettingUsername");if(settingsUsername)settingsUsername.textContent="Kirish";
