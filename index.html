@@ -1499,9 +1499,10 @@ async function refreshPremiumAccess(){
 let currentUserHasPremium=false;
 async function loadCustomTestCollections(){
  if(!supabaseClient)return;
- const list=document.getElementById("testsetList");
- const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date,is_premium,sort_order").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
- if(error){console.error("Test to‘plamlari:",error);return}
+ const list=document.getElementById("testsetList");if(!list)return;
+ const empty=document.getElementById("testsetEmptyMessage");
+ const {data,error}=await supabaseClient.from("test_collections").select("id,title,test_date,is_premium,sort_order,created_at").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+ if(error){console.error("Test to‘plamlari:",error);if(empty){empty.textContent="To‘plamlarni yuklashda xatolik: "+(error.message||error.code||"noma’lum xatolik");empty.classList.remove("hidden")}return}
  list.querySelectorAll(".custom-testset-row").forEach(el=>el.remove());
  (data||[]).forEach(set=>{
   const row=document.createElement("div");row.className="custom-testset-row";
@@ -1518,7 +1519,7 @@ async function loadCustomTestCollections(){
   if(isAdminUser()){const menuButton=document.createElement("button");menuButton.type="button";menuButton.className="custom-testset-menu-trigger";menuButton.textContent="☰";menuButton.setAttribute("aria-label","To‘plam sozlamalari");menuButton.title="Sozlamalar";menuButton.addEventListener("click",event=>{event.stopPropagation();openCustomTestsetMenu(set.id,set.title,menuButton)});row.appendChild(menuButton)}
   list.appendChild(row);
  });
- const empty=document.getElementById("testsetEmptyMessage");if(empty)empty.classList.toggle("hidden",(data||[]).length>0);
+ if(empty){empty.textContent="Hozircha test to‘plamlari yo‘q";empty.classList.toggle("hidden",(data||[]).length>0)}
 
 }
 let activeCustomTestset={id:null,title:""};
