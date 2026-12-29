@@ -666,9 +666,12 @@ body[data-theme="dark"] .support-bubble.mine{background:#174d55;color:#e8ffff}
 button[aria-label="Orqaga"]{box-sizing:border-box;display:grid;place-items:center;text-align:center;line-height:1!important;padding:0!important}
 button[aria-label="Orqaga"] svg{display:block;margin:auto}
 
-/* Use the profile row's exact chevron shape and sizing everywhere */
-.settings-window .profile-setting-chevron{display:block!important;width:22px!important;height:22px!important;min-width:22px!important;flex:0 0 22px!important;margin-left:auto!important;color:var(--blue)!important;opacity:1!important;font-size:initial!important;line-height:normal!important}
-.settings-window .profile-setting-chevron path{stroke-width:2.2}
+/* Settings: identical typography and chevrons for Profile, Premium and Help */
+.settings-window .profile-setting-row .profile-setting-name,
+.settings-window #premiumSettingEntry .setting-info strong,
+.settings-window .support-entry .setting-info strong{font-size:17px!important;font-weight:700!important;line-height:1.25!important;color:var(--ink)!important}
+.settings-window .profile-setting-chevron{display:block!important;width:22px!important;height:22px!important;min-width:22px!important;max-width:22px!important;flex:0 0 22px!important;margin-left:auto!important;color:var(--muted)!important;opacity:1!important;font-size:initial!important;line-height:normal!important;stroke-width:2!important}
+.settings-window .profile-setting-chevron path{stroke-width:2!important}
 .settings-window #darkModeSwitch{box-sizing:border-box!important;width:58px!important;min-width:58px!important;max-width:58px!important;height:32px!important;flex:0 0 58px!important;padding:3px!important;overflow:hidden}
 .settings-window #darkModeSwitch .switch-knob{width:26px;height:26px;flex:0 0 26px}
 .settings-window #darkModeSwitch[aria-checked="true"] .switch-knob{transform:translateX(26px)}
@@ -2207,7 +2210,7 @@ async function loadOwnProfile(){
   document.getElementById("profileAuthBox").classList.add("hidden");
   document.getElementById("profileView").classList.remove("hidden");
   document.getElementById("profileUsername").textContent="@"+data.username;
-  const settingsUsername=document.getElementById("profileSettingUsername");if(settingsUsername)settingsUsername.textContent="@"+data.username;
+  const settingsUsername=document.getElementById("profileSettingUsername");if(settingsUsername)settingsUsername.textContent="Profil";
   const popupUsername=document.getElementById("profilePopupUsername");if(popupUsername)popupUsername.textContent="@"+data.username;
   document.getElementById("profileDisplayName").textContent=data.display_name||"";
   renderProfileAvatar(data.avatar_url,(data.display_name||data.username).charAt(0).toUpperCase());
