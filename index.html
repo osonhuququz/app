@@ -65,13 +65,14 @@
 .custom-testset-menu .custom-testset-move{font-weight:750;color:var(--ink)}
 .custom-testset-menu button:disabled{opacity:.35;cursor:default}
 
-.premium-setting-entry{width:100%;min-height:54px;height:54px;margin-top:12px;padding:7px 14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px}
+.premium-setting-entry{width:100%;min-height:48px;height:48px;margin-top:10px;padding:5px 12px;text-align:center;cursor:default;display:flex;align-items:center;justify-content:center;gap:9px}
 .premium-setting-entry .setting-info{display:flex;align-items:center;min-height:0}
-.premium-setting-entry .setting-info strong{font-size:14px;line-height:1.2}
-.premium-setting-mark{width:34px;height:34px;flex-basis:34px;border-radius:50%;padding:6px}
+.premium-setting-entry .setting-info strong{font-size:13px;line-height:1.2;text-align:center}
+.premium-setting-mark{width:28px;height:28px;flex-basis:28px;border-radius:50%;padding:5px}
 .premium-setting-mark svg{width:100%;height:100%;display:block}
 .premium-setting-entry.premium-guest-locked{opacity:.42;filter:grayscale(.55);cursor:not-allowed;pointer-events:none}
 .premium-setting-entry.premium-guest-locked .profile-setting-chevron{opacity:.45}
+.premium-setting-entry .profile-setting-chevron{display:none}
 
 .premium-setting-mark,.premium-offer-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #c79a35;border-radius:12px;background:linear-gradient(135deg,#fffaf0,#f4d98f);color:#805b0d;font-weight:950}
 .premium-offer-backdrop{position:fixed;inset:0;z-index:2300;display:flex;align-items:center;justify-content:center;padding:18px;background:#07142699;backdrop-filter:blur(3px)}
@@ -549,6 +550,7 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 .admin-step-head{align-items:center;padding:0 2px}
 .admin-back{display:flex;align-items:center;justify-content:center;line-height:1;padding:0 0 4px;transform:none;align-self:center}
 .admin-testset-message{margin:0;font-size:12px;color:var(--muted)}
+.admin-delete-all{width:100%;margin:8px 0 14px;border-color:#b94a4a;color:#b94a4a;background:transparent;font-weight:800}
 @media(max-width:420px){.testset-list-head strong{font-size:15px}.admin-question-card{padding:10px}.admin-question-card textarea{min-height:88px}}
 .profile-auth-popup-card{position:relative;width:min(100%,390px);padding:48px 17px 14px;overflow:visible}.profile-auth-popup-card .profile-popup-close-row{position:absolute;top:10px;right:10px;z-index:5;margin:0}.profile-auth-popup-card .profile-popup-close{position:relative;z-index:6;pointer-events:auto}.profile-auth-popup-card .profile-panel{width:100%;max-width:none;margin:0;padding:0;border:0;background:transparent;box-shadow:none}.profile-auth-popup-card .profile-title{display:none}
 
@@ -558,10 +560,10 @@ body[data-theme="dark"] #bottomNav{box-shadow:0 -7px 24px #0003}
 <body>
 <div id="termsPage" class="terms-page hidden" role="region" aria-label="Huquqiy atamalar"><div class="terms-head"><div><h2>Huquqiy atamalar</h2><div class="terms-count" id="termsCount"></div></div><button type="button" class="terms-close" onclick="closeTerms()">Chiqish</button></div><div class="terms-tools"><input id="termsSearch" type="search" placeholder="Atama yoki ma’nosini qidiring" aria-label="Atama qidirish" oninput="renderTerms()"><select id="termsBranch" aria-label="Huquq sohasi" onchange="renderTerms()"><option value="">Barcha sohalar</option></select></div><div class="terms-scroll" id="termsScroll"><div id="termsBody"></div></div></div>
 <div class="topbar"><div class="topbar-inner"><button class="brand" type="button" onclick="goHome()" aria-label="Bosh sahifa">OSON <span>HUQUQ</span><span class="version">V0.1</span></button><button id="themeToggle" class="theme-toggle" type="button" onclick="openSettings()" aria-label="Menyu" title="Menyu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg></button></div></div>
-<div id="settingsBackdrop" class="settings-backdrop hidden" onclick="backdropClose(event)" role="presentation"><section class="settings-window" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle"><svg viewBox="0 0 24 24" width="23" height="23" style="vertical-align:-4px;margin-right:9px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path><circle cx="8" cy="7" r="2" fill="var(--panel)"></circle><circle cx="15" cy="12" r="2" fill="var(--panel)"></circle></svg>Sozlamalar</h2><button class="settings-close" type="button" onclick="closeSettings()" aria-label="Yopish">×</button></div><button class="setting-row profile-setting-row" id="profileSettingEntry" type="button" onclick="openProfileEntry()"><span class="profile-setting-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.2-5.7 7.5-5.7s6.8 1.9 7.5 5.7"/></svg></span><span class="profile-setting-name" id="profileSettingUsername">Kirish</span><svg class="profile-setting-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="setting-row" style="margin-top:12px"><div class="setting-info"><strong>Tun rejimi</strong><span>Yoqilsa sayt qorong‘i ko‘rinishga o‘tadi</span></div><button id="darkModeSwitch" class="switch" type="button" role="switch" aria-checked="false" onclick="toggleTheme()" aria-label="Tun rejimi"><span class="switch-knob"></span></button></div><button id="premiumSettingEntry" class="setting-row premium-setting-entry" type="button" onclick="openPremiumOffer()" aria-label="Premium"><span class="premium-setting-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#e5ad32" stroke="#b77c12" stroke-width="1.1" stroke-linejoin="round"><path d="m12 2.7 2.75 5.58 6.16.9-4.45 4.34 1.05 6.14L12 16.76l-5.51 2.9 1.05-6.14L3.1 9.18l6.15-.9L12 2.7Z"/></svg></span><span class="setting-info"><strong>Premium</strong></span><span class="profile-setting-chevron" aria-hidden="true">›</span></button></section></div>
+<div id="settingsBackdrop" class="settings-backdrop hidden" onclick="backdropClose(event)" role="presentation"><section class="settings-window" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle"><svg viewBox="0 0 24 24" width="23" height="23" style="vertical-align:-4px;margin-right:9px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path><circle cx="8" cy="7" r="2" fill="var(--panel)"></circle><circle cx="15" cy="12" r="2" fill="var(--panel)"></circle></svg>Sozlamalar</h2><button class="settings-close" type="button" onclick="closeSettings()" aria-label="Yopish">×</button></div><button class="setting-row profile-setting-row" id="profileSettingEntry" type="button" onclick="openProfileEntry()"><span class="profile-setting-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.2-5.7 7.5-5.7s6.8 1.9 7.5 5.7"/></svg></span><span class="profile-setting-name" id="profileSettingUsername">Kirish</span><svg class="profile-setting-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="setting-row" style="margin-top:12px"><div class="setting-info"><strong>Tun rejimi</strong><span>Yoqilsa sayt qorong‘i ko‘rinishga o‘tadi</span></div><button id="darkModeSwitch" class="switch" type="button" role="switch" aria-checked="false" onclick="toggleTheme()" aria-label="Tun rejimi"><span class="switch-knob"></span></button></div><button id="premiumSettingEntry" class="setting-row premium-setting-entry" type="button" aria-label="Premium"><span class="premium-setting-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#e5ad32" stroke="#b77c12" stroke-width="1.1" stroke-linejoin="round"><path d="m12 2.7 2.75 5.58 6.16.9-4.45 4.34 1.05 6.14L12 16.76l-5.51 2.9 1.05-6.14L3.1 9.18l6.15-.9L12 2.7Z"/></svg></span><span class="setting-info"><strong>Premium</strong></span><span class="profile-setting-chevron" aria-hidden="true">›</span></button></section></div>
 <div id="premiumOfferModal" class="premium-offer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="premiumOfferTitle" onclick="if(event.target===this)closePremiumOffer()"><section class="premium-offer-card"><button class="premium-offer-close" type="button" onclick="closePremiumOffer()" aria-label="Yopish">×</button><div class="premium-offer-mark">P</div><h2 id="premiumOfferTitle">Premium imkoniyatlari</h2><p>Premium test to‘plamlarini ishlash uchun faol Premium obunasi kerak.</p><p class="premium-offer-note">Premium obunasini faollashtirish bo‘yicha ma’lumot olish uchun administrator bilan bog‘laning.</p><button class="admin-testset-primary" type="button" onclick="closePremiumOffer()">Tushunarli</button></section></div><div id="testsetsBackdrop" class="settings-backdrop hidden" onclick="testsetsBackdropClose(event)" role="presentation"><section class="settings-window testsets-window" role="dialog" aria-modal="true" aria-label="Test to‘plamlari">
 <div id="testsetListView"><div class="testset-list-head"><strong>Test to‘plamlari</strong></div><div id="testsetOldGroup" class="testset-group"><div id="testsetList" class="testset-list"><p id="testsetEmptyMessage" class="testset-empty">Hozircha test to‘plamlari yo‘q</p></div><button id="adminCreateTestsetBtn" class="admin-create-testset admin-create-testset-bottom hidden" type="button" onclick="openAdminTestsetMeta()">Yaratish</button></div></div>
-<div id="adminTestsetMetaStep" class="admin-testset-step hidden"><div class="admin-step-head"><button type="button" class="admin-back" onclick="showTestsetList()" aria-label="Orqaga">←</button><strong>Yangi to‘plam</strong></div><label class="admin-testset-field"><span>Bo‘lim nomi</span><input id="adminTestsetTitle" type="text" maxlength="25" oninput="if(this.value.length>25)this.value=this.value.slice(0,25)"></label><label class="admin-testset-field"><span>Test sanasi</span><button id="adminTestsetDateButton" class="admin-date-trigger" type="button" onclick="toggleAdminDateWheel()"></button><input id="adminTestsetDate" type="hidden"></label><label class="admin-premium-toggle"><span class="admin-premium-label">Premium to‘plam</span><input id="adminTestsetPremium" type="checkbox" role="switch" aria-label="Premium to‘plam"><span class="admin-premium-switch" aria-hidden="true"><span></span></span></label><div id="adminDateWheel" class="admin-date-wheel hidden"><div class="admin-date-wheel-head"><strong>Sanani tanlang</strong><button type="button" onclick="toggleAdminDateWheel(false)" aria-label="Yopish">×</button></div><div class="admin-date-wheel-columns"><div id="adminDateDay" class="admin-date-wheel-column" aria-label="Kun"></div><div id="adminDateMonth" class="admin-date-wheel-column" aria-label="Oy"></div><div id="adminDateYear" class="admin-date-wheel-column" aria-label="Yil"></div></div><button class="admin-testset-primary" type="button" onclick="applyAdminDateWheel()">Tanlash</button></div><button class="admin-testset-primary" type="button" onclick="continueAdminTestset()">Davom etish</button></div>
+<div id="adminTestsetMetaStep" class="admin-testset-step hidden"><div class="admin-step-head"><button type="button" class="admin-back" onclick="showTestsetList()" aria-label="Orqaga">←</button><strong>Yangi to‘plam</strong></div><label class="admin-testset-field"><span>Bo‘lim nomi</span><input id="adminTestsetTitle" type="text" maxlength="25" oninput="if(this.value.length>25)this.value=this.value.slice(0,25);scheduleAdminDraftSave()"></label><label class="admin-testset-field"><span>Test sanasi</span><button id="adminTestsetDateButton" class="admin-date-trigger" type="button" onclick="toggleAdminDateWheel()"></button><input id="adminTestsetDate" type="hidden"></label><label class="admin-premium-toggle"><span class="admin-premium-label">Premium to‘plam</span><input id="adminTestsetPremium" type="checkbox" role="switch" aria-label="Premium to‘plam" onchange="scheduleAdminDraftSave()"><span class="admin-premium-switch" aria-hidden="true"><span></span></span></label><button class="admin-testset-secondary admin-delete-all" type="button" onclick="deleteAllAdminTestCollections()">Barchasini o‘chirish</button><div id="adminDateWheel" class="admin-date-wheel hidden"><div class="admin-date-wheel-head"><strong>Sanani tanlang</strong></div><div class="admin-date-wheel-columns"><div id="adminDateDay" class="admin-date-wheel-column" aria-label="Kun"></div><div id="adminDateMonth" class="admin-date-wheel-column" aria-label="Oy"></div><div id="adminDateYear" class="admin-date-wheel-column" aria-label="Yil"></div></div><button class="admin-testset-primary" type="button" onclick="applyAdminDateWheel()">Tanlash</button></div><button class="admin-testset-primary" type="button" onclick="continueAdminTestset()">Davom etish</button></div>
 <div id="adminTestsetQuestionsStep" class="admin-testset-step hidden"><div class="admin-step-head"><button type="button" class="admin-back" onclick="backToAdminTestsetMeta()" aria-label="Orqaga">←</button><strong id="adminQuestionStepTitle">Testlarni qo‘shish</strong></div><div class="admin-question-count" id="adminQuestionCount">0 / 30 ta test to‘ldirildi</div><div class="admin-question-workspace"><div class="admin-question-editors" id="adminQuestionEditors"></div></div><div class="admin-question-footer"><button id="adminPreviousQuestion" class="admin-testset-secondary admin-question-arrow" type="button" onclick="showAdminQuestion(adminQuestionIndex-1)" aria-label="Oldingi savol">‹</button><span id="adminQuestionPosition" class="admin-question-position">1 / 30</span><button id="adminNextQuestion" class="admin-testset-secondary admin-question-arrow" type="button" onclick="showAdminQuestion(adminQuestionIndex+1)" aria-label="Keyingi savol">›</button></div><button class="admin-testset-primary" type="button" onclick="saveAdminTestset()">To‘plamni saqlash</button><p id="adminTestsetMessage" class="admin-testset-message" aria-live="polite"></p></div>
 </section></div>
 
@@ -1569,7 +1571,7 @@ async function editCustomTestCollection(){
  if(error||!data){alert("To‘plam ma’lumotlari yuklanmadi.");return}
  const {data:questions,error:questionsError}=await supabaseClient.rpc("get_test_collection_questions",{p_collection_id:item.id});
  if(questionsError){alert(questionsError.message||"Test savollari yuklanmadi.");return}data.questions=questions;
- openAdminTestsetMeta();document.getElementById("adminTestsetTitle").value=data.title;document.getElementById("adminTestsetDate").value=data.test_date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(data.test_date);document.getElementById("adminTestsetPremium").checked=!!data.is_premium;
+ await openAdminTestsetMeta(false);document.getElementById("adminTestsetTitle").value=data.title;document.getElementById("adminTestsetDate").value=data.test_date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(data.test_date);document.getElementById("adminTestsetPremium").checked=!!data.is_premium;
  adminTestsetDraft={id:data.id,title:data.title,date:data.test_date,sort_order:data.sort_order,editing:true};
  document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.remove("hidden");document.getElementById("adminQuestionStepTitle").textContent=data.title;
  const root=document.getElementById("adminQuestionEditors");root.replaceChildren();
@@ -1598,13 +1600,58 @@ function buildAdminWheelColumn(id,values,selected){
 function refreshAdminWheelDays(){const max=new Date(adminDateWheelParts.year,adminDateWheelParts.month,0).getDate();if(adminDateWheelParts.day>max)adminDateWheelParts.day=max;const col=document.getElementById("adminDateDay");const old=col.scrollTop;buildAdminWheelColumn("adminDateDay",Array.from({length:max},(_,i)=>i+1),adminDateWheelParts.day)}
 function setupAdminDateWheel(value){const [y,m,d]=value.split("-").map(Number);adminDateWheelParts={day:d,month:m,year:y};buildAdminWheelColumn("adminDateMonth",adminMonthNames.map((_,i)=>i+1),m);buildAdminWheelColumn("adminDateYear",Array.from({length:21},(_,i)=>new Date().getFullYear()-10+i),y);refreshAdminWheelDays()}
 function toggleAdminDateWheel(force){const box=document.getElementById("adminDateWheel");const open=typeof force==="boolean"?force:box.classList.contains("hidden");box.classList.toggle("hidden",!open);if(open)setupAdminDateWheel(document.getElementById("adminTestsetDate").value)}
-function applyAdminDateWheel(){const p=adminDateWheelParts;const date=p.year+"-"+String(p.month).padStart(2,"0")+"-"+String(p.day).padStart(2,"0");document.getElementById("adminTestsetDate").value=date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(date);toggleAdminDateWheel(false)}
-function openAdminTestsetMeta(){
+function applyAdminDateWheel(){const p=adminDateWheelParts;const date=p.year+"-"+String(p.month).padStart(2,"0")+"-"+String(p.day).padStart(2,"0");document.getElementById("adminTestsetDate").value=date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(date);toggleAdminDateWheel(false);scheduleAdminDraftSave()}
+async function openAdminTestsetMeta(restoreDraft=true){
  if(!isAdminUser())return;
  document.getElementById("testsetListView").classList.add("hidden");document.getElementById("adminTestsetMetaStep").classList.remove("hidden");document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");
  document.getElementById("adminTestsetTitle").value="";document.getElementById("adminTestsetPremium").checked=false;adminTestsetDraft=null;
  const today=new Date(),date=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
  document.getElementById("adminTestsetDate").value=date;document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(date);toggleAdminDateWheel(false);
+ if(restoreDraft&&supabaseClient&&currentAuthUser){
+  const {data,error}=await supabaseClient.from("admin_testset_drafts").select("draft").eq("user_id",currentAuthUser.id).maybeSingle();
+  if(error)console.error("Qoralama yuklanmadi:",error);
+  else if(data&&data.draft&&data.draft.title){
+   adminTestsetDraft=data.draft;
+   document.getElementById("adminTestsetTitle").value=data.draft.title||"";
+   document.getElementById("adminTestsetDate").value=data.draft.date||date;
+   document.getElementById("adminTestsetDateButton").textContent=formatAdminDate(data.draft.date||date);
+   document.getElementById("adminTestsetPremium").checked=!!data.draft.is_premium;
+  }
+ }
+}
+let adminDraftSaveTimer=null;
+function collectAdminTestsetDraft(){
+ const cards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")];
+ return {...(adminTestsetDraft||{}),title:document.getElementById("adminTestsetTitle").value.trim(),date:document.getElementById("adminTestsetDate").value,is_premium:document.getElementById("adminTestsetPremium").checked,questions:cards.length?cards.map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:Number(card.querySelector(".admin-correct-answer").value)})):(adminTestsetDraft?.questions||[])};
+}
+async function persistAdminTestsetDraft(){
+ if(!isAdminUser()||!currentAuthUser||!supabaseClient)return;
+ const draft=collectAdminTestsetDraft();
+ if(!draft.title&&!draft.questions.some(q=>q.q||q.a.some(Boolean)))return;
+ adminTestsetDraft=draft;
+ const {error}=await supabaseClient.from("admin_testset_drafts").upsert({user_id:currentAuthUser.id,draft,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ if(error)console.error("Qoralama saqlanmadi:",error);
+}
+function scheduleAdminDraftSave(){
+ if(adminDraftSaveTimer)clearTimeout(adminDraftSaveTimer);
+ adminDraftSaveTimer=setTimeout(()=>{persistAdminTestsetDraft()},350);
+}
+async function clearAdminTestsetDraft(){
+ if(!currentAuthUser||!supabaseClient)return;
+ const {error}=await supabaseClient.from("admin_testset_drafts").delete().eq("user_id",currentAuthUser.id);
+ if(error)console.error("Qoralama tozalanmadi:",error);
+}
+async function deleteAllAdminTestCollections(){
+ if(!isAdminUser()||!supabaseClient)return;
+ if(!confirm("Barcha saqlangan test to‘plamlari va joriy qoralamani butunlay o‘chirishni tasdiqlaysizmi?"))return;
+ const button=document.querySelector(".admin-delete-all");if(button){button.disabled=true;button.textContent="O‘chirilmoqda..."}
+ const {error}=await supabaseClient.from("test_collections").delete().not("id","is",null);
+ if(error){console.error("Barcha to‘plamlarni o‘chirish:",error);alert("Saqlangan to‘plamlarni o‘chirib bo‘lmadi.");if(button){button.disabled=false;button.textContent="Barchasini o‘chirish"}return}
+ await clearAdminTestsetDraft();adminTestsetDraft=null;
+ document.getElementById("adminTestsetTitle").value="";document.getElementById("adminTestsetPremium").checked=false;
+ const root=document.getElementById("adminQuestionEditors");if(root)root.replaceChildren();
+ await loadCustomTestCollections();showTestsetList();
+ if(button){button.disabled=false;button.textContent="Barchasini o‘chirish"}
 }
 let adminTestsetDraft=null,adminQuestionIndex=0;
 function continueAdminTestset(){
@@ -1612,9 +1659,11 @@ function continueAdminTestset(){
  const rawTitle=document.getElementById("adminTestsetTitle").value,title=rawTitle.trim(),date=document.getElementById("adminTestsetDate").value;
  if(!title||!date){document.getElementById("adminTestsetMessage").textContent="Bo‘lim nomi va test sanasini kiriting.";return}
  if(rawTitle.length>25){document.getElementById("adminTestsetMessage").textContent="To‘plam nomi 25 ta belgidan oshmasligi kerak (bo‘sh joylar ham hisoblanadi).";return}
- const existing=adminTestsetDraft&&adminTestsetDraft.id?adminTestsetDraft:null;
- const savedQuestions=existing?[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")].map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:Number(card.querySelector(".admin-correct-answer").value)})):null;
- adminTestsetDraft={...(existing||{}),title,date,is_premium:document.getElementById("adminTestsetPremium").checked};adminQuestionIndex=0;document.getElementById("adminQuestionStepTitle").textContent=title;
+ const existing=adminTestsetDraft||{};
+ const currentCards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")];
+ const savedQuestions=currentCards.length?currentCards.map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:Number(card.querySelector(".admin-correct-answer").value)})):(existing.questions||null);
+ adminTestsetDraft={...existing,title,date,is_premium:document.getElementById("adminTestsetPremium").checked,questions:savedQuestions||[]};
+ await persistAdminTestsetDraft();adminQuestionIndex=0;document.getElementById("adminQuestionStepTitle").textContent=title;
  document.getElementById("adminTestsetMetaStep").classList.add("hidden");document.getElementById("adminTestsetQuestionsStep").classList.remove("hidden");
  const root=document.getElementById("adminQuestionEditors");root.replaceChildren();
  for(let i=0;i<30;i++){createAdminQuestionCard(i,root);const q=savedQuestions&&savedQuestions[i];if(q){const card=root.lastElementChild;card.querySelector(".admin-question-text").value=q.q||"";card.querySelectorAll(".admin-option").forEach((input,j)=>input.value=q.a[j]||"");card.querySelector(".admin-correct-answer").value=String(q.c);card.querySelectorAll(".admin-correct-choice").forEach((btn,j)=>btn.classList.toggle("selected",j===q.c))}}
@@ -1623,15 +1672,15 @@ function continueAdminTestset(){
 function createAdminQuestionCard(index,root){
  const card=document.createElement("div");card.className="admin-question-card";card.dataset.index=index;
  const head=document.createElement("div");head.className="admin-question-card-head";const label=document.createElement("strong");label.textContent=(index+1)+". Test savoli";head.appendChild(label);
- const question=document.createElement("textarea");question.className="admin-question-text";question.placeholder="Savol matnini kiriting";question.addEventListener("input",updateAdminQuestionCount);card.append(head,question);
+ const question=document.createElement("textarea");question.className="admin-question-text";question.placeholder="Savol matnini kiriting";question.addEventListener("input",()=>{updateAdminQuestionCount();scheduleAdminDraftSave()});card.append(head,question);
  const options=document.createElement("div");options.className="admin-options-grid";
- ["A","B","C","D"].forEach(letter=>{const input=document.createElement("input");input.className="admin-option";input.placeholder=letter+" javob";input.setAttribute("aria-label",letter+" javob");input.addEventListener("input",updateAdminQuestionCount);options.appendChild(input)});card.appendChild(options);
- const wrap=document.createElement("div");wrap.className="admin-correct";const caption=document.createElement("strong");caption.textContent="To‘g‘ri javob";wrap.appendChild(caption);const select=document.createElement("select");select.className="admin-correct-answer";select.hidden=true;["A","B","C","D"].forEach((letter,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=letter;select.appendChild(option)});const choices=document.createElement("div");choices.className="admin-correct-choices";["A","B","C","D"].forEach((letter,i)=>{const choice=document.createElement("button");choice.type="button";choice.className="admin-correct-choice"+(i===0?" selected":"");choice.textContent=letter;choice.addEventListener("click",()=>{select.value=String(i);choices.querySelectorAll("button").forEach((b,j)=>b.classList.toggle("selected",i===j));updateAdminQuestionCount()});choices.appendChild(choice)});wrap.append(select,choices);card.appendChild(wrap);root.appendChild(card);
+ ["A","B","C","D"].forEach(letter=>{const input=document.createElement("input");input.className="admin-option";input.placeholder=letter+" javob";input.setAttribute("aria-label",letter+" javob");input.addEventListener("input",()=>{updateAdminQuestionCount();scheduleAdminDraftSave()});options.appendChild(input)});card.appendChild(options);
+ const wrap=document.createElement("div");wrap.className="admin-correct";const caption=document.createElement("strong");caption.textContent="To‘g‘ri javob";wrap.appendChild(caption);const select=document.createElement("select");select.className="admin-correct-answer";select.hidden=true;["A","B","C","D"].forEach((letter,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=letter;select.appendChild(option)});const choices=document.createElement("div");choices.className="admin-correct-choices";["A","B","C","D"].forEach((letter,i)=>{const choice=document.createElement("button");choice.type="button";choice.className="admin-correct-choice"+(i===0?" selected":"");choice.textContent=letter;choice.addEventListener("click",()=>{select.value=String(i);choices.querySelectorAll("button").forEach((b,j)=>b.classList.toggle("selected",i===j));updateAdminQuestionCount();scheduleAdminDraftSave()});choices.appendChild(choice)});wrap.append(select,choices);card.appendChild(wrap);root.appendChild(card);
 }
 function showAdminQuestion(index){if(index<0||index>=30)return;adminQuestionIndex=index;document.querySelectorAll("#adminQuestionEditors .admin-question-card").forEach((card,i)=>card.classList.toggle("active",i===index));document.getElementById("adminPreviousQuestion").disabled=index===0;document.getElementById("adminNextQuestion").disabled=index===29;document.getElementById("adminQuestionPosition").textContent=(index+1)+" / 30";document.getElementById("adminQuestionCount").textContent=countFilledAdminQuestions()+" / 30 ta test to‘ldirildi"}
 function countFilledAdminQuestions(){return [...document.querySelectorAll("#adminQuestionEditors .admin-question-card")].filter(card=>card.querySelector(".admin-question-text").value.trim()).length}
 function updateAdminQuestionCount(){const cards=[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")];let filled=0;cards.forEach(card=>{const q=card.querySelector(".admin-question-text").value.trim(),opts=[...card.querySelectorAll(".admin-option")].map(x=>x.value.trim());if(q&&opts.every(Boolean))filled++});document.getElementById("adminQuestionCount").textContent=filled+" / 30 ta test to‘ldirildi"}
-function backToAdminTestsetMeta(){document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");document.getElementById("adminTestsetMetaStep").classList.remove("hidden")}
+function backToAdminTestsetMeta(){adminTestsetDraft={...(adminTestsetDraft||{}),title:document.getElementById("adminTestsetTitle").value.trim(),date:document.getElementById("adminTestsetDate").value,is_premium:document.getElementById("adminTestsetPremium").checked,questions:[...document.querySelectorAll("#adminQuestionEditors .admin-question-card")].map(card=>({q:card.querySelector(".admin-question-text").value,a:[...card.querySelectorAll(".admin-option")].map(x=>x.value),c:Number(card.querySelector(".admin-correct-answer").value)}))};persistAdminTestsetDraft();document.getElementById("adminTestsetQuestionsStep").classList.add("hidden");document.getElementById("adminTestsetMetaStep").classList.remove("hidden")}
 async function saveAdminTestset(){
  if(!isAdminUser()||!adminTestsetDraft)return;
  const editedTitle=document.getElementById("adminTestsetTitle").value.trim(),editedDate=document.getElementById("adminTestsetDate").value;
@@ -1646,7 +1695,7 @@ async function saveAdminTestset(){
  const payload={title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,is_premium:!!adminTestsetDraft.is_premium,sort_order:sortOrder};const result=adminTestsetDraft.id?await supabaseClient.from("test_collections").update(payload).eq("id",adminTestsetDraft.id):await supabaseClient.from("test_collections").insert({...payload,created_by:currentAuthUser.id});const {error}=result;
  button.disabled=false;button.textContent="To‘plamni saqlash";
  if(error){console.error(error);document.getElementById("adminTestsetMessage").textContent="Saqlash amalga oshmadi. Qayta urinib ko‘ring.";return}
- adminTestsetDraft=null;showTestsetList();await loadCustomTestCollections();
+ adminTestsetDraft=null;await clearAdminTestsetDraft();showTestsetList();await loadCustomTestCollections();
 }
 async function chooseCustomTestset(id){
  const {data:meta,error}=await supabaseClient.from("test_collections").select("id,title,is_premium").eq("id",id).single();
@@ -1657,7 +1706,7 @@ async function chooseCustomTestset(id){
  customTestSetCache[id]={...meta,questions};closeTestsets();start("custom_"+id,1);
 }
 function closeTestsets(){document.getElementById("testsetsBackdrop").classList.add("hidden")}
-function openPremiumSettings(){closeTestsets();openSettings();openPremiumOffer()}
+function openPremiumSettings(){closeTestsets();openSettings()}
 function openPremiumOffer(){document.getElementById("premiumOfferModal").classList.remove("hidden")}
 function closePremiumOffer(){document.getElementById("premiumOfferModal").classList.add("hidden")}
 function openGuideSets(){document.getElementById("guideSetsBackdrop").classList.remove("hidden")}
