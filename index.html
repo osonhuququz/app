@@ -2055,7 +2055,7 @@ function appNavSnapshot(){
  const layers=APP_NAV_LAYERS.filter(appNavVisible);
  let testsetStep="list";
  if(appNavVisible("adminTestsetQuestionsStep"))testsetStep="questions";else if(appNavVisible("adminTestsetMetaStep"))testsetStep="meta";
- return {page,layers,testsetStep,supportList:appNavVisible("supportUserList")};
+ return {page,layers,testsetStep:layers.includes("testsetsBackdrop")?testsetStep:"list",supportList:layers.includes("supportBackdrop")&&appNavVisible("supportUserList"),supportAdmin:layers.includes("supportBackdrop")&&!!supportAdminMode};
 }
 function appNavKey(snapshot){return JSON.stringify(snapshot)}
 function appNavDepth(snapshot){return (snapshot.page==="result"?2:snapshot.page==="home"?0:1)+snapshot.layers.length+(snapshot.testsetStep!=="list"?1:0)+(snapshot.supportList?1:0)}
