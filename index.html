@@ -1814,13 +1814,14 @@ async function submitPremiumRequest(){
  if(!currentAuthUser||!currentProfile||!supabaseClient)return;
  if(!premiumReceiptFile){premiumPayMessage("Avval to‘lov chekini tanlang.",true);return}
  if(premiumReceiptFile.size>2097152){premiumPayMessage("Fayl hajmi 2 MB dan oshmasin.",true);return}
+ const premiumMessage=document.getElementById("premiumUserMessage").value;if(premiumMessage.length>100){premiumPayMessage("Qo‘shimcha xabar 100 ta belgidan oshmasin.",true);return}
  const button=document.getElementById("premiumSubmitBtn");button.disabled=true;button.textContent="Yuborilmoqda...";
  try{
   const ext=(premiumReceiptFile.name.split(".").pop()||"file").replace(/[^a-zA-Z0-9]/g,"").slice(0,10)||"file";
   const path=currentAuthUser.id+"/"+crypto.randomUUID()+"."+ext;
   const up=await supabaseClient.storage.from("premium-receipts").upload(path,premiumReceiptFile,{upsert:false});
   if(up.error)throw up.error;
-  const premiumMessage=document.getElementById("premiumUserMessage").value;if(premiumMessage.length>100){premiumPayMessage("Qo‘shimcha xabar 100 ta belgidan oshmasin.",true);button.disabled=false;button.textContent="Chekni yuborish";return}const {error}=await supabaseClient.from("premium_requests").insert({user_id:currentAuthUser.id,username:currentProfile.username,duration_months:selectedPremiumMonths,amount_uzs:premiumAmount(),receipt_path:path,user_message:premiumMessage.trim()});
+  const {error}=await supabaseClient.from("premium_requests").insert({user_id:currentAuthUser.id,username:currentProfile.username,duration_months:selectedPremiumMonths,amount_uzs:premiumAmount(),receipt_path:path,user_message:premiumMessage.trim()});
   if(error){await supabaseClient.storage.from("premium-receipts").remove([path]);throw error}
   premiumPayMessage("Chek yuborildi. Administrator tekshiruvini kuting.");button.textContent="Yuborildi";await refreshPremiumBell();setTimeout(()=>closePremiumOffer(),1100);
  }catch(error){console.error("Premium to‘lov:",error);premiumPayMessage(error.message||"Chek yuborilmadi. Qayta urinib ko‘ring.",true);button.disabled=false;button.textContent="Chekni yuborish"}
