@@ -1655,7 +1655,7 @@ async function deleteAllAdminTestCollections(){
  if(button){button.disabled=false;button.textContent="Barchasini o‘chirish"}
 }
 let adminTestsetDraft=null,adminQuestionIndex=0;
-function continueAdminTestset(){
+async function continueAdminTestset(){
  if(!isAdminUser())return;
  const rawTitle=document.getElementById("adminTestsetTitle").value,title=rawTitle.trim(),date=document.getElementById("adminTestsetDate").value;
  if(!title||!date){document.getElementById("adminTestsetMessage").textContent="Bo‘lim nomi va test sanasini kiriting.";return}
