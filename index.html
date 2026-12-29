@@ -65,17 +65,17 @@
 .custom-testset-menu .custom-testset-move{font-weight:750;color:var(--ink)}
 .custom-testset-menu button:disabled{opacity:.35;cursor:default}
 
-.premium-setting-entry{width:100%;min-height:56px;height:56px;margin-top:10px;padding:7px 14px;text-align:center;cursor:default;display:flex;align-items:center;justify-content:center;gap:11px}
+.premium-setting-entry{width:100%;min-height:56px;height:56px;margin-top:10px;padding:7px 18px;text-align:left;cursor:default;display:flex;align-items:center;justify-content:flex-start;gap:10px}
 .premium-setting-entry .setting-info{display:flex;align-items:center;min-height:0}
-.premium-setting-entry .setting-info strong{font-size:15px;line-height:1.2;text-align:center}
-.premium-setting-mark{width:28px;height:28px;flex-basis:28px;border-radius:50%;padding:5px}
+.premium-setting-entry .setting-info strong{font-size:15px;line-height:1.2;text-align:left}
+.premium-setting-mark{width:26px;height:26px;flex:0 0 26px;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
 .premium-setting-mark svg{width:100%;height:100%;display:block}
 .premium-setting-entry.premium-guest-locked{opacity:.42;filter:grayscale(.55);cursor:not-allowed;pointer-events:none}
 .premium-setting-entry.premium-guest-locked .profile-setting-chevron{opacity:.45}
 .premium-setting-entry .profile-setting-chevron{display:none}
 
 .premium-setting-mark,.premium-offer-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #c79a35;border-radius:12px;background:linear-gradient(135deg,#fffaf0,#f4d98f);color:#805b0d;font-weight:950}
-.premium-setting-entry .premium-setting-mark{width:40px;height:40px;flex:0 0 40px;border-radius:50%;padding:5px}
+.premium-setting-entry .premium-setting-mark{width:26px;height:26px;flex:0 0 26px;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
 .premium-offer-backdrop{position:fixed;inset:0;z-index:2300;display:flex;align-items:center;justify-content:center;padding:18px;background:#07142699;backdrop-filter:blur(3px)}
 .premium-offer-backdrop.hidden{display:none}
 .premium-offer-card{position:relative;width:min(100%,360px);padding:28px 22px 22px;border:1px solid #c79a35;border-radius:22px;background:var(--panel);color:var(--ink);box-shadow:0 24px 70px #07142645;text-align:center}
@@ -1694,9 +1694,9 @@ async function saveAdminTestset(){
  const button=document.querySelector("#adminTestsetQuestionsStep .admin-testset-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
  let sortOrder=adminTestsetDraft.sort_order;
  if(!adminTestsetDraft.id)sortOrder=2147483647;
- const payload={title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,is_premium:!!adminTestsetDraft.is_premium,sort_order:sortOrder};const result=adminTestsetDraft.id?await supabaseClient.from("test_collections").update(payload).eq("id",adminTestsetDraft.id):await supabaseClient.from("test_collections").insert({...payload,created_by:currentAuthUser.id});const {error}=result;
+ const payload={title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,is_premium:!!adminTestsetDraft.is_premium,sort_order:sortOrder};let result;try{result=adminTestsetDraft.id?await supabaseClient.from("test_collections").update(payload).eq("id",adminTestsetDraft.id).select("id").single():await supabaseClient.from("test_collections").insert({...payload,created_by:currentAuthUser.id}).select("id").single()}catch(saveError){console.error("To‘plamni saqlash:",saveError);button.disabled=false;button.textContent="To‘plamni saqlash";document.getElementById("adminTestsetMessage").textContent="Saqlash xatosi: "+(saveError.message||"noma’lum xatolik");return}const {error}=result;
  button.disabled=false;button.textContent="To‘plamni saqlash";
- if(error){console.error(error);document.getElementById("adminTestsetMessage").textContent="Saqlash amalga oshmadi. Qayta urinib ko‘ring.";return}
+ if(error){console.error("To‘plamni saqlash:",error);document.getElementById("adminTestsetMessage").textContent="Saqlash xatosi: "+(error.message||error.code||"noma’lum xatolik");return}
  adminTestsetDraft=null;await clearAdminTestsetDraft();showTestsetList();await loadCustomTestCollections();
 }
 async function chooseCustomTestset(id){
