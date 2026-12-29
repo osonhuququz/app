@@ -1693,7 +1693,7 @@ async function saveAdminTestset(){
  if(!questions.length){document.getElementById("adminTestsetMessage").textContent="Kamida bitta test kiriting.";return}
  const button=document.querySelector("#adminTestsetQuestionsStep .admin-testset-primary");button.disabled=true;button.textContent="Saqlanmoqda...";
  let sortOrder=adminTestsetDraft.sort_order;
- if(!adminTestsetDraft.id){const {data:lastOrder,error:orderError}=await supabaseClient.from("test_collections").select("sort_order").order("sort_order",{ascending:false}).limit(1).maybeSingle();if(orderError){button.disabled=false;button.textContent="To‘plamni saqlash";document.getElementById("adminTestsetMessage").textContent="Tartibni aniqlashda xatolik. Qayta urinib ko‘ring.";return}sortOrder=lastOrder?lastOrder.sort_order+1:0}
+ if(!adminTestsetDraft.id)sortOrder=2147483647;
  const payload={title:adminTestsetDraft.title,test_date:adminTestsetDraft.date,questions,is_premium:!!adminTestsetDraft.is_premium,sort_order:sortOrder};const result=adminTestsetDraft.id?await supabaseClient.from("test_collections").update(payload).eq("id",adminTestsetDraft.id):await supabaseClient.from("test_collections").insert({...payload,created_by:currentAuthUser.id});const {error}=result;
  button.disabled=false;button.textContent="To‘plamni saqlash";
  if(error){console.error(error);document.getElementById("adminTestsetMessage").textContent="Saqlash amalga oshmadi. Qayta urinib ko‘ring.";return}
