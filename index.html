@@ -842,7 +842,6 @@ async function chooseCustomTestset(id){
  }catch(loadError){console.error("Testlarni ochish:",loadError);await showSiteAlert("Yuklashda xatolik",loadError.message||"Testlar yuklanmadi.")}
 }
 function closeTestsets(){document.getElementById("testsetsBackdrop").classList.add("hidden")}
-function openPremiumSettings(){closeTestsets();openSettings()}
 
 let selectedPremiumMonths=1,premiumReceiptFile=null,premiumBellTimer=null;
 function premiumAmount(){return selectedPremiumMonths===3?29000:14900}
@@ -1190,16 +1189,6 @@ async function handleProfileAuth(event){
     await loadOwnProfile();syncPremiumSettingEntry();syncSupportAdminButton();
   }catch(error){pendingProfileWelcome="";profileMessage("profileAuthMessage",error.message||"Xatolik yuz berdi.","error")}
   finally{submit.disabled=false;submit.textContent=profileAuthMode==="login"?"Kirish":"Hisob yaratish"}
-}
-async function checkUsernameField(inputId,messageId){
-  if(!supabaseClient||(inputId==="profileAuthUsername"&&profileAuthMode==="login"))return;
-  const value=document.getElementById(inputId).value.trim();
-  if(!/^[A-Za-z0-9]{3,24}$/.test(value)){profileMessage(messageId,"Username 3–24 ta lotin harfi yoki raqamidan iborat bo‘lsin.","error");return}
-  const {data,error}=await supabaseClient.from("profiles").select("id").ilike("username",value).maybeSingle();
-  if(error){profileMessage(messageId,"Username hozir tekshirilmadi. Saqlashda qayta tekshiriladi.");return}
-  const isOwn=currentProfile&&data&&data.id===currentProfile.id;
-  if(data&&!isOwn)profileMessage(messageId,"Bu username band. Boshqasini tanlang.","error");
-  else profileMessage(messageId,"Bu username bo‘sh.","success");
 }
 async function loadOwnProfile(){
   if(!supabaseClient||!currentAuthUser)return;
