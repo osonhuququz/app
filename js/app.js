@@ -612,7 +612,10 @@ applyTheme(localStorage.getItem("oh_theme")||"light");
 (function clearRetiredTestCaches(){
  try{
   localStorage.removeItem("oh_custom_test_collections_v1");
-  for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&key.startsWith("oh_admin_testset_draft_"))localStorage.removeItem(key)}
+  if(localStorage.getItem("oh_cleanup_retired_drafts_v1")!=="1"){
+   for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&key.startsWith("oh_admin_testset_draft_"))localStorage.removeItem(key)}
+   localStorage.setItem("oh_cleanup_retired_drafts_v1","1");
+  }
  }catch(error){console.warn("Eski test keshi tozalanmadi:",error)}
  if("caches" in window)caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("oson-huquq-shell-")).map(key=>caches.delete(key)))).catch(error=>console.warn("Eski sayt keshi tozalanmadi:",error));
  if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(registrations=>{const appScope=new URL("./",location.href).pathname;return Promise.all(registrations.filter(registration=>new URL(registration.scope).pathname===appScope).map(registration=>registration.unregister()))}).catch(error=>console.warn("Eski service worker o‘chirilmadi:",error));
