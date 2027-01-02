@@ -355,8 +355,20 @@ function copyPremiumCard(number){if(navigator.clipboard?.writeText){navigator.cl
 function premiumPayMessage(message,error=false){const el=document.getElementById("premiumPayMessage");if(el){el.textContent=message;el.style.color=error?"var(--red)":"var(--muted)"}}
 function openPremiumOffer(){if(!currentAuthUser||!currentProfile)return;selectedPremiumMonths=1;selectPremiumPlan(1);premiumReceiptFile=null;document.getElementById("premiumReceiptFile").value="";document.getElementById("premiumReceiptImage").value="";document.getElementById("premiumReceiptName").textContent="Hozircha fayl yoki rasm tanlanmagan";document.getElementById("premiumUserMessage").value="";premiumPayMessage("");const submit=document.getElementById("premiumSubmitBtn");submit.disabled=false;submit.textContent="Chekni yuborish";document.getElementById("premiumOfferModal").classList.remove("hidden");void refreshPremiumProfile()}
 function closePremiumOffer(){document.getElementById("premiumOfferModal").classList.add("hidden")}
+async function detectPremiumReceiptFormat(file){
+ const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
+ const isPng=bytes.length>=8&&bytes[0]===0x89&&bytes[1]===0x50&&bytes[2]===0x4e&&bytes[3]===0x47&&bytes[4]===0x0d&&bytes[5]===0x0a&&bytes[6]===0x1a&&bytes[7]===0x0a;
+ const isJpeg=bytes.length>=3&&bytes[0]===0xff&&bytes[1]===0xd8&&bytes[2]===0xff;
+ const isWebp=bytes.length>=12&&String.fromCharCode(...bytes.slice(0,4))==="RIFF"&&String.fromCharCode(...bytes.slice(8,12))==="WEBP";
+ if(isPng)return {type:"image/png",extension:"png"};
+ if(isJpeg)return {type:"image/jpeg",extension:"jpg"};
+ if(isWebp)return {type:"image/webp",extension:"webp"};
+ throw new Error("Fayl haqiqiy JPEG, PNG yoki WebP rasm emas. Rasmni qayta tanlang.");
+}
 async function preparePremiumReceiptUpload(file){
- if(file.size<=900*1024)return file;
+ const format=await detectPremiumReceiptFormat(file);
+ const base=(file.name.replace(/\.[^.]+$/,"")||"premium-chek").replace(/[^a-zA-Z0-9_-]/g,"_").slice(0,60);
+ if(file.size<=900*1024)return new File([file],base+"."+format.extension,{type:format.type,lastModified:file.lastModified||Date.now()});
  premiumPayMessage("Rasm yuborishga tayyorlanmoqda...");
  let bitmap=null,image=null,objectUrl=null;
  try{
@@ -390,7 +402,6 @@ async function preparePremiumReceiptUpload(file){
    if(blob.size<=900*1024)break;
   }
   if(!best)throw new Error("Rasmni siqib bo‘lmadi. Boshqa rasm tanlab ko‘ring.");
-  const base=(file.name.replace(/\.[^.]+$/,"")||"premium-chek").replace(/[^a-zA-Z0-9_-]/g,"_").slice(0,60);
   const prepared=new File([best],base+".jpg",{type:"image/jpeg",lastModified:Date.now()});
   if(prepared.size>2*1024*1024)throw new Error("Rasmni 2 MB dan kichik hajmga tushirib bo‘lmadi. Kichikroq rasm tanlang.");
   return prepared;
@@ -769,4 +780,4 @@ async function profileSignOut(){
   showProfileWelcome("Yana qaytib keling!");
   window.setTimeout(()=>window.location.reload(),900);
 }
-window.addEventListener("load",()=>{initProfileApp();window.setInterval(()=>{if(currentAuthUser){void refreshPremiumBell();void refreshPremiumProfile();if(isAdminUser())void refreshSupportAdminCount();else void refreshSupportUserCount()}},30000)});
+window.addEventListener("load",()=>{initProfileApp();window.setInterval(()=>{if(document.visibilityState!=="visible"||!currentAuthUser)return;void refreshPremiumBell();void refreshPremiumProfile();if(isAdminUser())void refreshSupportAdminCount();else void refreshSupportUserCount()},30000)});
