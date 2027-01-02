@@ -805,6 +805,36 @@ function copyPremiumCard(number){if(navigator.clipboard?.writeText){navigator.cl
 function premiumPayMessage(message,error=false){const el=document.getElementById("premiumPayMessage");if(el){el.textContent=message;el.style.color=error?"var(--red)":"var(--muted)"}}
 function openPremiumOffer(){if(!currentAuthUser||!currentProfile)return;selectedPremiumMonths=1;selectPremiumPlan(1);premiumReceiptFile=null;document.getElementById("premiumReceiptFile").value="";document.getElementById("premiumReceiptImage").value="";document.getElementById("premiumReceiptName").textContent="Hozircha fayl yoki rasm tanlanmagan";document.getElementById("premiumUserMessage").value="";premiumPayMessage("");const submit=document.getElementById("premiumSubmitBtn");submit.disabled=false;submit.textContent="Chekni yuborish";document.getElementById("premiumOfferModal").classList.remove("hidden");void refreshPremiumProfile()}
 function closePremiumOffer(){document.getElementById("premiumOfferModal").classList.add("hidden")}
+async function preparePremiumReceiptUpload(file){
+ if(file.size<=900*1024)return file;
+ premiumPayMessage("Rasm yuborishga tayyorlanmoqda...");
+ let bitmap=null;
+ try{
+  if(!("createImageBitmap" in window))throw new Error("Bu brauzerda rasmni siqish qo‘llab-quvvatlanmaydi.");
+  bitmap=await createImageBitmap(file);
+  const maxSide=1600,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const context=canvas.getContext("2d");
+  if(!context)throw new Error("Rasmni qayta ishlash imkoni bo‘lmadi.");
+  context.fillStyle="#fff";context.fillRect(0,0,canvas.width,canvas.height);
+  context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  bitmap.close();bitmap=null;
+  let best=null;
+  for(const quality of [.9,.86,.82,.78]){
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
+   if(!blob)continue;
+   if(!best||blob.size<best.size)best=blob;
+   if(blob.size<=900*1024)break;
+  }
+  if(!best)throw new Error("Rasmni siqib bo‘lmadi. Boshqa rasm tanlab ko‘ring.");
+  const base=(file.name.replace(/\\.[^.]+$/,"")||"premium-chek").replace(/[^a-zA-Z0-9_-]/g,"_").slice(0,60);
+  const prepared=new File([best],base+".jpg",{type:"image/jpeg",lastModified:Date.now()});
+  if(prepared.size>2*1024*1024)throw new Error("Rasmni 2 MB dan kichik hajmga tushirib bo‘lmadi. Kichikroq rasm tanlang.");
+  return prepared;
+ }finally{if(bitmap)bitmap.close()}
+}
 async function submitPremiumRequest(){
  if(!currentAuthUser||!currentProfile||!supabaseClient)return;
  if(window.premiumRequestPending||currentUserHasPremium){premiumPayMessage("Arizangiz ko‘rib chiqilmoqda yoki Premium obunangiz faol.",true);return}
@@ -812,18 +842,20 @@ async function submitPremiumRequest(){
  if(premiumReceiptFile.size>2097152){premiumPayMessage("Fayl hajmi 2 MB dan oshmasin.",true);return}
  const premiumMessage=document.getElementById("premiumUserMessage").value;if(premiumMessage.length>100){premiumPayMessage("Qo‘shimcha xabar 100 ta belgidan oshmasin.",true);return}
  const button=document.getElementById("premiumSubmitBtn");button.disabled=true;button.textContent="Yuborilmoqda...";
+ let uploadedPath=null;
  try{
-  const ext=(premiumReceiptFile.name.split(".").pop()||"file").replace(/[^a-zA-Z0-9]/g,"").slice(0,10)||"file";
+  const uploadFile=await preparePremiumReceiptUpload(premiumReceiptFile);
+  const ext=(uploadFile.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"").slice(0,10)||"jpg";
   const path=currentAuthUser.id+"/"+crypto.randomUUID()+"."+ext;
   let up=null,uploadError=null;
   for(let attempt=1;attempt<=2;attempt++){
-   try{up=await supabaseClient.storage.from("premium-receipts").upload(path,premiumReceiptFile,{upsert:false});uploadError=up.error||null;if(!uploadError)break}
+   try{up=await supabaseClient.storage.from("premium-receipts").upload(path,uploadFile,{upsert:false,contentType:uploadFile.type||"image/jpeg",cacheControl:"3600"});uploadError=up.error||null;if(!uploadError){uploadedPath=path;break}}
    catch(err){uploadError=err}
-   if(attempt===1){premiumPayMessage("Fayl yuklanmadi, aloqa qayta tekshirilmoqda...");await new Promise(resolve=>setTimeout(resolve,900))}
+   if(attempt===1){premiumPayMessage("Yuborish amalga oshmadi, qayta urinilmoqda...");await new Promise(resolve=>setTimeout(resolve,900))}
   }
-  if(uploadError)throw new Error("Chek faylini omborga yuklab bo‘lmadi: "+(uploadError.message||"internet yoki server bilan aloqa uzildi. Internetni tekshirib qayta urinib ko‘ring."));
-  const {error}=await supabaseClient.from("premium_requests").insert({user_id:currentAuthUser.id,username:currentProfile.username,duration_months:selectedPremiumMonths,amount_uzs:premiumAmount(),receipt_path:path,user_message:premiumMessage.trim()});
-  if(error){await supabaseClient.storage.from("premium-receipts").remove([path]);throw new Error("Chek yuklandi, lekin ariza saqlanmadi: "+error.message)}
+  if(uploadError)throw new Error("Chek faylini omborga yuklab bo‘lmadi: "+(uploadError.message||uploadError.error||"Aloqa uzildi. Internetni tekshirib qayta urinib ko‘ring."));
+  const {error}=await supabaseClient.from("premium_requests").insert({user_id:currentAuthUser.id,username:currentProfile.username,duration_months:selectedPremiumMonths,amount_uzs:premiumAmount(),receipt_path:uploadedPath,user_message:premiumMessage.trim()});
+  if(error){await supabaseClient.storage.from("premium-receipts").remove([uploadedPath]);uploadedPath=null;throw new Error("Chek yuklandi, lekin ariza saqlanmadi: "+error.message)}
   premiumPayMessage("Chek yuborildi. Administrator tekshiruvini kuting.");button.textContent="Yuborildi";await refreshPremiumBell();await refreshPremiumProfile();
  }catch(error){console.error("Premium to‘lov:",error);premiumPayMessage(error.message||"Chek yuborilmadi. Qayta urinib ko‘ring.",true);button.disabled=false;button.textContent="Chekni yuborish"}
 }
