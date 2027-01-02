@@ -585,7 +585,7 @@ function prefetchCustomTestQuestions(set){
  customTestQuestionsPromises[set.id]=task;return task;
 }
 function applyPremiumAccessToTestRows(){
- document.querySelectorAll("#testsetList .custom-testset-row:not(.builtin-testset-row)").forEach(row=>{
+ document.querySelectorAll("#testsetList .custom-testset-row").forEach(row=>{
   const button=row.querySelector(".custom-testset-item");if(!button)return;
   const set=customTestSetCache[button.dataset.collectionId];if(!set)return;
   const locked=!!set.is_premium&&!currentUserHasPremium&&!isAdminUser();
